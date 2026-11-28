@@ -91,6 +91,16 @@ export function beispielKlasse() {
       z.statistik.spielzeit += sek;
     }
     if (r() < 0.4) { z.codes.push("beispiel"); z.xp += 20; z.protokoll.push({ xp: 20, grund: "Lehrercode: Teamarbeit", datum: new Date(t).toISOString() }); }
+    // Erfundene Messwerte: Schul-PCs mit einfacher Grafik, einzelne Laptops und ein PC ohne Grafikbeschleunigung
+    const gpus = ["Intel(R) UHD Graphics 610", "Intel(R) UHD Graphics 610", "Intel(R) HD Graphics 520", "NVIDIA GeForce GTX 1050", "Microsoft Basic Render Driver"];
+    const gpu = gpus[Math.floor(r() * gpus.length)], faktor = /NVIDIA/.test(gpu) ? 2.2 : /Basic/.test(gpu) ? 0.35 : 1;
+    const last = { dorf: 1, turm: 0.75, treppenturm: 0.9, aurelia: 0.7, scriptoria: 0.6, vocantia: 0.8, schattenzahn: 0.65 };
+    const reiche = {};
+    for (const [id, l] of Object.entries(last).slice(0, 2 + Math.floor(r() * 5))) {
+      const sek = 300 + r() * 1500, fps = Math.min(60, (28 + r() * 14) * l * faktor);
+      reiche[id] = { sekunden: sek, bilder: Math.round(sek * fps), zaeh: sek * Math.max(0, Math.min(1, (40 - fps) / 30)), ruckler: Math.round(sek / 60 * (fps < 30 ? 4 : 0.5) * r()), stufen: { [fps < 30 ? "niedrig" : "mittel"]: sek }, aufrufe: Math.round(300 + 500 * (1 - l)), dreiecke: Math.round(150000 + 250000 * (1 - l)) };
+    }
+    z.statistik.leistung = { geraet: { gpu, kerne: 4, speicher: 8, bildschirm: "1920×1080", pixeldichte: 1, browser: "Edge 131" }, reiche, abgesenkt: faktor < 1 ? 2 : r() < 0.5 ? 1 : 0 };
     const zuletzt = Math.max(t, ...Object.keys(z.statistik.tage).map((d) => new Date(d).getTime() + 18 * 3600e3));
     z._gespeichert = new Date(Math.min(jetzt, zuletzt + 3600e3)).toISOString();
     return z;

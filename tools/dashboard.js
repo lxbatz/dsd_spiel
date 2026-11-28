@@ -138,6 +138,7 @@ function auswerten(z, gespeichert, dateiname) {
     texte: z.texte ?? {},
     protokoll: z.protokoll ?? [],
     codes: (z.codes ?? []).length,
+    leistung: z.statistik?.leistung ?? null,
     dateiname,
   };
 }
@@ -218,6 +219,7 @@ function alles() {
   uebersicht();
   stolpersteine();
   fertigkeiten();
+  technikKlasse();
   akte();
 }
 
@@ -476,6 +478,83 @@ function akte() {
             el("p", {}, t.text));
         })
       : [el("p", { class: "leer" }, "Noch keine eigenen Texte.")]),
+    el("h3", { style: "margin-top:18px" }, "Technik: Wie flüssig läuft das Spiel?"),
+    ...technikAkte(s.leistung),
+  );
+}
+
+// ---------- Technik (Bildrate je Reich, Gerät) ----------
+
+const REICHE = {
+  dorf: "Dorf der Ankömmlinge", turm: "Lythara – Inseln", treppenturm: "Lythara – Turm", halle: "Lythara – Halle",
+  aurelia: "Aurelia", scriptoria: "Scriptoria", vocantia: "Vocantia", schattenzahn: "Feste Schattenzahn", nichts: "DAS NICHTS",
+};
+const STUFEN_NAME = { hoch: "Hoch", mittel: "Mittel", niedrig: "Niedrig" };
+const ohneBeschleunigung = (gpu) => /swiftshader|llvmpipe|basic render|software/i.test(gpu ?? "");
+
+/** Fasst die Messwerte eines Reichs zusammen. */
+function reichWerte(r) {
+  const fps = r.sekunden ? r.bilder / r.sekunden : null;
+  const stufe = Object.entries(r.stufen ?? {}).sort((a, b) => b[1] - a[1])[0]?.[0];
+  return { fps, zaeh: r.sekunden ? r.zaeh / r.sekunden : null, ruckler: r.sekunden ? r.ruckler / (r.sekunden / 60) : null, stufe, sekunden: r.sekunden, aufrufe: r.aufrufe, dreiecke: r.dreiecke };
+}
+function fpsZelle(fps) {
+  if (fps == null) return el("td", { class: "r" }, "–");
+  const k = fps >= 45 ? "ok" : fps < 25 ? "nein" : "";
+  return el("td", { class: "r" }, el("span", { class: `status ${k}` }, `${Math.round(fps)}`));
+}
+function geraetText(g) {
+  if (!g) return "Gerät unbekannt";
+  return [g.gpu || "Grafikkarte unbekannt", g.kerne ? `${g.kerne} Kerne` : "", g.speicher ? `≥ ${g.speicher} GB RAM` : "", `Bildschirm ${g.bildschirm}${g.pixeldichte > 1 ? ` (×${g.pixeldichte})` : ""}`, g.browser].filter(Boolean).join(" · ");
+}
+function technikAkte(l) {
+  const reiche = Object.entries(l?.reiche ?? {}).filter(([, r]) => r.sekunden > 5);
+  if (!l || !reiche.length) return [el("p", { class: "leer" }, "Noch keine Messwerte. Sie entstehen erst mit der neuen Spielversion beim Spielen.")];
+  return [
+    el("p", { class: "klein" }, geraetText(l.geraet), l.abgesenkt ? ` · Grafik ${l.abgesenkt}× automatisch gesenkt` : ""),
+    ohneBeschleunigung(l.geraet?.gpu) ? el("p", { class: "status nein" }, "⚠ Der Browser nutzt keine Grafikkarte (Software-Darstellung). Dann ruckelt jedes 3D-Spiel. In den Browser-Einstellungen „Grafikbeschleunigung verwenden“ einschalten.") : null,
+    el("div", { class: "tabelle-rahmen" }, el("table", {},
+      el("thead", {}, el("tr", {}, el("th", {}, "Reich"), el("th", { class: "r" }, "Bilder/s"), el("th", { class: "r" }, "Zeit unter 25 Bilder/s"), el("th", { class: "r" }, "Hänger pro Minute"), el("th", {}, "Grafikstufe"), el("th", { class: "r" }, "Zeichenaufrufe"), el("th", { class: "r" }, "Dreiecke"), el("th", { class: "r" }, "Gemessen"))),
+      el("tbody", {}, reiche.map(([id, r]) => {
+        const w = reichWerte(r);
+        return el("tr", {}, el("td", {}, REICHE[id] ?? id), fpsZelle(w.fps), el("td", { class: "r" }, prozent(w.zaeh)), el("td", { class: "r" }, w.ruckler.toFixed(1)),
+          el("td", {}, STUFEN_NAME[w.stufe] ?? "–"), el("td", { class: "r" }, w.aufrufe || "–"), el("td", { class: "r" }, w.dreiecke ? `${Math.round(w.dreiecke / 1000)}k` : "–"), el("td", { class: "r" }, minuten(w.sekunden)));
+      })))),
+    el("p", { class: "klein" }, "Bilder/s: ab 45 flüssig (grün), unter 25 ruckelig (rot). Hänger: einzelne Bilder, die länger als 0,1 s dauern. Zeichenaufrufe und Dreiecke: wie viel die Grafikkarte im Reich höchstens zeichnen musste."),
+  ];
+}
+
+/** Übersicht für die ganze Klasse: Bildrate je Reich und je Gerät. */
+function technikKlasse() {
+  const box = $("technik");
+  if (!box) return;
+  const mit = liste().filter((s) => Object.values(s.leistung?.reiche ?? {}).some((r) => r.sekunden > 5));
+  if (!mit.length) { box.replaceChildren(el("p", { class: "leer" }, "Noch keine Messwerte. Sie entstehen erst mit der neuen Spielversion beim Spielen.")); return; }
+  const summe = {};
+  for (const s of mit) for (const [id, r] of Object.entries(s.leistung.reiche)) {
+    const z = (summe[id] ??= { sekunden: 0, bilder: 0, zaeh: 0, ruckler: 0, stufen: {}, aufrufe: 0, dreiecke: 0, personen: 0 });
+    z.sekunden += r.sekunden; z.bilder += r.bilder; z.zaeh += r.zaeh; z.ruckler += r.ruckler; z.personen++;
+    z.aufrufe = Math.max(z.aufrufe, r.aufrufe ?? 0); z.dreiecke = Math.max(z.dreiecke, r.dreiecke ?? 0);
+    for (const [k, v] of Object.entries(r.stufen ?? {})) z.stufen[k] = (z.stufen[k] ?? 0) + v;
+  }
+  const gesamt = (s) => { const r = Object.values(s.leistung.reiche); const sek = r.reduce((a, b) => a + b.sekunden, 0); return { fps: sek ? r.reduce((a, b) => a + b.bilder, 0) / sek : null, zaeh: sek ? r.reduce((a, b) => a + b.zaeh, 0) / sek : null }; };
+  box.replaceChildren(
+    el("h3", {}, "Je Reich (alle Geräte zusammen)"),
+    el("div", { class: "tabelle-rahmen" }, el("table", {},
+      el("thead", {}, el("tr", {}, el("th", {}, "Reich"), el("th", { class: "r" }, "Bilder/s"), el("th", { class: "r" }, "Zeit unter 25 Bilder/s"), el("th", { class: "r" }, "Hänger pro Minute"), el("th", {}, "Häufigste Stufe"), el("th", { class: "r" }, "Zeichenaufrufe"), el("th", { class: "r" }, "Personen"))),
+      el("tbody", {}, Object.entries(summe).filter(([, r]) => r.sekunden > 5).sort((a, b) => a[1].bilder / a[1].sekunden - b[1].bilder / b[1].sekunden).map(([id, r]) => {
+        const w = reichWerte(r);
+        return el("tr", {}, el("td", {}, REICHE[id] ?? id), fpsZelle(w.fps), el("td", { class: "r" }, prozent(w.zaeh)), el("td", { class: "r" }, w.ruckler.toFixed(1)), el("td", {}, STUFEN_NAME[w.stufe] ?? "–"), el("td", { class: "r" }, w.aufrufe || "–"), el("td", { class: "r" }, r.personen));
+      })))),
+    el("h3", { style: "margin-top:14px" }, "Je Gerät"),
+    el("div", { class: "tabelle-rahmen" }, el("table", {},
+      el("thead", {}, el("tr", {}, el("th", {}, "Name"), el("th", {}, "Gerät"), el("th", { class: "r" }, "Bilder/s"), el("th", { class: "r" }, "Zeit unter 25 Bilder/s"), el("th", { class: "r" }, "Stufe gesenkt"))),
+      el("tbody", {}, mit.map((s) => {
+        const g = gesamt(s), gpu = s.leistung.geraet?.gpu;
+        return el("tr", {}, el("td", {}, s.name), el("td", { class: "klein" }, geraetText(s.leistung.geraet), ohneBeschleunigung(gpu) ? el("div", { class: "status nein" }, "⚠ ohne Grafikbeschleunigung") : null),
+          fpsZelle(g.fps), el("td", { class: "r" }, prozent(g.zaeh)), el("td", { class: "r" }, s.leistung.abgesenkt ? `${s.leistung.abgesenkt}×` : "–"));
+      })))),
+    el("p", { class: "klein" }, "Bilder/s: ab 45 flüssig (grün), unter 25 ruckelig (rot). Gemessen wird nur, solange das Spiel sichtbar ist; Ladezeiten zählen nicht mit."),
   );
 }
 

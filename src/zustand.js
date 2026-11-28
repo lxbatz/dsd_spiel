@@ -20,6 +20,7 @@ function neueStatistik() {
     kaempfe: [],    // { gegner, quest, datum, sieg, richtig, falsch, fragen: [{ frage, ok }] }
     spielzeit: 0,   // Sekunden
     tage: {},       // "2026-11-07" -> Sekunden
+    leistung: { geraet: null, reiche: {}, abgesenkt: 0 }, // Bildrate je Reich, Gerät (für das Lehrerzimmer)
   };
 }
 
@@ -57,6 +58,7 @@ function laden() {
 function ergaenzen(daten) {
   const z = { ...neu(), ...daten };
   z.statistik = { ...neueStatistik(), ...(daten.statistik ?? {}) };
+  z.statistik.leistung = { geraet: null, reiche: {}, abgesenkt: 0, ...(z.statistik.leistung ?? {}) };
   z.vorrat = { ...(daten.vorrat ?? {}) };
   if (!daten.spielerId) z.spielerId = neueId();
   return z;

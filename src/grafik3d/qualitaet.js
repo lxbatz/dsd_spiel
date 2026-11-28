@@ -51,3 +51,59 @@ export class Messung {
     return true;
   }
 }
+
+// ---------- Leistungsmessung für das Lehrerzimmer ----------
+// Schreibt in den Spielstand, wie flüssig das Spiel in jedem Reich läuft
+// und auf welchem Gerät. So sieht die Lehrkraft, woran es hakt.
+
+/** Kurzbeschreibung des Geräts (ohne persönliche Daten). */
+export function geraetInfo(renderer) {
+  let gpu = "";
+  try {
+    const gl = renderer.getContext();
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    gpu = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+  } catch { /* egal */ }
+  const ua = navigator.userAgent;
+  const browser = (m => m ? `${m[1]} ${m[2]}` : "")(ua.match(/(Edg|Firefox|OPR|Chrome)\/(\d+)/)) || (/Safari/.test(ua) ? "Safari" : "");
+  return {
+    gpu: gpu.replace(/^ANGLE \((.*)\)$/, "$1").slice(0, 160),
+    kerne: navigator.hardwareConcurrency ?? null,
+    speicher: navigator.deviceMemory ?? null,
+    bildschirm: `${screen.width}×${screen.height}`,
+    pixeldichte: Math.round((window.devicePixelRatio || 1) * 100) / 100,
+    browser: browser.replace(/^Edg /, "Edge ").replace(/^OPR /, "Opera "),
+    datum: new Date().toISOString(),
+  };
+}
+
+/** Sammelt die Bildzeiten je Reich. ziel: zustand.statistik.leistung */
+export class Leistung {
+  constructor(ziel) { this.ziel = ziel; this.anzeige = []; }
+  reich(id) {
+    const r = this.ziel.reiche;
+    return (r[id] ??= { sekunden: 0, bilder: 0, zaeh: 0, ruckler: 0, stufen: {}, aufrufe: 0, dreiecke: 0 });
+  }
+  /** ms: Dauer des letzten Bildes; info: renderer.info.render */
+  bild(id, ms, stufe, info) {
+    if (!id || ms <= 0 || ms > 1000) return;        // Laden oder Tab im Hintergrund zählt nicht
+    const r = this.reich(id);
+    r.sekunden += ms / 1000;
+    r.bilder++;
+    if (ms > 40) r.zaeh += ms / 1000;               // Zeit mit weniger als 25 Bildern pro Sekunde
+    if (ms > 100) r.ruckler++;                      // spürbarer Hänger
+    r.stufen[stufe] = (r.stufen[stufe] ?? 0) + ms / 1000;
+    if (info) { r.aufrufe = Math.max(r.aufrufe, info.calls); r.dreiecke = Math.max(r.dreiecke, info.triangles); }
+    this.anzeige.push(ms);
+    if (this.anzeige.length > 60) this.anzeige.shift();
+  }
+  /** Bilder pro Sekunde der letzten etwa 60 Bilder (für die Anzeige im Spiel). */
+  bildrate() {
+    const a = this.anzeige;
+    return a.length ? Math.round(1000 / (a.reduce((x, y) => x + y, 0) / a.length)) : 0;
+  }
+}
+
+const ANZEIGE = "eldoria-bildrate";
+export const bildrateAn = () => { try { return localStorage.getItem(ANZEIGE) === "1"; } catch { return false; } };
+export function bildrateSetzen(an) { try { an ? localStorage.setItem(ANZEIGE, "1") : localStorage.removeItem(ANZEIGE); } catch { /* egal */ } }

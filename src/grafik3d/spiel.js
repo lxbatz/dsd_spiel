@@ -32,7 +32,7 @@ import { textur, lichtTextur } from "./texturen.js";
 import { Touchsteuerung } from "./steuerung.js";
 import { Action } from "./action.js";
 import { herzenJetzt, herzenMax, herzenSetzen, vorrat, vorratAendern } from "../zustand.js";
-import { STUFEN, startStufe, gewaehlteStufe, stufeSpeichern, Messung, istTouch } from "./qualitaet.js";
+import { STUFEN, startStufe, gewaehlteStufe, stufeSpeichern, Messung, istTouch, geraetInfo, Leistung, bildrateAn, bildrateSetzen } from "./qualitaet.js";
 
 const BAUER = { dorf: dorfBauen, halle: halleBauen, turm: inselnBauen, nichts: nichtsBauen, aurelia: aureliaBauen, scriptoria: scriptoriaBauen, vocantia: vocantiaBauen, treppenturm: treppenturmBauen, schattenzahn: festeBauen };
 const TEMPO = 5.2;
@@ -58,6 +58,12 @@ export class Spiel3D {
     behaelter.append(this.renderer.domElement);
     this.renderer.domElement.style.display = "block";
     this.renderer.domElement.style.touchAction = "none";
+    // Leistungsmessung: Zähler pro Bild selbst zurücksetzen (Bloom rendert mehrmals pro Bild)
+    this.renderer.info.autoReset = false;
+    zustand.statistik.leistung.geraet = geraetInfo(this.renderer);
+    this.leistung = new Leistung(zustand.statistik.leistung);
+    this.bildrateFeld = el("div", { id: "bildrate", hidden: !bildrateAn() });
+    document.body.append(this.bildrateFeld);
 
     this.kamera = new THREE.PerspectiveCamera(55, 1, 0.1, 900);
     this.uhr = new THREE.Clock();
@@ -174,6 +180,12 @@ export class Spiel3D {
           el("h3", {}, "Grafik"),
           el("p", {}, `Jetzt: ${STUFEN[this.stufe].name}. Wenn das Spiel ruckelt, wähle eine niedrigere Stufe.`),
           el("div", { class: "knopfleiste", style: "justify-content:flex-start;margin-top:6px" }, knoepfe),
+          el("label", { class: "bildrate-wahl" }, (() => {
+            const box = el("input", { type: "checkbox" });
+            box.checked = bildrateAn();
+            box.addEventListener("change", () => { bildrateSetzen(box.checked); this.bildrateFeld.hidden = !box.checked; });
+            return box;
+          })(), " Bildrate anzeigen (zeigt, wie flüssig das Spiel läuft)"),
         ];
       },
     });
@@ -912,6 +924,7 @@ export class Spiel3D {
       this.kamera.position.set(m.x + Math.sin(t * 0.08) * 26, 14, m.z + Math.cos(t * 0.08) * 22);
       this.kamera.lookAt(m.x, 1, m.z - 2);
     }
+    this.renderer.info.reset();
     if (this.q.bloom && karte.bau.bloom !== false) {
       if (!this.composer) this.composerBauen();
       if (this.renderPass.scene !== karte.szene) this.renderPass.scene = karte.szene;
@@ -924,9 +937,17 @@ export class Spiel3D {
     const jetzt = performance.now();
     const roh = jetzt - (this.letztesBild ?? jetzt);
     this.letztesBild = jetzt;
+    if (this.gestartet && !document.hidden) {
+      this.leistung.bild(karte.id, roh, this.stufe, this.renderer.info.render);
+      if (!this.bildrateFeld.hidden && (this.bildrateTakt = (this.bildrateTakt ?? 0) + 1) % 15 === 0) {
+        const i = this.renderer.info.render;
+        this.bildrateFeld.textContent = `${this.leistung.bildrate()} Bilder/s · ${STUFEN[this.stufe].name} · ${i.calls} Aufrufe · ${Math.round(i.triangles / 1000)}k Dreiecke`;
+      }
+    }
     if (this.gestartet && !gewaehlteStufe() && !document.hidden && this.messung.bild(roh)) {
       const naechste = this.stufe === "hoch" ? "mittel" : this.stufe === "mittel" ? "niedrig" : null;
       if (naechste) {
+        zustand.statistik.leistung.abgesenkt++;
         this.qualitaetSetzen(naechste);
         toast(`Grafik auf „${STUFEN[naechste].name}“ gestellt, damit es flüssiger läuft.`);
       }
