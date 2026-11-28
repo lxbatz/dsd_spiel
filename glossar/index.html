@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eldoria Glossar</title>
+<meta name="description" content="Glossar zur Spieleentwicklung am Beispiel von „Die Chroniken von Eldoria“: Begriffe aus Web, 3D-Grafik, Spieldesign, Werkzeugen und KI, einfach erklärt.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../fonts/schriften.css">
+<style>
+  /* Gleiches Erscheinungsbild wie das Making-of: dunkles Titelbild, darunter Lesetext.
+     Oben eine feste Leiste mit Suche, Bereichen und A–Z; links (breit) das Stichwortverzeichnis. */
+  :root {
+    --bg: #eef0f4; --flaeche: #ffffff; --flaeche-2: #e4e6ee; --tinte: #1c1b2a; --tinte-2: #4f4d66; --linie: #d3d5e0;
+    --gold: #94650f; --gold-weich: #f2e6c9; --nacht: #14131f; --nacht-text: #f1ead6; --nacht-gold: #e2b553;
+    --display: "Cinzel", Georgia, "Times New Roman", serif;
+    --text: "Inter", "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #11111a; --flaeche: #1b1b28; --flaeche-2: #242435; --tinte: #ecebf4; --tinte-2: #aaa8bf;
+      --linie: #2e2e42; --gold: #e2b553; --gold-weich: #33291a; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11111a; --flaeche: #1b1b28; --flaeche-2: #242435; --tinte: #ecebf4; --tinte-2: #aaa8bf;
+    --linie: #2e2e42; --gold: #e2b553; --gold-weich: #33291a; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--tinte); font: 400 17px/1.65 var(--text); }
+  a { color: var(--gold); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+
+  .titel { position: relative; background: var(--nacht); color: var(--nacht-text); overflow: hidden;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 64px 48px; }
+  .titel::before { content: ""; position: absolute; inset: 0; background: url("../making-of/bilder/inseln.jpg") center 40% / cover; opacity: .45; }
+  .titel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #14131f55 0%, #14131fcc 62%, #14131f 100%); }
+  .titel-innen { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; display: grid; gap: 16px; }
+  .ueberzeile { font: 500 13px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--nacht-gold); margin: 0; }
+  .titel h1 { font: 700 clamp(34px, 6vw, 64px)/1.04 var(--display); margin: 0; text-wrap: balance; }
+  .titel h1 span { display: block; font-size: .46em; color: var(--nacht-gold); letter-spacing: .08em; margin-top: 10px; }
+  .titel p { max-width: 64ch; font-size: 18.5px; margin: 0; color: #e6dfcd; }
+  .titel nav { display: flex; gap: 18px; flex-wrap: wrap; font: 500 14px/1.4 var(--mono); }
+  .titel nav a { color: var(--nacht-gold); }
+
+  /* Werkzeugleiste: Suche, Bereiche, Buchstaben */
+  .leiste { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--linie); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .leiste-innen { max-width: 1080px; margin: 0 auto; padding-block: 12px; display: grid; gap: 10px; }
+  .suche { display: flex; gap: 10px; align-items: center; }
+  .suche input { flex: 1; min-width: 0; font: 400 17px/1.3 var(--text); padding: 10px 14px; border-radius: 10px; border: 1px solid var(--linie);
+    background: var(--flaeche); color: var(--tinte); }
+  .suche output { font: 500 13px/1.3 var(--mono); color: var(--tinte-2); white-space: nowrap; }
+  .bereiche { display: flex; gap: 6px; flex-wrap: wrap; }
+  .bereiche button { font: 500 13px/1 var(--text); padding: 7px 11px; border-radius: 999px; border: 1px solid var(--linie);
+    background: var(--flaeche); color: var(--tinte-2); cursor: pointer; }
+  .bereiche button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--flaeche); }
+  .abc { display: flex; flex-wrap: wrap; gap: 2px; font: 600 14px/1 var(--mono); }
+  .abc a, .abc span { display: grid; place-items: center; min-width: 26px; height: 26px; border-radius: 6px; text-decoration: none; }
+  .abc a:hover { background: var(--gold-weich); }
+  .abc span { color: var(--linie); }
+
+  @media (max-width: 640px) {
+    .leiste-innen { gap: 8px; padding-block: 8px; }
+    .bereiche, .abc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding-inline: 4px; }
+    .bereiche button { flex: none; }
+    .abc a, .abc span { flex: none; }
+    .suche input { font-size: 16px; padding: 9px 12px; }
+    .suche output { font-size: 12px; }
+    article.eintrag { padding: 14px 16px; }
+    .bereich { margin-left: 0; width: 100%; }
+  }
+  .seite { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 44px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 36px 80px; }
+  @media (max-width: 900px) { .seite { grid-template-columns: minmax(0, 1fr); gap: 24px; } nav.verzeichnis { display: none; } }
+  nav.verzeichnis { position: sticky; top: var(--leiste-hoehe, 150px); align-self: start; max-height: calc(100vh - var(--leiste-hoehe, 150px) - 16px); overflow: auto;
+    font-size: 14px; padding-right: 6px; }
+  nav.verzeichnis h2 { font: 500 12px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--tinte-2); margin: 0 0 8px; }
+  nav.verzeichnis ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  nav.verzeichnis li.buchstabe { font: 700 13px/1 var(--mono); color: var(--gold); margin-top: 10px; }
+  nav.verzeichnis a { color: var(--tinte-2); text-decoration: none; }
+  nav.verzeichnis a:hover { color: var(--tinte); }
+
+  main { min-width: 0; display: grid; gap: 34px; }
+  .einleitung { display: grid; gap: 12px; }
+  .einleitung p { margin: 0; max-width: 68ch; }
+  .hinweis { background: var(--gold-weich); border-radius: 10px; padding: 14px 18px; font-size: 15.5px; max-width: 72ch; }
+  section.gruppe { display: grid; gap: 14px; scroll-margin-top: calc(var(--leiste-hoehe, 150px) + 10px); }
+  section.gruppe > h2 { font: 700 34px/1 var(--display); color: var(--gold); margin: 0; border-bottom: 1px solid var(--linie); padding-bottom: 6px; }
+  article.eintrag { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: 16px 20px; display: grid; gap: 8px;
+    scroll-margin-top: calc(var(--leiste-hoehe, 150px) + 10px); }
+  article.eintrag:target { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-weich); }
+  article.eintrag header { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+  article.eintrag h3 { font: 700 20px/1.25 var(--text); margin: 0; }
+  article.eintrag .auch { font-size: 14px; color: var(--tinte-2); }
+  .bereich { font: 500 11.5px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-left: auto; }
+  article.eintrag p { margin: 0; max-width: 70ch; }
+  .eldoria { font-size: 15.5px; color: var(--tinte-2); border-left: 3px solid var(--gold); padding-left: 12px; }
+  .eldoria::before { content: "In Eldoria: "; font-weight: 700; color: var(--gold); }
+  .siehe { font-size: 14px; color: var(--tinte-2); display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .siehe a { font-weight: 600; }
+  mark { background: var(--gold-weich); color: inherit; border-radius: 3px; padding: 0 1px; }
+  .leer { color: var(--tinte-2); }
+  code { font: 14px var(--mono); background: var(--flaeche-2); padding: 1px 5px; border-radius: 4px; }
+  footer.ende { border-top: 1px solid var(--linie); padding-top: 22px; font-size: 14.5px; color: var(--tinte-2); display: grid; gap: 8px; }
+  footer.ende p { margin: 0; max-width: 72ch; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<header class="titel">
+  <div class="titel-innen">
+    <p class="ueberzeile">Die Chroniken von Eldoria · Glossar</p>
+    <h1>Wie macht man ein Spiel? <span>Begriffe aus der Spieleentwicklung</span></h1>
+    <p>Three.js, Commit, Frustum Culling, Prompt: Bei der Arbeit an Eldoria fallen viele Fachwörter. Hier sind die wichtigsten erklärt, jeweils mit einem Beispiel, wo sie im Spiel vorkommen.</p>
+    <nav aria-label="Weitere Seiten"><a href="../">▸ Spiel starten</a><a href="../making-of/">▸ Making-of</a></nav>
+  </div>
+</header>
+
+<div class="leiste" id="leiste">
+  <div class="leiste-innen">
+    <div class="suche">
+      <input type="search" id="suche" placeholder="Begriff suchen, z. B. Shader, Commit, Token …" aria-label="Glossar durchsuchen" autocomplete="off">
+      <output id="anzahl" aria-live="polite"></output>
+    </div>
+    <div class="bereiche" id="bereiche" role="group" aria-label="Nach Bereich filtern"></div>
+    <nav class="abc" id="abc" aria-label="Stichwörter nach Anfangsbuchstabe"></nav>
+  </div>
+</div>
+
+<div class="seite">
+  <nav class="verzeichnis" id="verzeichnis" aria-label="Stichwortverzeichnis"></nav>
+  <main>
+    <div class="einleitung">
+      <p>Eldoria läuft komplett im Browser. Es gibt keinen eigenen Server und keine fertige Spiel-Engine wie Unity. Die Welt besteht aus Programmcode, der mit der Bibliothek Three.js 3D-Grafik erzeugt. Programmiert hat das Claude Code, ein KI-Agent. Gesteuert haben zwei Lehrkräfte mit Prompts und Rückmeldungen.</p>
+      <p class="hinweis">Tipp: Oben suchen oder einen Bereich wählen. Unterstrichene Begriffe unter „Siehe auch“ führen zu verwandten Einträgen. Jeder Eintrag hat einen eigenen Link, den man zum Beispiel im Kurs teilen kann.</p>
+    </div>
+    <div id="liste"></div>
+    <p class="leer" id="nichts" hidden>Kein Begriff gefunden. Versuche ein anderes Wort oder wähle „Alle“.</p>
+    <footer class="ende">
+      <p>Dieses Glossar hat Claude Code auf Wunsch von Herrn Batzke geschrieben, für den KI-Kurs und für alle, die verstehen wollen, wie Eldoria gebaut ist. Die Beispiele beziehen sich auf den Stand von Ende November 2026.</p>
+      <p>Die Chroniken von Eldoria · Idee und fachliche Leitung: Johannes Richter · Game Direction und ausführender Produzent: Alexander Batzke · Programmierung, Grafik, Questdesign, Texte: Claude Code</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+// Bereiche des Glossars
+const BEREICHE = {
+  web: "Web und Browser",
+  grafik: "3D-Grafik",
+  spiel: "Spieldesign",
+  werkzeug: "Werkzeuge und Zusammenarbeit",
+  ki: "Künstliche Intelligenz",
+  ton: "Ton und Sprache",
+  daten: "Daten, Recht und Sicherheit",
+};
+
+// Einträge: id, begriff, auch (andere Namen), bereich, text, eldoria, siehe (ids)
+const E = [
+  // ---------- Web und Browser ----------
+  { id: "browser", begriff: "Browser", bereich: "web",
+    text: "Programm zum Anzeigen von Webseiten, zum Beispiel Chrome, Edge, Firefox oder Safari. Moderne Browser können nicht nur Text und Bilder zeigen, sondern auch Programme ausführen, Töne erzeugen und mit der Grafikkarte 3D-Bilder berechnen.",
+    eldoria: "Das ganze Spiel läuft im Browser. Man muss nichts installieren, ein Link oder QR-Code genügt.",
+    siehe: ["javascript", "webgl", "html"] },
+  { id: "html", begriff: "HTML", auch: "Hypertext Markup Language", bereich: "web",
+    text: "Die Auszeichnungssprache, aus der jede Webseite besteht. HTML beschreibt die Bausteine einer Seite: Überschriften, Absätze, Knöpfe, Eingabefelder, Bilder. Wie sie aussehen, bestimmt CSS, was sie tun, bestimmt JavaScript.",
+    eldoria: "Die Datei <code>index.html</code> ist der Einstieg. Sie enthält nur das Gerüst: Kopfleiste, Spielfläche und Fenster. Alles andere lädt JavaScript nach.",
+    siehe: ["css", "javascript", "dom"] },
+  { id: "css", begriff: "CSS", auch: "Cascading Style Sheets", bereich: "web",
+    text: "Sprache für das Aussehen einer Webseite: Farben, Schriften, Abstände, Layout. Mit sogenannten Media Queries passt CSS die Darstellung an die Bildschirmgröße an.",
+    eldoria: "Die Fenster, Knöpfe und die Kopfleiste im Stil des Spiels sind CSS. Auf dem Handy werden zum Beispiel die Figur im Editor und die Knöpfe kleiner.",
+    siehe: ["html", "responsive"] },
+  { id: "javascript", begriff: "JavaScript", auch: "JS", bereich: "web",
+    text: "Die Programmiersprache des Browsers. Mit JavaScript reagiert eine Seite auf Klicks und Tasten, rechnet, speichert und verändert, was man sieht. Trotz des Namens hat JavaScript mit der Sprache Java fast nichts zu tun.",
+    eldoria: "Das gesamte Spiel ist in JavaScript geschrieben: Steuerung, Aufgaben, Kämpfe, Spielstand und die 3D-Welt. Es sind rund 25 000 Zeilen.",
+    siehe: ["es-module", "threejs", "node"] },
+  { id: "es-module", begriff: "ES-Module", auch: "JavaScript-Module, import/export", bereich: "web",
+    text: "Eine Art, ein großes Programm auf viele Dateien zu verteilen. Jede Datei (ein Modul) gibt mit <code>export</code> Teile frei, andere Dateien holen sie mit <code>import</code>. Der Browser lädt die Module selbst nach.",
+    eldoria: "Inhalte, Karten, 3D-Grafik und Fenster liegen in getrennten Ordnern unter <code>src/</code>. Wer eine neue Quest schreibt, ändert nur die passende Inhaltsdatei.",
+    siehe: ["build", "javascript"] },
+  { id: "build", begriff: "Build-Schritt", auch: "Bundler, Kompilieren", bereich: "web",
+    text: "Bei vielen Projekten wird der Quellcode vor der Veröffentlichung umgewandelt: zusammengefasst, verkleinert oder aus einer anderen Sprache übersetzt. Dafür gibt es Werkzeuge wie Vite oder Webpack.",
+    eldoria: "Eldoria hat bewusst keinen Build-Schritt. Die Dateien im Repository sind genau die Dateien, die der Browser lädt. Das macht das Projekt einfach und für Lernende nachvollziehbar.",
+    siehe: ["es-module", "github-pages"] },
+  { id: "dom", begriff: "DOM", auch: "Document Object Model", bereich: "web",
+    text: "Das Abbild einer Webseite im Speicher des Browsers, als Baum aus Elementen. JavaScript verändert die Seite, indem es Elemente im DOM anlegt, ändert oder entfernt.",
+    eldoria: "Alle Fenster im Spiel, etwa Aufgaben, Inventar und Heldenpass, entstehen per JavaScript als neue DOM-Elemente über der 3D-Welt.",
+    siehe: ["html", "canvas"] },
+  { id: "canvas", begriff: "Canvas", bereich: "web",
+    text: "Eine Zeichenfläche in einer Webseite. Auf ein Canvas kann ein Programm Pixel für Pixel malen (2D) oder mit WebGL 3D-Grafik ausgeben.",
+    eldoria: "Die 3D-Welt wird in ein großes Canvas gezeichnet. Die Pixel-Porträts in den Gesprächen malt das Spiel beim Start ebenfalls auf ein Canvas.",
+    siehe: ["webgl", "pixel-art"] },
+  { id: "responsive", begriff: "Responsive Design", bereich: "web",
+    text: "Eine Webseite passt sich an verschiedene Bildschirme an, vom Handy bis zum großen Monitor. Elemente werden umgebrochen, kleiner oder anders angeordnet.",
+    eldoria: "Auf dem Handy erscheinen ein Joystick und runde Knöpfe zum Sprechen und Angreifen, am PC gelten Tastatur und Maus.",
+    siehe: ["css", "touch"] },
+  { id: "touch", begriff: "Touch-Steuerung", bereich: "web",
+    text: "Bedienung mit dem Finger auf Handy oder Tablet. Statt Tasten gibt es Wischgesten, Tippen und eingeblendete Knöpfe wie einen virtuellen Joystick.",
+    eldoria: "Laufen mit dem Joystick links, Kamera drehen durch Wischen, mit zwei Fingern zoomen. Seit dem 7. November ist das Spiel auf Handy und Tablet spielbar.",
+    siehe: ["responsive"] },
+  { id: "localstorage", begriff: "localStorage", auch: "Browserspeicher", bereich: "web",
+    text: "Ein kleiner Speicher im Browser, in dem eine Webseite Daten ablegen kann. Die Daten bleiben nach dem Schließen erhalten, aber nur auf diesem Gerät und in diesem Browser.",
+    eldoria: "Der Spielstand wird automatisch im localStorage gespeichert. Wer das Gerät wechselt, nimmt ihn als Datei mit.",
+    siehe: ["spielstand", "json", "datenschutz"] },
+  { id: "json", begriff: "JSON", auch: "JavaScript Object Notation", bereich: "web",
+    text: "Ein einfaches Textformat für strukturierte Daten, etwa <code>{\"name\": \"Mira\", \"xp\": 120}</code>. Fast jede Programmiersprache kann JSON lesen und schreiben.",
+    eldoria: "Der Spielstand, also XP, erledigte Quests, eigene Texte und Messwerte, wird als JSON gespeichert und steckt so auch in der .sav-Datei.",
+    siehe: ["spielstand", "localstorage"] },
+  { id: "vollbild", begriff: "Vollbild-API", auch: "Fullscreen", bereich: "web",
+    text: "Eine Schnittstelle des Browsers, mit der eine Seite den ganzen Bildschirm einnehmen kann, ohne Adressleiste und Tabs. Aus Sicherheitsgründen geht das nur nach einem Klick der Nutzerin oder des Nutzers.",
+    eldoria: "Beim Spielstart wechselt der Browser in den Vollbildmodus. Das erhöht die Immersion.",
+    siehe: ["immersion"] },
+  { id: "api", begriff: "API", auch: "Schnittstelle", bereich: "web",
+    text: "Eine festgelegte Art, wie ein Programm die Funktionen eines anderen nutzen kann. Der Browser bietet viele APIs, zum Beispiel für Ton, Mikrofon, Vollbild oder Speicher.",
+    eldoria: "Eldoria nutzt nur APIs, die der Browser selbst mitbringt: Web Audio für Töne, Sprachausgabe für Hörtexte, Mikrofon für Sprechaufgaben, WebGL für Grafik.",
+    siehe: ["web-audio", "sprachausgabe", "webgl"] },
+
+  // ---------- 3D-Grafik ----------
+  { id: "webgl", begriff: "WebGL", auch: "Web Graphics Library", bereich: "grafik",
+    text: "Die Schnittstelle, über die ein Browser die Grafikkarte (GPU) zum Zeichnen von 3D-Grafik nutzt. WebGL ist sehr technisch: Man schickt Dreiecke, Farben und kleine Programme (Shader) an die Grafikkarte.",
+    eldoria: "Jedes Bild der Spielwelt wird über WebGL gezeichnet. Direkt benutzt das Spiel WebGL aber selten, das übernimmt Three.js.",
+    siehe: ["threejs", "gpu", "shader"] },
+  { id: "threejs", begriff: "Three.js", bereich: "grafik",
+    text: "Eine freie JavaScript-Bibliothek, die WebGL viel einfacher macht. Statt einzelner Dreiecke arbeitet man mit Szenen, Kameras, Lichtern, Körpern und Materialien. Three.js ist keine vollständige Spiel-Engine: Steuerung, Kollision und Spiellogik muss man selbst schreiben.",
+    eldoria: "Die ganze 3D-Welt ist mit Three.js gebaut. Die Bibliothek liegt als Datei im Ordner <code>vendor/</code>, damit das Spiel ohne fremde Server läuft.",
+    siehe: ["webgl", "engine", "szene"] },
+  { id: "engine", begriff: "Game Engine", auch: "Spiel-Engine, Unity, Unreal, Godot", bereich: "grafik",
+    text: "Ein fertiges Grundgerüst für Spiele mit Editor, Physik, Animation, Ton und Export für viele Plattformen. Bekannte Engines sind Unity, Unreal Engine und Godot. Man baut dort eher im Editor als im Code.",
+    eldoria: "Eldoria nutzt keine Engine, sondern Three.js und eigenen Code. Vorteil: kleine Dateien, kein Installieren, alles als Text, den eine KI lesen und ändern kann.",
+    siehe: ["threejs", "game-loop"] },
+  { id: "szene", begriff: "Szene, Kamera, Renderer", bereich: "grafik",
+    text: "Die drei Grundbausteine in Three.js. Die Szene enthält alle Dinge der Welt. Die Kamera legt fest, von wo man schaut. Der Renderer berechnet daraus das Bild auf dem Bildschirm.",
+    eldoria: "Jedes Reich ist eine eigene Szene. Die Kamera schaut der Heldenfigur über die Schulter, in Zwischensequenzen führt das Spiel sie selbst.",
+    siehe: ["rendern", "third-person", "cutscene"] },
+  { id: "rendern", begriff: "Rendern", auch: "Rendering", bereich: "grafik",
+    text: "Das Berechnen eines Bildes aus der 3D-Szene: Welche Dreiecke sind sichtbar, wie fällt das Licht, welche Farbe hat jeder Pixel? In Spielen passiert das viele Male pro Sekunde.",
+    eldoria: "Das Spiel rendert in jedem Durchlauf der Spielschleife ein neues Bild, im besten Fall 60-mal pro Sekunde.",
+    siehe: ["fps", "game-loop", "draw-call"] },
+  { id: "mesh", begriff: "Mesh, Geometrie, Material", bereich: "grafik",
+    text: "Ein Mesh ist ein sichtbarer 3D-Körper. Er besteht aus einer Geometrie (der Form aus Dreiecken) und einem Material (Farbe, Glanz, Textur). Aus vielen Meshes setzt sich eine Figur oder ein Haus zusammen.",
+    eldoria: "Die Figuren bestehen aus Grundkörpern wie Kugeln, Zylindern und gedrehten Profilen. Es gibt keine Modelle aus einem Modellierprogramm.",
+    siehe: ["polygon", "lathe", "textur"] },
+  { id: "polygon", begriff: "Polygon, Dreieck, Vertex", auch: "Vertices, Eckpunkt", bereich: "grafik",
+    text: "3D-Formen bestehen aus vielen kleinen Flächen, meist Dreiecken (Polygonen). Ihre Eckpunkte heißen Vertices. Je mehr Dreiecke, desto runder sieht etwas aus und desto mehr muss die Grafikkarte rechnen.",
+    eldoria: "Die Leistungsmessung zählt, wie viele Dreiecke in einem Reich höchstens gezeichnet werden, in Aurelia zum Beispiel rund 300 000.",
+    siehe: ["low-poly", "vertexfarben", "lod"] },
+  { id: "low-poly", begriff: "Low Poly", bereich: "grafik",
+    text: "Ein Grafikstil mit wenigen, deutlich sichtbaren Flächen. Er sieht klar und freundlich aus und ist schnell zu berechnen. Viele Indie-Spiele nutzen ihn bewusst.",
+    eldoria: "Die Berge, Felsen und Bäume sind kantig im Low-Poly-Stil. Die Figuren sind dagegen runder gebaut.",
+    siehe: ["polygon", "stil"] },
+  { id: "vertexfarben", begriff: "Vertexfarben", bereich: "grafik",
+    text: "Statt ein Bild (Textur) auf eine Form zu kleben, bekommt jeder Eckpunkt eine eigene Farbe. Dazwischen mischt die Grafikkarte die Farben. Das spart Speicher.",
+    eldoria: "Die Figuren sind mit Vertexfarben gefärbt. Dadurch kommen sie ganz ohne Bilddateien aus.",
+    siehe: ["polygon", "textur"] },
+  { id: "lathe", begriff: "Lathe-Geometrie", auch: "Drehkörper", bereich: "grafik",
+    text: "Eine Form, die entsteht, wenn man ein Profil (eine Umrisslinie) um eine Achse dreht, wie auf einer Töpferscheibe. So entstehen Vasen, Flaschen oder Körper.",
+    eldoria: "Körper, Köpfe und Teile der Kleidung der Figuren sind Drehkörper.",
+    siehe: ["mesh"] },
+  { id: "textur", begriff: "Textur", bereich: "grafik",
+    text: "Ein Bild, das auf eine 3D-Fläche gelegt wird, etwa Holzmaserung, Pflaster oder ein Schild mit Schrift. Texturen können geladen oder vom Programm selbst gemalt werden.",
+    eldoria: "Viele Texturen malt das Spiel beim Start selbst auf ein Canvas, zum Beispiel Wege und Wiesen, Fachwerkwände, Dachziegel, Holz und Stein. So braucht es kaum Bilddateien.",
+    siehe: ["canvas", "vertexfarben"] },
+  { id: "licht", begriff: "Licht und Schatten", auch: "Shadow Map", bereich: "grafik",
+    text: "3D-Grafik braucht Lichtquellen: Sonnenlicht von einer Richtung, Punktlichter wie Kerzen, ein weiches Umgebungslicht. Schatten berechnet die Grafikkarte, indem sie die Szene zusätzlich aus Sicht des Lichts zeichnet (Shadow Map). Das kostet viel Leistung.",
+    eldoria: "Auf den Stufen „Hoch“ und „Mittel“ werfen Figuren und Häuser Schatten, auf „Niedrig“ sind sie ausgeschaltet.",
+    siehe: ["grafikstufen", "tone-mapping"] },
+  { id: "tone-mapping", begriff: "Tone Mapping", bereich: "grafik",
+    text: "Ein Verfahren, das sehr helle und sehr dunkle Bereiche so umrechnet, dass sie auf einem normalen Bildschirm gut aussehen, ähnlich wie bei einer Kamera. Es macht Farben natürlicher.",
+    eldoria: "Das Spiel nutzt ein filmähnliches Tone Mapping (ACES). Auch die drehende Figur im Editor wird so dargestellt, damit sie genauso aussieht wie im Spiel.",
+    siehe: ["licht", "bloom"] },
+  { id: "bloom", begriff: "Bloom und Post-Processing", bereich: "grafik",
+    text: "Post-Processing sind Effekte, die nach dem Rendern auf das fertige Bild gelegt werden. Bloom lässt helle Stellen leicht leuchten und überstrahlen. Solche Effekte sehen schön aus, kosten aber bei jedem Bild Leistung.",
+    eldoria: "Glühwürmchen, Kristalle und Lava leuchten auf der Stufe „Hoch“ mit Bloom. Auf den anderen Stufen ist der Effekt aus.",
+    siehe: ["grafikstufen", "rendern"] },
+  { id: "partikel", begriff: "Partikel", bereich: "grafik",
+    text: "Viele kleine, oft kurzlebige Teilchen, mit denen man Funken, Rauch, Schnee oder Magie darstellt.",
+    eldoria: "Funken bei Treffern, Schneeflocken in Vocantia, Glühwürmchen in Scriptoria und Herzchen beim Heiltrank sind Partikel. Auf schwächeren Grafikstufen sind es weniger.",
+    siehe: ["grafikstufen"] },
+  { id: "nebel", begriff: "Nebel", auch: "Fog", bereich: "grafik",
+    text: "Weit entfernte Dinge werden in die Farbe des Himmels überblendet. Das schafft Tiefe und Stimmung und verdeckt, wo die Welt endet.",
+    eldoria: "Fast jedes Reich hat eigenen Nebel, etwa das Wolkenmeer unter den Inseln oder der dunkle Dunst in Schattenzahn.",
+    siehe: ["frustum-culling"] },
+  { id: "shader", begriff: "Shader", bereich: "grafik",
+    text: "Kleine Programme, die direkt auf der Grafikkarte laufen. Sie berechnen, wo ein Eckpunkt landet (Vertex-Shader) und welche Farbe ein Pixel bekommt (Fragment-Shader). Mit eigenen Shadern lassen sich besondere Effekte bauen.",
+    eldoria: "Der Himmel mit seinem Farbverlauf, das Meer von Aurelia und einige Leuchteffekte nutzen eigene Shader. Gras und Bäume wiegen sich mit einem kleinen Shader-Zusatz im Wind.",
+    siehe: ["gpu", "webgl"] },
+  { id: "instancing", begriff: "Instancing", bereich: "grafik",
+    text: "Wenn dasselbe Objekt sehr oft vorkommt, etwa Grashalme oder Bäume, schickt man es nur einmal an die Grafikkarte, zusammen mit einer Liste von Positionen. Das spart viele Zeichenaufrufe.",
+    eldoria: "Gras, Bäume, Blumen und die Eiszapfen in Vocantia werden mit Instancing gezeichnet.",
+    siehe: ["draw-call", "performance"] },
+  { id: "draw-call", begriff: "Draw Call", auch: "Zeichenaufruf", bereich: "grafik",
+    text: "Ein einzelner Auftrag an die Grafikkarte: „Zeichne dieses Objekt mit diesem Material.“ Viele hundert Aufrufe pro Bild können ein Spiel bremsen, auch wenn jedes Objekt klein ist.",
+    eldoria: "Die Leistungsmessung im Lehrerzimmer zeigt die Zeichenaufrufe je Reich. So sieht man, wo zusammengefasst werden sollte.",
+    siehe: ["instancing", "performance"] },
+  { id: "frustum-culling", begriff: "Frustum Culling", bereich: "grafik",
+    text: "Das Sichtfeld der Kamera hat die Form eines abgeschnittenen Pyramidenstumpfs (Frustum). Alles, was ganz außerhalb liegt, etwa hinter der Kamera, wird gar nicht erst gezeichnet. Three.js macht das automatisch für jedes Objekt.",
+    eldoria: "Die Frage, ob man das Spiel so schneller machen kann, führte zur Leistungsmessung. Frustum Culling ist schon eingebaut, es hilft aber nicht bei sehr großen zusammengefassten Objekten.",
+    siehe: ["lod", "performance"] },
+  { id: "lod", begriff: "Level of Detail", auch: "LOD", bereich: "grafik",
+    text: "Weit entfernte Objekte werden durch einfachere Fassungen mit weniger Dreiecken ersetzt. Aus der Ferne fällt das kaum auf, spart aber Rechenzeit.",
+    eldoria: "Bisher nicht eingebaut. Ob es sich lohnt, soll die Leistungsmessung zeigen.",
+    siehe: ["frustum-culling", "polygon", "performance"] },
+  { id: "raycasting", begriff: "Raycasting", bereich: "grafik",
+    text: "Man schickt einen gedachten Strahl in die 3D-Welt und prüft, was er zuerst trifft. So findet ein Spiel heraus, worauf mit der Maus geklickt wurde.",
+    eldoria: "Wer mit der Maus auf eine Stelle oder eine Figur klickt, löst einen Strahl aus. Das Spiel erkennt so das Ziel und lässt die Heldin hinlaufen oder angreifen.",
+    siehe: ["kollision"] },
+  { id: "kollision", begriff: "Kollisionserkennung", bereich: "grafik",
+    text: "Das Prüfen, ob zwei Dinge sich berühren oder ob eine Figur durch eine Wand laufen würde. Spiel-Engines bringen dafür Physik mit, ohne Engine schreibt man es selbst.",
+    eldoria: "Die Welt ist intern ein Raster aus Feldern. Bevor die Figur einen Schritt macht, prüft das Spiel, ob das Feld frei ist und kein Objekt im Weg steht.",
+    siehe: ["tilemap", "raycasting"] },
+  { id: "third-person", begriff: "Third-Person-Kamera", auch: "Schulterperspektive", bereich: "grafik",
+    text: "Die Kamera folgt der Spielfigur von hinten und etwas oberhalb. Man sieht die eigene Figur und die Umgebung, wie in vielen Abenteuerspielen.",
+    eldoria: "So schaut man in Eldoria auf die Welt. An Kanten dreht die Kamera nicht mehr unruhig mit, das war eine Rückmeldung aus dem Beta-Test.",
+    siehe: ["szene"] },
+  { id: "gpu", begriff: "GPU und Grafikbeschleunigung", auch: "Grafikkarte, Hardwarebeschleunigung", bereich: "grafik",
+    text: "Die GPU ist ein Chip, der auf das Berechnen von Bildern spezialisiert ist und tausende Pixel gleichzeitig bearbeitet. Browser nutzen sie normalerweise automatisch. Ist die Grafikbeschleunigung aus, zeichnet der Prozessor alles allein, und 3D wird sehr langsam.",
+    eldoria: "Das Lehrerzimmer warnt, wenn ein Gerät keine Grafikbeschleunigung nutzt. Das ist ein häufiger Grund für Ruckeln an Schul-PCs.",
+    siehe: ["software-rendering", "fps", "webgl"] },
+  { id: "software-rendering", begriff: "Software-Rendering", auch: "SwiftShader, llvmpipe", bereich: "grafik",
+    text: "Eine Notlösung, bei der der Prozessor die Arbeit der Grafikkarte nachahmt. Das funktioniert, ist aber oft zehnmal langsamer.",
+    eldoria: "Claude Code testet das Spiel in einem Browser ohne Grafikkarte, mit SwiftShader. Deshalb sagen die Tests viel über Fehler, aber wenig über das Spielgefühl.",
+    siehe: ["gpu", "playwright"] },
+  { id: "fps", begriff: "Bildrate", auch: "FPS, Frames per Second, Bilder pro Sekunde", bereich: "grafik",
+    text: "Wie viele Bilder ein Spiel pro Sekunde zeichnet. Ab etwa 30 wirkt Bewegung flüssig, 60 ist sehr angenehm. Fällt die Rate unter 25 oder gibt es einzelne lange Bilder (Hänger), ruckelt es.",
+    eldoria: "Im Menü unter Grafik kann man „Bildrate anzeigen“ einschalten. Die Werte je Reich landen im Spielstand und im Lehrerzimmer.",
+    siehe: ["performance", "game-loop"] },
+  { id: "grafikstufen", begriff: "Grafikstufen", auch: "Qualitätseinstellungen", bereich: "grafik",
+    text: "Viele Spiele lassen die Bildqualität einstellen, um auch auf schwächeren Geräten flüssig zu laufen. Weniger Effekte, weniger Auflösung, keine Schatten.",
+    eldoria: "Es gibt Hoch, Mittel und Niedrig. Läuft das Spiel zu langsam, stellt es sich selbst eine Stufe herunter, außer man hat im Menü selbst gewählt.",
+    siehe: ["fps", "bloom", "licht", "pixeldichte"] },
+  { id: "pixeldichte", begriff: "Pixeldichte", auch: "devicePixelRatio, Retina", bereich: "grafik",
+    text: "Moderne Handys und Laptops haben viel mehr Pixel als früher auf gleicher Fläche. Ein Spiel, das in voller Schärfe rendert, muss dann zwei- bis dreimal so viele Pixel berechnen.",
+    eldoria: "Auf „Hoch“ rendert das Spiel bis zur doppelten Pixeldichte, auf „Niedrig“ nur einfach.",
+    siehe: ["grafikstufen", "performance"] },
+  { id: "performance", begriff: "Performance", auch: "Leistung, Optimierung", bereich: "grafik",
+    text: "Wie schnell und flüssig ein Programm läuft. Optimieren heißt, die teuersten Stellen zu finden und zu verbessern. Dafür misst man zuerst, statt zu raten.",
+    eldoria: "Seit Ende November misst das Spiel die Bildrate je Reich und Gerät. Erst danach soll gezielt optimiert werden.",
+    siehe: ["fps", "draw-call", "lod", "frustum-culling"] },
+  { id: "pixel-art", begriff: "Pixel Art", bereich: "grafik",
+    text: "Grafik, bei der jeder einzelne Pixel bewusst gesetzt ist, wie in Spielen der 80er- und 90er-Jahre. Heute ist das ein beliebter Stil.",
+    eldoria: "Die Porträts in den Gesprächen, die Credits-Avatare und das Teams-Icon sind Pixel Art. Das Spiel malt sie per Programm Pixel für Pixel.",
+    siehe: ["16-bit", "sprite"] },
+  { id: "sprite", begriff: "Sprite", bereich: "grafik",
+    text: "Ein kleines 2D-Bild einer Figur oder eines Gegenstands, das sich über den Hintergrund bewegt. Für Bewegung gibt es mehrere Bilder nacheinander, etwa für jede Laufrichtung.",
+    eldoria: "Die 16-Bit-Version arbeitet mit Sprites in vier Richtungen. In der 3D-Version gibt es stattdessen Modelle.",
+    siehe: ["pixel-art", "16-bit"] },
+  { id: "16-bit", begriff: "16-Bit", auch: "SNES-Stil", bereich: "grafik",
+    text: "Bezeichnung für die Spielkonsolen-Generation um 1990, etwa das Super Nintendo (SNES). Der typische Stil: farbige Pixelgrafik, Draufsicht, große Porträts in Dialogen.",
+    eldoria: "Am 6. November entstanden eine 16-Bit- und eine 3D-Version zum Vergleich. Die Lerngruppe entschied sich für 3D, die Pixel-Porträts wurden übernommen.",
+    siehe: ["pixel-art", "prototyp"] },
+
+  // ---------- Spieldesign ----------
+  { id: "game-loop", begriff: "Spielschleife", auch: "Game Loop, requestAnimationFrame", bereich: "spiel",
+    text: "Das Herz jedes Spiels: eine Schleife, die ständig läuft. In jedem Durchlauf werden Eingaben gelesen, die Welt aktualisiert (Bewegung, Gegner, Animation) und ein neues Bild gezeichnet. Im Browser startet <code>requestAnimationFrame</code> jeden Durchlauf passend zum Bildschirm.",
+    eldoria: "Die Spielschleife steht in <code>src/grafik3d/spiel.js</code>. Sie bewegt Figur und Kamera, lässt Gegner laufen und misst nebenbei die Bildrate.",
+    siehe: ["rendern", "fps"] },
+  { id: "gdd", begriff: "Game Design Document", auch: "GDD, Designdokument", bereich: "spiel",
+    text: "Ein Dokument, das ein Spiel vor dem Bau beschreibt: Idee, Welt, Figuren, Regeln, Ablauf, Zielgruppe. Es dient allen Beteiligten als gemeinsame Grundlage.",
+    eldoria: "Am Anfang stand ein Designdokument von Herrn Richter mit Welt, Reichen und Prüfungsbezug. Daraus entstand am 5. November das Grundgerüst.",
+    siehe: ["prototyp"] },
+  { id: "prototyp", begriff: "Prototyp", bereich: "spiel",
+    text: "Eine frühe, einfache Fassung, mit der man eine Idee ausprobiert, bevor viel Arbeit hineinfließt. Oft mit Platzhaltergrafik.",
+    eldoria: "Der erste Prototyp hatte einfache Klötzchengrafik. Er ist heute noch als „klassische Version“ zu sehen.",
+    siehe: ["gdd", "beta-test", "iteration"] },
+  { id: "iteration", begriff: "Iteration", auch: "iteratives Arbeiten", bereich: "spiel",
+    text: "Arbeiten in kurzen Runden: bauen, ausprobieren, Rückmeldung einholen, verbessern, wieder von vorn. Fast alle Spiele entstehen so.",
+    eldoria: "Jede Runde lief gleich ab: Idee, Konzept, Entscheidung, Bau, automatischer Test, Veröffentlichung, selbst Durchspielen. Lythara wurde so zweimal neu gebaut.",
+    siehe: ["prototyp", "playtest"] },
+  { id: "playtest", begriff: "Playtest", auch: "Durchspielen", bereich: "spiel",
+    text: "Menschen spielen das Spiel und man beobachtet, wo sie hängen bleiben, was Spaß macht und was nicht. Kein automatischer Test kann das ersetzen.",
+    eldoria: "Herr Batzke hat jede größere Stufe selbst durchgespielt. Viele Verbesserungen kamen aus seinen Notizen, zum Beispiel ein Loch in der obersten Treppenstufe.",
+    siehe: ["beta-test", "bug"] },
+  { id: "beta-test", begriff: "Beta-Test", bereich: "spiel",
+    text: "Ein Test mit echten Spielerinnen und Spielern, bevor ein Spiel fertig ist. „Alpha“ ist die frühe, interne Phase, „Beta“ die Phase, in der schon Außenstehende spielen.",
+    eldoria: "Am 27. November haben 20 Lernende an den Schul-PCs gespielt und einen Fragebogen ausgefüllt. Daraus entstanden Kämpfe, Figurengestaltung und mehr.",
+    siehe: ["playtest", "feedback"] },
+  { id: "feedback", begriff: "Feedback", auch: "Rückmeldung", bereich: "spiel",
+    text: "Im Spieldesign hat das Wort zwei Bedeutungen: die Rückmeldung von Testern an die Entwickler und die Rückmeldung des Spiels an die Spielenden, etwa ein Ton, eine Farbe oder eine Meldung nach einer Aktion.",
+    eldoria: "Richtige Antworten klingen hell, falsche dumpf. Bei Treffern fliegen Comic-Wörter. Schreibaufgaben bekommen Rückmeldung nach den Kriterien der DSD-Handreichung.",
+    siehe: ["beta-test", "soundeffekte"] },
+  { id: "bug", begriff: "Bug und Fehlerbehebung", auch: "Fix, Debugging", bereich: "spiel",
+    text: "Ein Bug ist ein Fehler im Programm. Debugging ist die Suche nach der Ursache, ein Fix die Korrektur. Schwer sind Fehler, die nur selten und unter bestimmten Umständen auftreten.",
+    eldoria: "Ein Beispiel: Wer in der letzten Sekunde vor einem Game Over noch etwas ansprach, konnte danach nichts mehr tun. Das Spiel blieb „beschäftigt“. Die Ursache wurde mit einem nachgestellten Test gefunden.",
+    siehe: ["game-over", "playwright", "playtest"] },
+  { id: "tilemap", begriff: "Tilemap", auch: "Kachelkarte, Raster", bereich: "spiel",
+    text: "Eine Spielwelt, die aus einem Raster gleich großer Felder (Kacheln) besteht. Jedes Feld hat einen Typ, zum Beispiel Weg, Wasser oder Wand. Das macht Karten leicht zu planen und zu ändern.",
+    eldoria: "Jedes Reich ist in <code>src/welt/</code> als Raster aus Zeichen gespeichert. Aus diesen Zeichen baut das Spiel die 3D-Welt.",
+    siehe: ["kollision", "spawn"] },
+  { id: "spawn", begriff: "Spawn", auch: "Spawnpunkt, Respawn", bereich: "spiel",
+    text: "Der Ort, an dem eine Figur oder ein Gegner im Spiel erscheint. Respawn heißt, dass besiegte Gegner nach einer Weile wiederkommen.",
+    eldoria: "Jede Karte hat benannte Spawnpunkte, etwa am Portal. Kleine Gegner kommen nach etwa einer halben Minute wieder.",
+    siehe: ["tilemap", "sprungcodes"] },
+  { id: "npc", begriff: "NPC", auch: "Non-Player Character, Nicht-Spieler-Figur", bereich: "spiel",
+    text: "Figuren, die nicht von Spielenden gesteuert werden: Händler, Mentoren, Dorfbewohner. Sie geben Aufgaben, erzählen die Geschichte oder helfen.",
+    eldoria: "Wilma, Borin, Nerea oder Lyra sind NPCs. Jeder hat ein Pixel-Porträt und eigene Gespräche.",
+    siehe: ["quest", "world-building"] },
+  { id: "quest", begriff: "Quest", auch: "Haupt- und Nebenquest", bereich: "spiel",
+    text: "Eine Aufgabe im Spiel mit Ziel und Belohnung. Hauptquests treiben die Geschichte voran, Nebenquests sind freiwillig und erweitern die Welt.",
+    eldoria: "Jede Quest ist eine Übung nach dem Muster einer DSD-Prüfungsaufgabe. Über der Aufgabe steht, zu welchem Prüfungsteil sie gehört.",
+    siehe: ["npc", "boss", "xp"] },
+  { id: "boss", begriff: "Bosskampf", auch: "Endgegner", bereich: "spiel",
+    text: "Ein besonders starker Gegner am Ende eines Abschnitts. Bosskämpfe sind Höhepunkte und prüfen, ob man gelernt hat, was der Abschnitt vermitteln wollte.",
+    eldoria: "Jedes Reich endet mit einem Wächter, zum Beispiel dem Drachenrichter oder dem Eistroll. Man besiegt sie, indem man Fragen zum Reich richtig beantwortet. Im Beta-Test waren sie am beliebtesten.",
+    siehe: ["quest", "game-over"] },
+  { id: "xp", begriff: "Erfahrungspunkte und Stufen", auch: "XP, Level, Leveling", bereich: "spiel",
+    text: "Für erledigte Aufgaben gibt es Punkte. Ab einer bestimmten Zahl steigt man eine Stufe auf und wird stärker. Das zeigt Fortschritt und motiviert.",
+    eldoria: "Wer im ersten Versuch richtig antwortet, bekommt volle XP, mit jedem Fehlversuch weniger. Bei jeder neuen Stufe gibt es ein Geschenk, manchmal ein Herz mehr.",
+    siehe: ["gamification", "game-over"] },
+  { id: "gamification", begriff: "Gamification", auch: "Serious Game, Lernspiel", bereich: "spiel",
+    text: "Spielelemente wie Punkte, Stufen, Belohnungen und Geschichten werden für etwas Ernstes genutzt, etwa zum Lernen. Ein Serious Game ist ein ganzes Spiel mit Lernziel.",
+    eldoria: "Eldoria ist ein Serious Game: Die Geschichte motiviert, die eigentlichen Aufgaben folgen genau den Formaten der DSD-I-PRO-Prüfung.",
+    siehe: ["xp", "immersion"] },
+  { id: "game-over", begriff: "Game Over", auch: "Fail State", bereich: "spiel",
+    text: "Der Zustand, wenn man im Spiel verliert, zum Beispiel ohne Lebenspunkte. Gutes Design bestraft hier nicht zu hart, damit niemand aufgibt.",
+    eldoria: "Ohne Herzen wacht man im Dorf auf und verliert nichts. So bleibt es freundlich für Lernende.",
+    siehe: ["bug", "xp"] },
+  { id: "cutscene", begriff: "Zwischensequenz", auch: "Cutscene", bereich: "spiel",
+    text: "Ein kurzer, nicht spielbarer Filmabschnitt, der die Geschichte erzählt. Die Kamera führt dabei das Spiel selbst.",
+    eldoria: "Das Intro mit dem zerbrochenen Siegel, das Verwandeln der Reiche nach dem Sieg und das Finale gegen Morgrath sind Zwischensequenzen.",
+    siehe: ["szene", "world-building"] },
+  { id: "world-building", begriff: "World Building", bereich: "spiel",
+    text: "Der Aufbau einer glaubwürdigen Spielwelt mit Geschichte, Orten, Kulturen und Details. Kleine Dinge wie Inschriften oder Tagebücher machen eine Welt lebendig.",
+    eldoria: "Brunnen, Bäume und Statuen in allen Reichen haben kurze, oft poetische Texte. Sie sind zugleich nebenbei Leseanlässe.",
+    siehe: ["immersion", "npc"] },
+  { id: "immersion", begriff: "Immersion", bereich: "spiel",
+    text: "Das Gefühl, ganz in eine Spielwelt einzutauchen und die Umgebung zu vergessen. Musik, Vollbild, stimmige Grafik und eine gute Geschichte helfen dabei.",
+    eldoria: "Vollbild beim Start, Musik für jedes Reich und Reiche, die sich nach dem Sieg verwandeln, sollen das Eintauchen fördern.",
+    siehe: ["vollbild", "world-building"] },
+  { id: "spielstand", begriff: "Spielstand", auch: "Savegame, .sav-Datei", bereich: "spiel",
+    text: "Der gespeicherte Fortschritt eines Spiels, damit man später weiterspielen kann.",
+    eldoria: "Der Spielstand liegt im Browser und kann als .sav-Datei gesichert werden. Alle 30 Minuten Spielzeit lädt das Spiel automatisch eine Sicherung herunter. Die Lehrkraft liest die Dateien im Lehrerzimmer ein.",
+    siehe: ["localstorage", "json", "lehrerzimmer"] },
+  { id: "sprungcodes", begriff: "Debug-Werkzeuge", auch: "Sprungcodes, Cheats", bereich: "spiel",
+    text: "Hilfen für Entwickler, um schnell an eine bestimmte Stelle zu kommen oder etwas zu prüfen, ohne alles durchzuspielen. In fertigen Spielen sind sie oft als Cheats versteckt.",
+    eldoria: "Mit Sprungcodes springt man an jede Stelle im Spiel. DAS NICHTS ist eine weiße Galerie, in der alle Figuren stehen. Beides hat die Arbeit stark beschleunigt.",
+    siehe: ["hash", "spawn"] },
+  { id: "lehrerzimmer", begriff: "Dashboard", auch: "Lehrerzimmer", bereich: "spiel",
+    text: "Eine Übersichtsseite mit Zahlen und Diagrammen, die Daten auf einen Blick zeigt.",
+    eldoria: "Im Lehrerzimmer liest die Lehrkraft die Spielstände der Klasse ein und sieht Fortschritt, schwierige Aufgaben, eigene Texte und wie flüssig das Spiel läuft. Alles bleibt dabei im Browser.",
+    siehe: ["spielstand", "datenschutz"] },
+  { id: "stil", begriff: "Art Direction", auch: "Grafikstil", bereich: "spiel",
+    text: "Die künstlerische Leitlinie eines Spiels: Welcher Stil, welche Farben, welche Stimmung? Ein einheitlicher Stil wirkt oft stärker als möglichst echte Grafik.",
+    eldoria: "Die Mischung aus 3D-Welt mit runden Figuren und Pixel-Porträts in Gesprächen wurde am 7. November festgelegt.",
+    siehe: ["low-poly", "pixel-art"] },
+
+  // ---------- Ton ----------
+  { id: "web-audio", begriff: "Web Audio API", bereich: "ton",
+    text: "Eine Schnittstelle des Browsers, mit der man Töne abspielen und sogar aus Schwingungen selbst erzeugen kann, ganz ohne Audiodateien.",
+    eldoria: "Alle Soundeffekte erzeugt das Spiel mit der Web Audio API selbst, vom Klick bis zum Miau der Katze.",
+    siehe: ["soundeffekte", "api"] },
+  { id: "soundeffekte", begriff: "Soundeffekte", auch: "SFX", bereich: "ton",
+    text: "Kurze Geräusche, die eine Aktion bestätigen: Klick, Treffer, Erfolg, Fehler. Sie geben Feedback, ohne dass man lesen muss.",
+    eldoria: "14 Töne, zum Beispiel für richtig und falsch, Treffer, Schaden, Angriffe der vier Klassen und das Portal.",
+    siehe: ["web-audio", "feedback"] },
+  { id: "midi", begriff: "MIDI und MP3", bereich: "ton",
+    text: "MIDI speichert Musik wie Noten: welches Instrument, welcher Ton, wie lange. MP3 speichert den fertigen Klang als Aufnahme. MIDI-Dateien sind winzig, klingen aber je nach Gerät verschieden. Deshalb wandelt man sie oft in MP3 um.",
+    eldoria: "Die Musik stammt aus freien MIDI-Stücken von Fantasy Musica und liegt als MP3 im Spiel. Die Glocke von Aurelia ist eine echte Aufnahme.",
+    siehe: ["lizenz"] },
+  { id: "sprachausgabe", begriff: "Sprachausgabe", auch: "Text-to-Speech, TTS", bereich: "ton",
+    text: "Der Computer liest Text mit einer künstlichen Stimme vor. Browser bringen dafür eigene Stimmen mit, deren Qualität je nach Gerät sehr unterschiedlich ist.",
+    eldoria: "Die Hörtexte in Aurelia liest die Sprachausgabe des Browsers vor. Echte Prüfungsaudios dürfen aus Urheberrechtsgründen nicht ins Spiel.",
+    siehe: ["api", "urheberrecht"] },
+  { id: "mikrofon", begriff: "Mikrofonzugriff", auch: "getUserMedia, MediaRecorder", bereich: "ton",
+    text: "Eine Webseite darf das Mikrofon nur nach ausdrücklicher Erlaubnis benutzen. Dann kann sie messen, ob jemand spricht, oder eine Aufnahme machen.",
+    eldoria: "In Vocantia misst der Stimmkristall, ob und wie lange jemand spricht, nicht was. Die Aufnahme bleibt auf dem Gerät und kann angehört werden.",
+    siehe: ["datenschutz", "api"] },
+
+  // ---------- Werkzeuge ----------
+  { id: "git", begriff: "Git", bereich: "werkzeug",
+    text: "Ein Programm zur Versionsverwaltung. Es speichert jede Änderung an einem Projekt mit Datum, Autor und Beschreibung. Man kann jederzeit zurückspringen, Änderungen vergleichen und gemeinsam arbeiten.",
+    eldoria: "Jede Änderung an Eldoria ist ein Eintrag in Git. Man kann nachlesen, was wann geändert wurde, bis zurück zum ersten Tag.",
+    siehe: ["repository", "commit", "github"] },
+  { id: "repository", begriff: "Repository", auch: "Repo", bereich: "werkzeug",
+    text: "Der Projektordner unter Versionsverwaltung, mit allen Dateien und der ganzen Geschichte ihrer Änderungen.",
+    eldoria: "Das Repository <code>lxbatz/dsd_spiel</code> liegt auf GitHub und als Kopie auf dem GitLab der Schule.",
+    siehe: ["git", "github", "gitlab"] },
+  { id: "commit", begriff: "Commit", bereich: "werkzeug",
+    text: "Ein gespeicherter Stand mit einer kurzen Beschreibung, was geändert wurde, etwa „Fix: Nach dem Aufwachen im Dorf hängt das Spiel nicht mehr“. Commits sind wie Speicherpunkte für Code.",
+    eldoria: "Das Making-of nutzt die Commits als Quelle für die Chronik. Claude Code schreibt zu jedem Commit eine deutsche Beschreibung.",
+    siehe: ["push", "git"] },
+  { id: "push", begriff: "Push und Pull", bereich: "werkzeug",
+    text: "Push lädt neue Commits vom eigenen Rechner auf den Server hoch, Pull holt sie herunter. So bleiben alle Kopien eines Repositorys auf dem gleichen Stand.",
+    eldoria: "Nach jedem Commit wird zu GitHub und zum Schul-GitLab gepusht. Ein bis zwei Minuten später ist die neue Fassung online.",
+    siehe: ["commit", "github-pages"] },
+  { id: "branch", begriff: "Branch", auch: "Zweig, Pull Request", bereich: "werkzeug",
+    text: "Ein Seitenzweig im Repository, auf dem man etwas ausprobieren kann, ohne die Hauptfassung zu verändern. Über einen Pull Request schlägt man vor, die Änderungen zu übernehmen. Andere können sie dann prüfen.",
+    eldoria: "Eldoria wird direkt auf dem Hauptzweig <code>main</code> entwickelt, weil es nur ein kleines Team ist und jeder Stand vorher getestet wird.",
+    siehe: ["git", "commit"] },
+  { id: "github", begriff: "GitHub", bereich: "werkzeug",
+    text: "Eine Internetplattform für Git-Repositorys. Dort kann man Code speichern, teilen, gemeinsam bearbeiten und Webseiten veröffentlichen. Viele Open-Source-Projekte liegen auf GitHub.",
+    eldoria: "Der Quellcode ist öffentlich auf GitHub. Von dort wird auch das Spiel veröffentlicht.",
+    siehe: ["github-pages", "gitlab", "open-source"] },
+  { id: "gitlab", begriff: "GitLab", bereich: "werkzeug",
+    text: "Eine Alternative zu GitHub, die man auch auf eigenen Servern betreiben kann. Viele Schulen und Firmen haben ein eigenes GitLab.",
+    eldoria: "Seit dem 25. November liegt eine Kopie auf dem GitLab der Schule, mit eigener Pipeline für GitLab Pages.",
+    siehe: ["github", "pipeline"] },
+  { id: "github-pages", begriff: "GitHub Pages", auch: "Hosting", bereich: "werkzeug",
+    text: "Ein kostenloser Dienst, der Dateien aus einem Repository als Webseite ins Internet stellt. Er eignet sich für Seiten ohne eigenen Server, also nur HTML, CSS und JavaScript.",
+    eldoria: "Das Spiel, das Making-of und dieses Glossar laufen auf <code>lxbatz.github.io/dsd_spiel</code>. Für die IT muss nur diese Adresse freigegeben sein.",
+    siehe: ["github", "push", "build"] },
+  { id: "pipeline", begriff: "CI/CD-Pipeline", auch: "Continuous Integration, Deployment", bereich: "werkzeug",
+    text: "Ein automatischer Ablauf, der nach jedem Push startet: Code prüfen, testen und veröffentlichen. Ein grüner Haken heißt, dass alles geklappt hat.",
+    eldoria: "Auf dem Schul-GitLab kopiert eine kleine Pipeline die Dateien bei jedem Push in die Webseite. Die Anleitung steht in <code>.gitlab-ci.yml</code>.",
+    siehe: ["gitlab", "github-pages"] },
+  { id: "open-source", begriff: "Open Source", bereich: "werkzeug",
+    text: "Software, deren Quellcode offen ist und die man unter bestimmten Bedingungen nutzen, ändern und weitergeben darf. Welche Bedingungen gelten, steht in der Lizenz.",
+    eldoria: "Three.js, die Schriften und die Musik sind frei nutzbar. Ihre Lizenzen sind im Repository vermerkt.",
+    siehe: ["lizenz", "threejs"] },
+  { id: "markdown", begriff: "Markdown", bereich: "werkzeug",
+    text: "Eine einfache Schreibweise für formatierten Text: <code># Überschrift</code>, <code>**fett**</code>, <code>- Liste</code>. Sie ist lesbar wie normaler Text und wird auf GitHub schön dargestellt.",
+    eldoria: "Die Anleitung <code>README.md</code>, die Arbeitsregeln <code>CLAUDE.md</code> und die Dokumentation zur Prüfung sind in Markdown geschrieben.",
+    siehe: ["claude-md"] },
+  { id: "node", begriff: "Node.js", bereich: "werkzeug",
+    text: "Eine Umgebung, in der JavaScript außerhalb des Browsers läuft, etwa auf einem Server oder auf der Kommandozeile. Viele Werkzeuge für Webentwicklung sind in Node.js geschrieben.",
+    eldoria: "Die automatischen Tests von Claude Code laufen in Node.js und steuern von dort einen Browser.",
+    siehe: ["playwright", "terminal"] },
+  { id: "terminal", begriff: "Terminal", auch: "Kommandozeile, Shell, Bash", bereich: "werkzeug",
+    text: "Ein Textfenster, in dem man dem Computer Befehle eintippt, statt mit der Maus zu klicken. Programmierer und KI-Agenten arbeiten viel damit, weil Befehle sich genau wiederholen und kombinieren lassen.",
+    eldoria: "Claude Code arbeitet fast nur über das Terminal: Dateien lesen und schreiben, Tests starten, Commits machen.",
+    siehe: ["claude-code", "lokaler-server"] },
+  { id: "lokaler-server", begriff: "Lokaler Server", auch: "localhost", bereich: "werkzeug",
+    text: "Ein kleiner Webserver auf dem eigenen Rechner, der ein Projekt zum Testen im Browser bereitstellt, bevor es online geht. Die Adresse ist dann zum Beispiel <code>127.0.0.1:8765</code>.",
+    eldoria: "Für jeden Test startet Claude Code einen lokalen Server mit Python und öffnet das Spiel dort im Testbrowser.",
+    siehe: ["playwright", "terminal"] },
+  { id: "playwright", begriff: "Playwright", auch: "automatisierter Test, Headless-Browser", bereich: "werkzeug",
+    text: "Ein Werkzeug, das einen Browser per Programm steuert: Seiten öffnen, klicken, tippen, Bildschirmfotos machen. Der Browser läuft dabei oft unsichtbar („headless“). So lassen sich Abläufe automatisch und immer gleich testen.",
+    eldoria: "Vor jedem Commit spielt ein Playwright-Skript die neuen Stellen durch: Sprungpunkt setzen, Figuren ansprechen, Aufgaben lösen, Fotos machen. Das steht so in den Arbeitsregeln.",
+    siehe: ["software-rendering", "bug", "node"] },
+
+  // ---------- KI ----------
+  { id: "llm", begriff: "Großes Sprachmodell", auch: "LLM, Large Language Model", bereich: "ki",
+    text: "Ein KI-Modell, das mit sehr vielen Texten trainiert wurde und daraus gelernt hat, Sprache und auch Programmcode zu verstehen und zu erzeugen. Es sagt Wort für Wort vorher, was als Nächstes passt. Claude ist ein solches Modell.",
+    eldoria: "Alle Aufgaben, Geschichten und der Programmcode von Eldoria wurden von einem Sprachmodell geschrieben, gesteuert und geprüft von Lehrkräften.",
+    siehe: ["claude-code", "token", "halluzination"] },
+  { id: "claude-code", begriff: "Claude Code", bereich: "ki",
+    text: "Ein KI-Agent von Anthropic, der Software entwickelt. Er liest und schreibt Dateien, führt Befehle im Terminal aus, testet und speichert Änderungen mit Git. Man gibt ihm Aufträge in normaler Sprache.",
+    eldoria: "Claude Code hat Programmierung, Grafik, Questdesign und Texte übernommen. Die Richtung kam von Herrn Richter und Herrn Batzke.",
+    siehe: ["ki-agent", "prompt", "claude-md"] },
+  { id: "ki-agent", begriff: "KI-Agent", auch: "agentisches Arbeiten, Werkzeugnutzung", bereich: "ki",
+    text: "Eine KI, die nicht nur antwortet, sondern selbst Schritte plant und Werkzeuge benutzt: Dateien öffnen, Programme starten, Ergebnisse prüfen und dann weitermachen. So kann sie längere Aufgaben selbstständig erledigen.",
+    eldoria: "Bei „Lass dir Zeit“ oder „Mach Scriptoria so weit es geht fertig“ arbeitete Claude Code längere Strecken allein: bauen, testen, korrigieren, veröffentlichen.",
+    siehe: ["claude-code", "terminal"] },
+  { id: "prompt", begriff: "Prompt", bereich: "ki",
+    text: "Die Eingabe an eine KI: Frage, Auftrag oder Rückmeldung. Gute Prompts sind konkret, nennen das Ziel und wichtige Einschränkungen und geben Beispiele.",
+    eldoria: "Das Making-of zitiert viele Prompts wörtlich. Am besten wirkten konkrete Beobachtungen wie „Die letzte Stufe der Treppe ist ein Loch“.",
+    siehe: ["kontextfenster", "claude-md"] },
+  { id: "claude-md", begriff: "CLAUDE.md", auch: "Arbeitsregeln, Systemanweisungen", bereich: "ki",
+    text: "Eine Datei im Repository, die Claude Code bei jeder Sitzung liest. Dort stehen dauerhafte Regeln für das Projekt. So muss man Wichtiges nicht jedes Mal neu sagen.",
+    eldoria: "Die Regeln lauten zum Beispiel: Vor neuen Aufgaben die Prüfungsformate lesen, keine Originaltexte aus Prüfungsunterlagen, vor jedem Commit testen, nur noch die 3D-Version weiterentwickeln.",
+    siehe: ["prompt", "markdown", "kontextfenster"] },
+  { id: "token", begriff: "Token", bereich: "ki",
+    text: "Die kleinsten Einheiten, in denen ein Sprachmodell Text verarbeitet, meist Wortteile. „Spieleentwicklung“ sind mehrere Token. Rechenzeit, Kosten und Grenzen werden in Token gemessen.",
+    eldoria: "„Halte deine Tokens bereit“, schrieb Herr Batzke vor der Arbeit am Beta-Test. Gemeint ist: Es gibt viel zu tun.",
+    siehe: ["kontextfenster", "nutzungslimit"] },
+  { id: "kontextfenster", begriff: "Kontextfenster", auch: "Kontext, Zusammenfassung", bereich: "ki",
+    text: "Die Menge an Text, die ein Sprachmodell auf einmal „im Blick“ haben kann: Gespräch, gelesene Dateien, Ergebnisse. Wird es voll, fasst das System ältere Teile zusammen. Details können dabei verloren gehen.",
+    eldoria: "In langen Arbeitstagen wurde das Gespräch mehrmals zusammengefasst. Wichtiges steht deshalb dauerhaft in CLAUDE.md und in der Projektdokumentation.",
+    siehe: ["token", "claude-md"] },
+  { id: "nutzungslimit", begriff: "Nutzungslimit", bereich: "ki",
+    text: "KI-Dienste begrenzen, wie viel man in einem Zeitraum nutzen darf. Ist das Limit erreicht, pausiert die Arbeit bis zum nächsten Zeitfenster.",
+    eldoria: "Einmal hat das Limit die Arbeit mitten in einem Bauschritt unterbrochen. Danach ging es an derselben Stelle weiter. Deshalb wird jeder Zwischenstand sofort gesichert.",
+    siehe: ["token", "commit"] },
+  { id: "halluzination", begriff: "Halluzination", bereich: "ki",
+    text: "Eine KI behauptet etwas überzeugend, das nicht stimmt, etwa eine erfundene Quelle oder eine falsche Tatsache. Deshalb muss man Ergebnisse prüfen, besonders bei Fakten.",
+    eldoria: "Vermutungen werden ausdrücklich als Vermutung bezeichnet, etwa „Ich vermute, dass die Schul-PCs schwach sind, habe es aber nicht überprüft“. Daraus entstand die Leistungsmessung.",
+    siehe: ["llm", "playtest"] },
+  { id: "artefakt", begriff: "Artefakt", bereich: "ki",
+    text: "Bei Claude eine Webseite oder ein Programm, das die KI erstellt und direkt im Browser anzeigt und teilt, ohne dass man selbst etwas einrichten muss.",
+    eldoria: "Während der Entwicklung liefen Spiel und Lehrerzimmer als private Artefakte bei Claude. Für die Klasse kam dann GitHub Pages dazu.",
+    siehe: ["github-pages", "claude-code"] },
+
+  // ---------- Daten, Recht, Sicherheit ----------
+  { id: "hash", begriff: "Hash", auch: "Prüfsumme, SHA-256", bereich: "daten",
+    text: "Eine Rechenvorschrift, die aus einem Text eine feste Zeichenfolge macht. Aus dem Hash kann man den Text nicht zurückrechnen, aber man kann prüfen, ob ein eingegebener Text denselben Hash ergibt. So prüft man Passwörter, ohne sie zu speichern.",
+    eldoria: "Sprungcodes, Lehrercodes und das Passwort des Lehrerzimmers stehen nur als SHA-256-Hash im Code. Obwohl der Code öffentlich ist, kann man die Codes dort nicht ablesen.",
+    siehe: ["sprungcodes", "datenschutz"] },
+  { id: "datenschutz", begriff: "Datenschutz", auch: "DSGVO", bereich: "daten",
+    text: "Regeln zum Schutz persönlicher Daten. In der EU gilt die Datenschutz-Grundverordnung (DSGVO). Für Schulen ist besonders wichtig, wohin Daten von Lernenden übertragen werden.",
+    eldoria: "Das Spiel hat keinen eigenen Server. Spielstände bleiben im Browser oder als Datei bei der Schule, Schriften und Bibliotheken liegen im Projekt selbst. Eine KI-Bewertung von Texten wurde deshalb bewusst nicht eingebaut.",
+    siehe: ["localstorage", "lehrerzimmer"] },
+  { id: "urheberrecht", begriff: "Urheberrecht", bereich: "daten",
+    text: "Texte, Bilder, Musik und Prüfungsmaterial gehören ihren Urhebern. Man darf sie nicht einfach kopieren und veröffentlichen. Formate und Ideen sind dagegen meist frei.",
+    eldoria: "Die DSD-Modellsätze dienten nur als Muster. Alle Texte und Aufgaben im Spiel sind selbst geschrieben, Originaltexte sind laut Arbeitsregeln verboten.",
+    siehe: ["lizenz", "claude-md"] },
+  { id: "lizenz", begriff: "Lizenz", bereich: "daten",
+    text: "Die Erlaubnis, unter welchen Bedingungen man ein Werk nutzen darf, etwa „frei, mit Namensnennung“. Bekannte freie Lizenzen sind MIT (oft für Code), Creative Commons (für Medien) und SIL Open Font License (für Schriften).",
+    eldoria: "Three.js steht unter der MIT-Lizenz, die Schriften Cinzel und Atkinson Hyperlegible unter der SIL Open Font License. Der Musiker Beau Buckley wird in den Credits genannt.",
+    siehe: ["open-source", "urheberrecht"] },
+  { id: "kopiersperre", begriff: "Kopiersperre", bereich: "daten",
+    text: "Eine Webseite kann Rechtsklick, Markieren oder Kopieren und Einfügen unterbinden. Das ist kein echter Schutz, weil der Quellcode einsehbar bleibt, aber eine wirksame Hürde im Alltag.",
+    eldoria: "Im Beta-Test hatte ein Schüler einen Ausgangstext in eine Schreibaufgabe kopiert. Seitdem sind Kopieren und Einfügen in Aufgaben gesperrt, und wörtliche Übernahmen lösen eine Warnung aus.",
+    siehe: ["beta-test"] },
+  { id: "zugriffstoken", begriff: "Zugriffstoken", auch: "Access Token", bereich: "daten",
+    text: "Ein langer geheimer Schlüssel, mit dem ein Programm im Namen einer Person auf einen Dienst zugreifen darf, oft nur mit bestimmten Rechten. Er gehört nie in Chats oder in den Code. Nicht zu verwechseln mit den Token eines Sprachmodells.",
+    eldoria: "Damit Claude Code auf das Schul-GitLab pushen kann, wurde ein Zugriffstoken über ein sicheres Formular hinterlegt, nicht im Chat.",
+    siehe: ["gitlab", "token"] },
+];
+
+// ---------- Aufbau der Seite ----------
+const $ = (id) => document.getElementById(id);
+const nachId = Object.fromEntries(E.map((e) => [e.id, e]));
+const sortiert = [...E].sort((a, b) => a.begriff.localeCompare(b.begriff, "de", { sensitivity: "base" }));
+const buchstabe = (e) => { const c = e.begriff.normalize("NFD")[0].toUpperCase(); return /[A-Z]/.test(c) ? c : /[0-9]/.test(c) ? "0–9" : "#"; };
+const ABC = ["0–9", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+const reinText = (html) => { const d = document.createElement("div"); d.innerHTML = html; return d.textContent; };
+const suchtext = Object.fromEntries(E.map((e) => [e.id, [e.begriff, e.auch, reinText(e.text), reinText(e.eldoria)].join(" ").toLowerCase()]));
+
+// Einträge als HTML (einmal), mit Ankern für Links
+const liste = $("liste");
+const gruppen = {};
+for (const e of sortiert) (gruppen[buchstabe(e)] ??= []).push(e);
+for (const b of ABC.filter((b) => gruppen[b])) {
+  const sek = document.createElement("section");
+  sek.className = "gruppe"; sek.id = `b-${b}`; sek.dataset.b = b;
+  sek.innerHTML = `<h2>${b}</h2>` + gruppen[b].map((e) => `
+    <article class="eintrag" id="${e.id}" data-bereich="${e.bereich}">
+      <header><h3>${e.begriff}</h3>${e.auch ? `<span class="auch">${e.auch}</span>` : ""}<span class="bereich">${BEREICHE[e.bereich]}</span></header>
+      <p class="text">${e.text}</p>
+      ${e.eldoria ? `<p class="eldoria">${e.eldoria}</p>` : ""}
+      ${e.siehe?.length ? `<div class="siehe">Siehe auch: ${e.siehe.filter((s) => nachId[s]).map((s) => `<a href="#${s}">${nachId[s].begriff}</a>`).join(" · ")}</div>` : ""}
+    </article>`).join("");
+  liste.append(sek);
+}
+
+// Bereichsknöpfe
+let bereich = "alle";
+const bereichBox = $("bereiche");
+for (const [k, name] of [["alle", "Alle"], ...Object.entries(BEREICHE)]) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = name; b.dataset.k = k; b.setAttribute("aria-pressed", k === "alle");
+  b.addEventListener("click", () => { bereich = k; filtern(); });
+  bereichBox.append(b);
+}
+
+// Hervorheben der Suchwörter (nur im Text, nicht in Tags)
+const originale = new Map();
+function markieren(el, wort) {
+  if (!originale.has(el)) originale.set(el, el.innerHTML);
+  el.innerHTML = originale.get(el);
+  if (!wort) return;
+  const muster = new RegExp(`(${wort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+  const gehen = (knoten) => {
+    for (const k of [...knoten.childNodes]) {
+      if (k.nodeType === 3 && muster.test(k.data)) {
+        const span = document.createElement("span");
+        span.innerHTML = k.data.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])).replace(muster, "<mark>$1</mark>");
+        k.replaceWith(...span.childNodes);
+      } else if (k.nodeType === 1 && k.tagName !== "A") gehen(k);
+      muster.lastIndex = 0;
+    }
+  };
+  gehen(el);
+}
+
+function filtern() {
+  const wort = $("suche").value.trim().toLowerCase();
+  let n = 0;
+  const sichtbar = new Set();
+  for (const e of E) {
+    const art = document.getElementById(e.id);
+    const ok = (bereich === "alle" || e.bereich === bereich) && (!wort || suchtext[e.id].includes(wort));
+    art.hidden = !ok;
+    if (ok) { n++; sichtbar.add(buchstabe(e)); }
+    for (const t of art.querySelectorAll("h3, .text, .eldoria")) markieren(t, ok ? wort : "");
+  }
+  for (const s of liste.querySelectorAll("section.gruppe")) s.hidden = !sichtbar.has(s.dataset.b);
+  for (const b of bereichBox.children) b.setAttribute("aria-pressed", b.dataset.k === bereich);
+  $("anzahl").textContent = `${n} von ${E.length}`;
+  $("nichts").hidden = n > 0;
+  // A–Z-Leiste und Verzeichnis passend zum Filter
+  $("abc").innerHTML = ABC.map((b) => sichtbar.has(b) ? `<a href="#b-${b}">${b}</a>` : `<span aria-hidden="true">${b}</span>`).join("");
+  const sicht = sortiert.filter((e) => !document.getElementById(e.id).hidden);
+  let letzter = "";
+  $("verzeichnis").innerHTML = `<h2>Stichwörter</h2><ul>${sicht.map((e) => {
+    const b = buchstabe(e), kopf = b !== letzter ? `<li class="buchstabe">${b}</li>` : "";
+    letzter = b;
+    return `${kopf}<li><a href="#${e.id}">${e.begriff}</a></li>`;
+  }).join("")}</ul>`;
+}
+
+$("suche").addEventListener("input", filtern);
+$("suche").addEventListener("keydown", (ev) => {
+  if (ev.key === "Enter") { const erster = E.map((e) => document.getElementById(e.id)).find((a) => !a.hidden); if (erster) location.hash = erster.id; }
+  if (ev.key === "Escape") { ev.target.value = ""; filtern(); }
+});
+// Taste „/“ springt in die Suche
+document.addEventListener("keydown", (ev) => { if (ev.key === "/" && document.activeElement !== $("suche")) { ev.preventDefault(); $("suche").focus(); } });
+
+// Ein Link auf einen gerade ausgeblendeten Eintrag hebt den Filter auf
+window.addEventListener("hashchange", () => {
+  const ziel = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (ziel?.hidden || ziel?.closest("section")?.hidden) { $("suche").value = ""; bereich = "alle"; filtern(); ziel.scrollIntoView(); }
+});
+
+// Höhe der festen Leiste für Sprungziele merken
+const hoehe = () => document.documentElement.style.setProperty("--leiste-hoehe", `${$("leiste").offsetHeight + 12}px`);
+new ResizeObserver(hoehe).observe($("leiste"));
+filtern();
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</body>
+</html>
