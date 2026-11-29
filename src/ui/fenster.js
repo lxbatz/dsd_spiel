@@ -145,11 +145,17 @@ export function toast(text, dauer = 3500) {
 }
 
 const hinweisEl = document.getElementById("hinweis");
+let hinweisJetzt = null;
 export function hinweis(taste, text) {
   if (!text) {
     hinweisEl.hidden = true;
+    hinweisJetzt = null;
     return;
   }
-  hinweisEl.replaceChildren(el("kbd", {}, taste), text);
+  // Nur bei Änderung neu setzen (wird in jedem Bild aufgerufen)
+  if (hinweisJetzt !== `${taste}|${text}` || hinweisEl.hidden) {
+    hinweisEl.replaceChildren(el("kbd", {}, taste), text);
+    hinweisJetzt = `${taste}|${text}`;
+  }
   hinweisEl.hidden = false;
 }
