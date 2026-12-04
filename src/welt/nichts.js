@@ -24,6 +24,7 @@ export const GALERIE = [
   { key: "npc_wilma", typ: "figur", reihe: 1, name: "Händlerin Wilma", text: "Verkauft am Markt Brot, Obst und Gemüse. Quests: Wilmas Fragen, Ein Tag am Marktstand." },
   { key: "npc_borin", typ: "figur", reihe: 1, name: "Schmied Borin", text: "Der Schmied des Dorfes. Quests: Wo ist Finn?, Borins Werkstatt." },
   { key: "npc_finn", typ: "figur", reihe: 1, name: "Finn", text: "Borins Lehrling, liebt Bücher. Nebenquest: Finns Geheimnis." },
+  { key: "npc_lina", typ: "figur", reihe: 1, name: "Lina", text: "Borins Tochter, Lehrling bei Schmied Torvald in Vocantia. Dorffest, Kapitel 4 und 5." },
   { key: "katze", typ: "tier", reihe: 1, name: "Mimi", text: "Wilmas Katze. Streift durchs Dorf und lässt sich streicheln." },
   { key: "npc_orpheon", typ: "figur", reihe: 4, name: "Orpheon, der Glockenhüter", text: "Der Mentor in Aurelia. Empfängt die Heldin oder den Helden am Stadttor." },
   { key: "npc_nerea", typ: "figur", reihe: 4, name: "Hafenmeisterin Nerea", text: "Leitet den Hafen von Aurelia. Quest 1: Die Stimmen des Hafens (Durchsagen)." },

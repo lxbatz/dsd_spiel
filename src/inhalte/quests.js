@@ -88,6 +88,19 @@ export const QUESTS = [
   { id: "dorf_mimi_borin", titel: "Mimi: Borin", ort: "Dorf: Nebenquests", fertigkeit: "hoeren", thema: "Gehört oder gesehen? Schlüsse ziehen" },
   { id: "dorf_mimi_finn", titel: "Mimi: Finn", ort: "Dorf: Nebenquests", fertigkeit: "hoeren", thema: "Ortsangaben, Wegbeschreibung" },
   { id: "dorf_werkstatt", titel: "Borins Werkstatt", ort: "Dorf: Nebenquests", fertigkeit: "lesen", thema: "Bestellung und Arbeitsanleitung verstehen" },
+  { id: "dorffest_1_hoeren", titel: "Dorffest 1: Aldrics Geschichte", ort: "Dorf: Dorffest", fertigkeit: "hoeren", thema: "Einen Bericht verstehen (A/B/C)" },
+  { id: "dorffest_1_text", titel: "Dorffest 1: Wie ich ankam", ort: "Dorf: Dorffest", fertigkeit: "schreiben", thema: "Freier Text: von Erfahrungen berichten" },
+  { id: "dorffest_2_muschel", titel: "Dorffest 2: Wilmas Muschelfon", ort: "Dorf: Dorffest", fertigkeit: "hoeren", thema: "Telefonnachrichten und Ansagen" },
+  { id: "dorffest_2_brief", titel: "Dorffest 2: Brief vom Müller", ort: "Dorf: Dorffest", fertigkeit: "lesen", thema: "Brief mit Wortliste und Betreff" },
+  { id: "dorffest_2_anzeige", titel: "Dorffest 2: Kätzchen suchen ein Zuhause", ort: "Dorf: Dorffest", fertigkeit: "schreiben", thema: "Freier Text: eine Anzeige" },
+  { id: "dorffest_3_interview", titel: "Dorffest 3: Finn im Radio", ort: "Dorf: Dorffest", fertigkeit: "hoeren", thema: "Ein Interview verstehen (richtig/falsch)" },
+  { id: "dorffest_3_beitrag", titel: "Dorffest 3: Antwort auf Finns Beitrag", ort: "Dorf: Dorffest", fertigkeit: "schreiben", thema: "Freier Text: Beitrag mit Wiedergabe, Erfahrungen, Meinung" },
+  { id: "dorffest_4_bericht", titel: "Dorffest 4: Linas Bericht", ort: "Dorf: Dorffest", fertigkeit: "lesen", thema: "Abschnitte zuordnen" },
+  { id: "dorffest_4_gespraech", titel: "Dorffest 4: Ein schwieriges Gespräch", ort: "Dorf: Dorffest", fertigkeit: "sprechen", thema: "Einen Wunsch sagen, auf Einwände reagieren" },
+  { id: "dorffest_5_brief", titel: "Dorffest 5: Finns Brief an Lina", ort: "Dorf: Dorffest", fertigkeit: "schreiben", thema: "Einen persönlichen Brief ordnen und ergänzen" },
+  { id: "dorffest_5_tratsch", titel: "Dorffest 5: Tratsch am Brunnen", ort: "Dorf: Dorffest", fertigkeit: "hoeren", thema: "Meinungen zuordnen" },
+  { id: "dorffest_5_einladung", titel: "Dorffest 5: Eine Einladung zum Fest", ort: "Dorf: Dorffest", fertigkeit: "schreiben", thema: "Freier Text: eine Einladung" },
+  { id: "dorffest_6_szenen", titel: "Dorffest 6: Auf dem Fest", ort: "Dorf: Dorffest", fertigkeit: "hoeren", thema: "Kurze Szenen verstehen (A/B/C)" },
 ];
 
 export const TEXT_NAMEN = {
@@ -101,6 +114,10 @@ export const TEXT_NAMEN = {
   vocantia_stichworte: "Meine Stichwörter für die Präsentation (Bühne am See)",
   pruefung_schreiben: "Probeprüfung: Mein Forumsbeitrag (Grotte der Schreiber)",
   pruefung_stichworte: "Probeprüfung: Stichwörter für die Präsentation (Kaverne der Stimmen)",
+  dorffest_ankunft: "Dorffest: Wie ich ankam (Dorfblatt)",
+  dorffest_anzeige: "Dorffest: Anzeige für Mimis Kätzchen",
+  dorffest_beitrag: "Dorffest: Antwort auf Finns Beitrag im Dorfblatt",
+  dorffest_einladung: "Dorffest: Meine Einladung zum Fest",
 };
 
 // Bezug zur DSD-I-PRO-Prüfung (siehe docs/dsd_pruefung.md). Wird über den Aufgaben und vor Bosskämpfen
@@ -156,6 +173,19 @@ export const DSD_BEZUG = {
   schattenzahn_schreiben: ["wie", `${SK}: die ganze Prüfung`],
   schattenzahn_sprechen: ["wie", `${MK}: Teil 1 und Teil 2`],
   schattenzahn_boss: ["uebung", "alle vier Prüfungsteile"],
+  dorffest_1_hoeren: ["wie", `${HV}, Teil 4 (Bericht, A/B/C)`],
+  dorffest_1_text: ["uebung", `${SK}, Teilaufgabe 2 (eigene Erfahrungen)`],
+  dorffest_2_muschel: ["wie", `${HV}, Teil 2 (Telefonnachrichten und Ansage)`],
+  dorffest_2_brief: ["wie", `${LV}, Teil 1 (Brief mit Wortliste und Betreff)`],
+  dorffest_2_anzeige: ["uebung", `${SK} (einen Text für Leser schreiben)`],
+  dorffest_3_interview: ["wie", `${HV}, Teil 3 (Interview, richtig/falsch)`],
+  dorffest_3_beitrag: ["wie", `${SK} (Beitrag mit allen drei Teilaufgaben)`],
+  dorffest_4_bericht: ["wie", `${LV}, Teil 2 (Abschnitte zuordnen)`],
+  dorffest_4_gespraech: ["uebung", `${MK} (einen Wunsch sagen und reagieren)`],
+  dorffest_5_brief: ["uebung", `${SK} (Aufbau eines Briefes)`],
+  dorffest_5_tratsch: ["wie", `${HV}, Teil 5 (Meinungen zuordnen)`],
+  dorffest_5_einladung: ["uebung", `${SK} (Anrede, Inhalt, Gruß)`],
+  dorffest_6_szenen: ["wie", `${HV}, Teil 1 (Alltagsszenen)`],
 };
 
 /** Kurzer Hinweistext zum DSD-Bezug einer Quest oder null. */

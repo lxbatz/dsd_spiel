@@ -2,7 +2,9 @@
 // 1 Kachel = 2 Welteinheiten. Kachel (tx, ty) hat ihre Mitte bei (tx*2+1, ty*2+1) in x/z.
 
 import * as THREE from "../../vendor/three.module.min.js";
-import { mat } from "./figuren.js";
+import { mat, figurBauen } from "./figuren.js";
+import { AUSSEHEN } from "../grafik16/figuren.js";
+import { festSchmuck } from "../welt/dorffest_kapitel.js";
 import { bodenTexturen, wandTextur, dachTextur, holzTextur, steinTextur, markiseTextur, aushangTextur, textur, lichtTextur } from "./texturen.js";
 import { haeuserFinden } from "../grafik16/welt.js";
 import { hash } from "../grafik16/pinsel.js";
@@ -479,6 +481,111 @@ const BLOCK_DORF = new Set(["T", "~", "H", "R", "d", "f"]);
  * Baut das Dorf in die Szene.
  * Liefert dieselbe Schnittstelle wie halleBauen (siehe spiel.js).
  */
+// ---------- Das Dorffest: Wimpelketten, Laternen, Festtafel und das tanzende Paar ----------
+
+const TANZ = new THREE.Vector3(welt(17), 0, welt(12) + 0.4); // auf dem Festplatz zwischen Brunnen und Teich
+
+function festBauen(szene, animationen) {
+  const g = new THREE.Group();
+  g.visible = false;
+  szene.add(g);
+  const holz = mat("#7a5232");
+  const pfosten = [[13, 8], [20, 8], [20, 12], [13, 12], [7, 12]].map(([tx, ty]) => new THREE.Vector3(welt(tx), 0, welt(ty)));
+  for (const p of pfosten) {
+    const stange = netz(new THREE.CylinderGeometry(0.07, 0.1, 4.7, 7), holz); stange.position.set(p.x, 2.35, p.z); g.add(stange);
+    const knauf = netz(new THREE.SphereGeometry(0.13, 10, 8), mat("#e0b040", { metalness: 0.5, roughness: 0.4 })); knauf.position.set(p.x, 4.75, p.z); g.add(knauf);
+  }
+  // Wimpel (ein InstancedMesh mit Farben) und Laternen (ein InstancedMesh, leuchtend) an durchhängenden Leinen
+  const wimpelGeo = new THREE.BufferGeometry();
+  wimpelGeo.setAttribute("position", new THREE.Float32BufferAttribute([-0.19, 0, 0, 0.19, 0, 0, 0, -0.42, 0], 3));
+  wimpelGeo.computeVertexNormals();
+  const ketten = [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4]];
+  const punkte = [], laternen = [];
+  for (const [a, b] of ketten) {
+    const A = pfosten[a], B = pfosten[b];
+    const lang = A.distanceTo(B), n = Math.max(4, Math.floor(lang / 0.6));
+    const kurve = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n;
+      const p = new THREE.Vector3().lerpVectors(A, B, t);
+      p.y = 4.45 - 0.5 * 4 * t * (1 - t);
+      kurve.push(p);
+      if (i > 0 && i < n) (i % 4 === 2 ? laternen : punkte).push({ p, winkel: Math.atan2(B.x - A.x, B.z - A.z) + Math.PI / 2 });
+    }
+    const leine = netz(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(kurve), n * 2, 0.014, 4), mat("#3a2a1a"), false);
+    g.add(leine);
+  }
+  const farben = ["#e04848", "#f0c040", "#4aa0e0", "#60c060", "#e080c0", "#f4f0e8"].map((f) => new THREE.Color(f));
+  const wimpel = new THREE.InstancedMesh(wimpelGeo, new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.8 }), punkte.length);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), eins = new THREE.Vector3(1, 1, 1);
+  punkte.forEach(({ p, winkel }, i) => {
+    q.setFromEuler(new THREE.Euler(0, winkel, 0));
+    wimpel.setMatrixAt(i, m4.compose(p, q, eins));
+    wimpel.setColorAt(i, farben[i % farben.length]);
+  });
+  g.add(wimpel);
+  const laterne = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 12, 9),
+    new THREE.MeshStandardMaterial({ color: "#ffb048", emissive: "#ff9a30", emissiveIntensity: 1.6, roughness: 0.5 }), laternen.length);
+  laternen.forEach(({ p }, i) => laterne.setMatrixAt(i, m4.compose(new THREE.Vector3(p.x, p.y - 0.25, p.z), q.identity(), eins)));
+  g.add(laterne);
+  // Festtafel mit Bänken, Kuchen und Krügen
+  const tafelHolz = texturMaterial("holz", () => holzTextur("#8a5a32"));
+  const tisch = new THREE.Group();
+  const platte = netz(new THREE.BoxGeometry(5.2, 0.12, 1.1), tafelHolz); platte.position.y = 0.85; tisch.add(platte);
+  const decke = netz(new THREE.BoxGeometry(5.3, 0.02, 0.7), mat("#f4ecdc"), false); decke.position.y = 0.92; tisch.add(decke);
+  for (const sx of [-2.3, 2.3]) for (const sz of [-0.4, 0.4]) { const bein = netz(new THREE.BoxGeometry(0.1, 0.85, 0.1), tafelHolz); bein.position.set(sx, 0.42, sz); tisch.add(bein); }
+  for (const sz of [-1, 1]) { const bank = netz(new THREE.BoxGeometry(5, 0.1, 0.4), tafelHolz); bank.position.set(0, 0.48, sz); tisch.add(bank); for (const sx of [-2.2, 2.2]) { const f = netz(new THREE.BoxGeometry(0.1, 0.48, 0.35), tafelHolz); f.position.set(sx, 0.24, sz); tisch.add(f); } }
+  const essen = [["#c88a4a", 0.32, 0.14], ["#f0e0b0", 0.3, 0.16], ["#b84a3a", 0.28, 0.12], ["#e8c060", 0.3, 0.14]];
+  essen.forEach(([f, r, h], i) => { const k = netz(new THREE.CylinderGeometry(r, r, h, 16), mat(f)); k.position.set(-1.9 + i * 1.25, 0.93 + h / 2, 0); tisch.add(k); });
+  for (let i = 0; i < 6; i++) { const krug = netz(new THREE.CylinderGeometry(0.08, 0.07, 0.2, 8), mat("#8a9ab0", { metalness: 0.3 })); krug.position.set(-2.1 + i * 0.85, 1.02, i % 2 ? 0.3 : -0.3); tisch.add(krug); }
+  tisch.position.set(welt(5), 0, welt(12));
+  g.add(tisch);
+  animationen.push((t) => {
+    g.visible = festSchmuck(zustand);
+    if (g.visible) laterne.material.emissiveIntensity = 1.4 + Math.sin(t * 3) * 0.15;
+  });
+}
+
+function tanzpaarBauen(szene) {
+  const paar = new THREE.Group();
+  paar.position.copy(TANZ);
+  paar.visible = false;
+  szene.add(paar);
+  const finn = figurBauen(AUSSEHEN.npc_finn, "npc_finn");
+  const lina = figurBauen(AUSSEHEN.npc_lina, "npc_lina");
+  paar.add(finn.gruppe, lina.gruppe);
+  return {
+    def: { id: "tanzpaar", art: "npc", name: "Finn und Lina", hinweis: "Finn und Lina ansprechen", x: 0, y: 0 },
+    modell: paar,
+    dynamisch: true,
+    kopfY: 1.9,
+    async aktion() {
+      const saetze = [
+        ["Lina", "Finn tanzt gar nicht so schlecht! Nur manchmal tritt er mir auf den Fuß. Haha!"],
+        ["Finn", "Ich habe jeden Abend mit Mimi geübt. Das hat geholfen! Glaube ich."],
+        ["Lina", "Nach dem Fest gehe ich zurück nach Vocantia. Aber Finn schreibt mir jede Woche einen Brief. Das hat er versprochen!"],
+        ["Finn", "Danke für alles! Ohne dich hätte ich mich nie getraut."],
+      ];
+      const [wer, text] = saetze[Math.floor(Math.random() * saetze.length)];
+      await dialog(wer, text);
+    },
+    update(zeit, dt) {
+      const an = Boolean(zustand.erledigt.dorffest_6);
+      paar.visible = an;
+      this.interaktiv = an;
+      if (!an) return;
+      const a = zeit * 1.1;
+      const r = 0.42;
+      finn.gruppe.position.set(Math.cos(a) * r, Math.abs(Math.sin(zeit * 4.4)) * 0.05, Math.sin(a) * r);
+      lina.gruppe.position.set(-Math.cos(a) * r, Math.abs(Math.cos(zeit * 4.4)) * 0.05, -Math.sin(a) * r);
+      finn.gruppe.rotation.y = Math.atan2(-Math.cos(a), -Math.sin(a));
+      lina.gruppe.rotation.y = Math.atan2(Math.cos(a), Math.sin(a));
+      finn.animieren(zeit, 0.55, dt);
+      lina.animieren(zeit + 0.3, 0.55, dt);
+    },
+  };
+}
+
 export function dorfBauen(szene, raster, kontext) {
   const { animationen, qualitaet } = kontext;
   szene.background = null;
@@ -549,6 +656,8 @@ export function dorfBauen(szene, raster, kontext) {
       verhalten.update(zeit, dt, spieler, tempo);
     },
   }];
+  festBauen(szene, animationen);
+  zusatz.push(tanzpaarBauen(szene));
 
   return {
     blockZeichen: BLOCK_DORF,
@@ -560,5 +669,14 @@ export function dorfBauen(szene, raster, kontext) {
     zusatz,
     licht: () => {},
     kamera: { hoehe: 2.9, abstand: 6.2, maxHoehe: 7 },
+    // Zwischensequenz beim Dorffest: Die Kamera schaut auf das tanzende Paar
+    ereignis: (name) => {
+      if (name === "tanz") {
+        kontext.kino(TANZ.clone().add(new THREE.Vector3(5.5, 3.2, 6)), TANZ.clone().add(new THREE.Vector3(0, 1.1, 0)));
+        return new Promise((fertig) => setTimeout(fertig, 2600));
+      }
+      if (name === "tanz_ende") kontext.kino(null);
+      return Promise.resolve();
+    },
   };
 }

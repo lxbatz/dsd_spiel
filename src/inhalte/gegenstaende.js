@@ -78,6 +78,11 @@ export const GEGENSTAENDE = {
     icon: "🔨",
     text: "Ein Geschenk von Borin für deine Hilfe beim Gartentor. „Damit schlägt man auf das Eisen.“",
   },
+  festkranz: {
+    name: "Blumenkranz vom Dorffest",
+    icon: "💐",
+    text: "Lina und Finn haben ihn für dich geflochten. Eine Erinnerung an das schönste Fest im Dorf der Ankömmlinge.",
+  },
   katzenbild: {
     name: "Finns Bild von Mimis Kätzchen",
     icon: "🐱",

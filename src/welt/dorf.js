@@ -11,6 +11,8 @@ import { FINN_AUFGABEN, MARKT_AUFGABEN, WERKSTATT_AUFGABEN, MIMI_WILMA, MIMI_ALD
 import { aufgabenFolge } from "../ui/aufgaben.js";
 import { TITEL_MEISTER } from "./schattenzahn.js";
 import { NICHTS_OFFEN } from "./nichts.js";
+import { festAusfuehren } from "./dorffest.js";
+import { festDran, festSchritt, festWartet } from "./dorffest_kapitel.js";
 
 const DORF_QUESTS = [
   ["dorf_wilma", "Händlerin Wilma am Markt"],
@@ -142,6 +144,11 @@ async function aldric(welt) {
     for (const r of REISE) if (istErledigt(r.fertig)) erledigen(r.lobFlag);
     welt.aktualisieren();
   }
+  // Handlungsbogen „Das Dorffest“ (nach jedem geretteten Reich ein neues Kapitel)
+  if (await festAusfuehren("aldric", welt)) return;
+  const fest = festSchritt(zustand), wartet = festWartet(zustand);
+  if (fest) neben.push(`Für das Dorffest gibt es etwas zu tun (Kapitel ${fest.kapitel.nr}: ${fest.kapitel.titel}): ${fest.schritt.text}`);
+  else if (wartet) neben.push(`Für das Dorffest (Kapitel ${wartet.kapitel.nr}) mach bitte ${wartet.hinweis}.`);
   if (!reise) {
     await dialog(S, welt.dreiD
       ? [`${zustand.held?.name ?? "Held"}, ${TITEL_MEISTER} – so nennt man dich jetzt in ganz Eldoria.`,
@@ -201,11 +208,12 @@ const REISE = [
   },
 ];
 
-async function wilma() {
+async function wilma(welt) {
   const S = "Händlerin Wilma";
   const B = bild("npc_wilma");
   if (ohnePass()) return zuerstZuAldric(S, "npc_wilma");
   if (istErledigt("dorf_wilma")) {
+    if (await festAusfuehren("wilma", welt)) return;
     if (mimiSchritt() === "wilma") {
       return mimiHoeren(S, B, "Oh … hallo. Meine Stimme ist wieder da, aber jetzt habe ich ein neues Problem. Hör mir bitte gut zu!",
         "dorf_mimi_start", "Wilmas Nachricht", MIMI_WILMA, "Danke! Frag zuerst Aldric vor dem Rathaus. Er ist jeden Morgen früh unterwegs.");
@@ -261,6 +269,7 @@ async function borin(welt) {
   const B = bild("npc_borin");
   if (ohnePass()) return zuerstZuAldric(S, "npc_borin");
   if (istErledigt("dorf_borin")) {
+    if (await festAusfuehren("borin", welt)) return;
     if (istErledigt("dorf_finn_brief") && !istErledigt("dorf_finn")) return finnSprichtMitBorin();
     if (mimiSchritt() === "borin") {
       await mimiHoeren(S, B, "Eine rote Katze? Warte mal …", "dorf_mimi_borin", "Borin hat etwas gehört", MIMI_BORIN,
@@ -268,6 +277,12 @@ async function borin(welt) {
       return;
     }
     if (nebenquestsOffen() && !istErledigt("dorf_werkstatt")) return werkstatt(welt);
+    if (istErledigt("dorffest_4")) {
+      await dialog(S, istErledigt("dorffest_6")
+        ? "Schau dir die beiden an! Meine Lina und mein Finn. Ich bin der glücklichste Schmied von ganz Eldoria."
+        : "Meine Lina ist wieder da! Jeden Morgen stehen wir jetzt zusammen am Amboss. Wie früher, als sie klein war.", B);
+      return;
+    }
     await dialog(S, istErledigt("dorf_werkstatt")
       ? "Das Gartentor ist fertig und der Rat ist zufrieden. Du hast Talent fürs Handwerk!"
       : "Finn ist wieder da! Er war bei der Katze von Wilma. Danke noch einmal!", B);
@@ -289,10 +304,11 @@ async function borin(welt) {
 
 // ---------- Nebenquests: Finn und die Werkstatt ----------
 
-async function finn() {
+async function finn(welt) {
   const S = "Finn";
   const B = bild("npc_finn");
   const name = zustand.held?.name ?? "du";
+  if (await festAusfuehren("finn", welt)) return;
   if (!nebenquestsOffen()) {
     await dialog(S, "Hallo! Ich bin Finn, Borins Lehrling. Danke, dass du Borin geholfen hast. Ich war nur bei Mimi – sie hatte Hunger.", B);
     return;
@@ -300,6 +316,14 @@ async function finn() {
   if (mimiSchritt() === "finn") {
     await mimiHoeren(S, B, "Du suchst Mimi? Komm näher, ich muss leise sprechen!", "dorf_mimi_finn", "Finns Geheimtipp", MIMI_FINN,
       "Der Korb steht hinter Wilmas Garten, am alten Holzzaun. Leise!");
+    return;
+  }
+  if (istErledigt("dorffest_5")) {
+    await dialog(S, "Lina hat noch nicht geantwortet … Glaubst du, sie mag mich? Ich übe jeden Abend tanzen. Mit Mimi.", B);
+    return;
+  }
+  if (istErledigt("dorffest_3")) {
+    await dialog(S, "Lina ist zurück? … Oh. Sie ist noch schöner als früher. Ich meine … Sie ist nett. Sehr nett.", B);
     return;
   }
   if (istErledigt("dorf_finn")) {
@@ -366,6 +390,7 @@ async function werkstatt(welt) {
 }
 
 async function katzenkorb(welt) {
+  if (await festAusfuehren("katzenkorb", welt)) return;
   if (mimiSchritt() === "korb") {
     await dialog("Alter Korb", [
       "Du gehst ganz leise zum Korb und schaust hinein …",
@@ -376,9 +401,23 @@ async function katzenkorb(welt) {
     welt?.aktualisieren?.();
     return;
   }
-  await dialog("Alter Korb", istErledigt("dorf_mimi_gefunden")
+  await dialog("Alter Korb", istErledigt("dorffest_2_anzeige")
+    ? "Der Korb ist leer. Die Kätzchen wohnen jetzt bei drei Familien im Dorf, und Mimi schläft wieder auf Finns Büchern."
+    : istErledigt("dorf_mimi_gefunden")
     ? "Mimi und ihre drei Kätzchen schlafen im Heu. Pssst!"
     : "Ein alter Korb voller Heu am Holzzaun.");
+}
+
+// ---------- Lina, Borins Tochter (Handlungsbogen „Das Dorffest“) ----------
+
+async function lina(welt) {
+  if (await festAusfuehren("lina", welt)) return;
+  const S = "Lina", B = bild("npc_lina");
+  await dialog(S, istErledigt("dorffest_5")
+    ? "Finn denkt, ich habe seinen Brief nicht gelesen. Dabei habe ich ihn schon zehnmal gelesen! Psst!"
+    : istErledigt("dorffest_4")
+    ? "Papa und ich arbeiten jetzt zusammen. Er sagt, ich schlage den Hammer schon fast so gut wie er. Fast!"
+    : "Hallo! Ich bin Lina, Borins Tochter.", B);
 }
 
 async function gartentor() {
@@ -406,7 +445,8 @@ async function brett() {
   await belohnung({ xp: 50, grund: "Quest abgeschlossen: Der Aushang", fanfare: true });
 }
 
-async function brunnen() {
+async function brunnen(welt) {
+  if (await festAusfuehren("brunnen", welt)) return;
   await dialog("Brunnen", "Das Wasser ist klar und kalt. Im Wasser siehst du dein Spiegelbild. Du siehst mutig aus!");
 }
 
@@ -466,26 +506,31 @@ export default {
     { id: "aldric", art: "npc", name: "Ratsältester Aldric", bild: "npc_aldric", x: 16, y: 5, aktion: aldric,
       marker: (z) => !z.erledigt.dorf_heldenpass || (!z.erledigt.dorf_abschluss && DORF_QUESTS.every(([id]) => z.erledigt[id])) ? true
         : mimiSchritt(z) === "aldric" ? "neben"
-        : globalThis.eldoriaDreiD && REISE.some((r) => z.erledigt[r.fertig] && !z.erledigt[r.lobFlag]) ? true : false },
+        : globalThis.eldoriaDreiD && REISE.some((r) => z.erledigt[r.fertig] && !z.erledigt[r.lobFlag]) ? true
+        : festDran(z, "aldric") ? "neben" : false },
     { id: "wilma", art: "npc", name: "Händlerin Wilma", bild: "npc_wilma", x: 6, y: 9, aktion: wilma,
       marker: (z) => z.erledigt.dorf_heldenpass && !z.erledigt.dorf_wilma ? true
-        : z.erledigt.dorf_wilma && nebenquestsOffen(z) && (!z.erledigt.dorf_markt || ["wilma", "wilma_ende"].includes(mimiSchritt(z))) ? "neben" : false },
+        : z.erledigt.dorf_wilma && nebenquestsOffen(z) && (!z.erledigt.dorf_markt || ["wilma", "wilma_ende"].includes(mimiSchritt(z)) || festDran(z, "wilma")) ? "neben" : false },
     { id: "stand", art: "objekt", bild: "marktstand", x: 7, y: 9, breite: 2 },
     { id: "borin", art: "npc", name: "Schmied Borin", bild: "npc_borin", x: 24, y: 5, aktion: borin,
       marker: (z) => z.erledigt.dorf_heldenpass && !z.erledigt.dorf_borin ? true
-        : z.erledigt.dorf_borin && nebenquestsOffen(z) && ((z.erledigt.dorf_finn_brief && !z.erledigt.dorf_finn) || !z.erledigt.dorf_werkstatt || mimiSchritt(z) === "borin") ? "neben" : false },
+        : z.erledigt.dorf_borin && nebenquestsOffen(z) && ((z.erledigt.dorf_finn_brief && !z.erledigt.dorf_finn) || !z.erledigt.dorf_werkstatt || mimiSchritt(z) === "borin" || festDran(z, "borin")) ? "neben" : false },
     { id: "amboss", art: "objekt", bild: "amboss", x: 26, y: 5 },
     { id: "finn", art: "npc", name: "Finn", bild: "npc_finn", x: 21, y: 6, aktion: finn,
-      sichtbar: (z) => Boolean(z.erledigt.dorf_borin),
-      marker: (z) => nebenquestsOffen(z) && (!z.erledigt.dorf_finn_brief || mimiSchritt(z) === "finn") ? "neben" : false },
+      sichtbar: (z) => Boolean(z.erledigt.dorf_borin) && !z.erledigt.dorffest_6,
+      marker: (z) => nebenquestsOffen(z) && (!z.erledigt.dorf_finn_brief || mimiSchritt(z) === "finn" || festDran(z, "finn")) ? "neben" : false },
+    { id: "lina", art: "npc", name: "Lina", bild: "npc_lina", x: 26, y: 7, aktion: lina,
+      sichtbar: (z) => Boolean(z.erledigt.vocantia_finale) && !z.erledigt.dorffest_6 && Boolean(globalThis.eldoriaDreiD),
+      marker: (z) => (festDran(z, "lina") ? "neben" : false) },
     { id: "katzenkorb", art: "objekt", name: "Alter Korb", bild: "katzenkorb", x: 4, y: 15, aktion: katzenkorb, hinweis: "In den Korb schauen",
       leuchtet: (z) => Boolean(z.erledigt.dorf_mimi_gefunden),
-      marker: (z) => (mimiSchritt(z) === "korb" ? "neben" : false) },
+      marker: (z) => (mimiSchritt(z) === "korb" || festDran(z, "katzenkorb") ? "neben" : false) },
     { id: "gartentor", art: "objekt", name: "Gartentor", bild: "gartentor", x: 9, y: 14, breite: 2, aktion: gartentor, hinweis: "Das Gartentor ansehen",
       sichtbar: (z) => Boolean(z.erledigt.dorf_werkstatt) && Boolean(globalThis.eldoriaDreiD) },
     { id: "brett", art: "objekt", name: "Schwarzes Brett", bild: "brett", x: 12, y: 9, aktion: brett, hinweis: "Aushang lesen",
       marker: (z) => z.erledigt.dorf_heldenpass && !z.erledigt.dorf_brett },
-    { id: "brunnen", art: "objekt", name: "Brunnen", bild: "brunnen", x: 17, y: 10, aktion: brunnen, hinweis: "In den Brunnen schauen" },
+    { id: "brunnen", art: "objekt", name: "Brunnen", bild: "brunnen", x: 17, y: 10, aktion: brunnen, hinweis: "In den Brunnen schauen",
+      marker: (z) => (festDran(z, "brunnen") ? "neben" : false) },
     { id: "portal", art: "portal", name: "Portal nach Lythara", x: 14, y: 17, breite: 2, aktion: portal, hinweis: "Portal benutzen",
       aktiv: (z) => Boolean(z.erledigt.dorf_abschluss) },
   ],

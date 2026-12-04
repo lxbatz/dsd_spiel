@@ -1,6 +1,7 @@
 // Aufgabenliste (Fenster „Aufgaben“): Was ist erledigt, was kommt als Nächstes?
 
 import { INSELN } from "../inhalte/lythara_inseln.js";
+import { festZiele } from "./dorffest_kapitel.js";
 
 function hauptziele(z) {
   const e = (id) => Boolean(z.erledigt[id]);
@@ -108,5 +109,5 @@ const NEBEN = [
 export function ziele(z) {
   const liste = hauptziele(z);
   if (!z.erledigt.lythara_q1_boss) return liste;
-  return [...liste, ...NEBEN.map(([id, text]) => ({ text: `Nebenquest im Dorf (freiwillig) – ${text}`, erledigt: Boolean(z.erledigt[id]) }))];
+  return [...liste, ...NEBEN.map(([id, text]) => ({ text: `Nebenquest im Dorf (freiwillig) – ${text}`, erledigt: Boolean(z.erledigt[id]) })), ...festZiele(z)];
 }

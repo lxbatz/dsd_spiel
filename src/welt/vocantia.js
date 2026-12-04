@@ -33,6 +33,27 @@ const ORTE = {
   vocantia_q5: [27, 35],
 };
 
+// Lina, Borins Tochter aus dem Dorf der Ankömmlinge: Lehrling bei Torvald, mit ihm eingefroren (Dorffest, Kapitel 4)
+async function lina() {
+  const B = bild("npc_lina");
+  if (!istErledigt("vocantia_q3")) {
+    await dialog("Junge Frau im Eis", [
+      "Neben Torvalds Amboss steht eine junge Frau im Eis. Sie trägt eine Lederschürze und hält eine Zange in der Hand.",
+      "Sie hat lange blonde Haare und blaue Augen. Irgendwie erinnert sie dich an jemanden aus dem Dorf der Ankömmlinge …",
+    ]);
+    return;
+  }
+  if (istErledigt("vocantia_finale")) {
+    await dialog("Lina", "Das Tal ist frei! Torvald gibt mir Urlaub. Ich fahre nach Hause, ins Dorf der Ankömmlinge – zu meinem Vater! Wir sehen uns dort.", B);
+    return;
+  }
+  await dialog("Lina", [
+    "Danke! Endlich kann ich wieder sprechen! Ich bin Lina, Torvalds Lehrling.",
+    "Ich komme aus dem Dorf der Ankömmlinge. Mein Vater ist Borin, der Schmied! Kennst du ihn?",
+    "Ein ganzes Jahr war ich im Eis? Oh nein … Mein Vater hat so lange nichts von mir gehört. Wenn das Tal frei ist, fahre ich sofort nach Hause.",
+  ], B);
+}
+
 async function runa() {
   const B = bild("npc_runa");
   const name = zustand.held?.name ?? "Wanderer";
@@ -209,6 +230,8 @@ export default {
       leuchtet: (z) => Boolean(z.erledigt[q.id]),
       marker: (z) => Boolean(z.erledigt.vocantia_intro) && !z.erledigt[q.id],
     })),
+    { id: "lina_vocantia", art: "npc", name: "Lina", bild: "npc_lina", x: 7, y: 18, aktion: lina, hinweis: "Ansprechen",
+      eis: true, frei: (z) => Boolean(z.erledigt.vocantia_q3), leuchtet: (z) => Boolean(z.erledigt.vocantia_q3), drehung: 0.6 },
     { id: "marktstand", art: "objekt", name: "Marktstand", bild: "marktstand", x: 18, y: 20, breite: 2, leuchtet: (z) => Boolean(z.erledigt.vocantia_q2) },
     { id: "amboss", art: "objekt", name: "Amboss", bild: "amboss", x: 12, y: 19, leuchtet: (z) => Boolean(z.erledigt.vocantia_q3) },
     { id: "ratsfeuer", art: "objekt", name: "Ratsfeuer", bild: "ratsfeuer", x: 37, y: 19, leuchtet: (z) => Boolean(z.erledigt.vocantia_q4) },

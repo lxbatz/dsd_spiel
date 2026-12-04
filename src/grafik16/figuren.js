@@ -46,6 +46,10 @@ export const AUSSEHEN = {
     haut: "#f6d4b4", haare: "#c4472a", frisur: "kurz",
     kleid: "#7a5230", akzent: "#e8d8b0", hose: "#3a5a9a", stiefel: "#4a2a1a", extra: "buch",
   },
+  npc_lina: {
+    haut: "#f6d6b8", haare: "#ecc858", frisur: "zopf", wangen: true,
+    kleid: "#b8383a", akzent: "#e8d8b0", hose: "#5a3a2a", stiefel: "#4a2a1a", schuerze: "#7a5230", armeHaut: true,
+  },
   npc_orpheon: {
     haut: "#e2b48c", haare: "#e8e4dc", frisur: "lang", bart: "lang", bartfarbe: "#ece8e0",
     kleid: "#f2ece0", akzent: "#3a7ab8", hose: "#f2ece0", stiefel: "#8a6a40", robe: true, extra: "wanderstab",

@@ -4,6 +4,7 @@
 // „Testspielstand“ markiert – das Lehrerzimmer zeigt ihn mit 🧪 an.
 
 import { INSELN } from "./lythara_inseln.js";
+import { KAPITEL } from "../welt/dorffest_kapitel.js";
 
 // Fortschritt in Spielreihenfolge: [Markierung, XP, Gegenstand]
 const SCHRITTE = [
@@ -107,6 +108,19 @@ for (const q of INSELN) TEXT_ZU[q.text.id] = q.text.id;
 /**
  * Die Sprungpunkte. bis: letzte Markierung, die schon erledigt ist (null = nichts erledigt).
  */
+// Dorffest: Für Kapitel n gelten die alten Nebenquests und alle Kapitel davor als erledigt (extra).
+function festPunkte() {
+  const NEBEN = ["dorf_finn_brief", "dorf_finn", "dorf_markt", "dorf_werkstatt", "dorf_mimi_start", "dorf_mimi_aldric", "dorf_mimi_borin", "dorf_mimi_finn", "dorf_mimi_gefunden", "dorf_mimi"];
+  const LOB = ["aldric_lob_lythara", "aldric_lob_aurelia", "aldric_lob_scriptoria", "aldric_lob_vocantia", "aldric_lob_schattenzahn"];
+  return KAPITEL.map((k, i) => ({
+    id: `dorffest_${k.nr}`,
+    name: `Dorffest, Kapitel ${k.nr}: ${k.titel} (nach ${k.reich})`,
+    bis: k.nach, karte: "dorf", spawn: "vonLythara",
+    extra: [...NEBEN, ...LOB.slice(0, [0, 1, 2, 3, 3, 4][i] + 1), ...KAPITEL.slice(0, i).flatMap((v) => [...v.schritte.map((s) => s.id), v.id])],
+  }));
+}
+const DORFFEST = festPunkte();
+
 export const SPRUNGPUNKTE = [
   { id: "dorf", name: "Dorf: Anfang (Heldenpass bei Aldric)", bis: null, karte: "dorf", spawn: "start" },
   { id: "dorf_quests", name: "Dorf: Heldenpass fertig, Wilma, Borin und Brett offen", bis: "dorf_heldenpass", karte: "dorf", spawn: "start" },
@@ -157,7 +171,9 @@ export const SPRUNGPUNKTE = [
   { id: "schattenzahn_sprechen", name: "Schattenzahn: Kaverne der Stimmen (Probeprüfung Sprechen + Endkampf)", bis: "schattenzahn_schreiben", karte: "schattenzahn", spawn: "sprechen" },
   { id: "schattenzahn_boss", name: "Schattenzahn: vor dem Endkampf gegen Morgrath", bis: "schattenzahn_sprechen", karte: "schattenzahn", spawn: "sprechen" },
   { id: "schattenzahn_ende", name: "Eldoria gerettet (Ende des Spiels)", bis: "schattenzahn_finale", karte: "schattenzahn", spawn: "start" },
+  ...DORFFEST,
 ];
+
 
 const TESTHELD = {
   name: "Testheld", alter: "16", land: "Deutschland", wohnort: "Köln", sprachen: "Deutsch, Englisch",
@@ -180,6 +196,7 @@ export function sprungZustand(punkt, alt) {
     const t = TEXT_ZU[id];
     if (t) texte[t] = alt.texte?.[t] ?? { text: BEISPIELTEXTE[t], datum: jetzt };
   }
+  for (const id of punkt.extra ?? []) erledigt[id] = true;
   return {
     ...alt,
     held: punkt.bis ? (alt.held ?? { ...TESTHELD }) : alt.held,

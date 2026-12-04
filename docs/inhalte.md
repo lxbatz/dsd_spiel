@@ -9,6 +9,7 @@ Alle Lerninhalte liegen in `src/inhalte/`. Für neue Aufgaben muss man nichts am
 | `lythara_q1.js` | Lythara Quest 1: die fünf Tore, die Einleitung am Pult, der Torwächter |
 | `lythara_inseln.js` | Lythara Quests 2–5 und Finale (Inseln der Stimmen): je drei Echo-Kristalle, ein Text am Pult und ein Wächter; das Buch der Stimmen |
 | `dorf_neben.js` | Nebenquests im Dorf: Finns Geheimnis, Ein Tag am Marktstand, Borins Werkstatt (mit Lesetexten) |
+| `dorffest.js` | Handlungsbogen „Das Dorffest“: Aufgaben der sechs Kapitel (Hörtexte, Lesetexte, Schreibaufgaben). Kapitel, Freischaltung und Schritte stehen in `src/welt/dorffest_kapitel.js`, die Dialoge in `src/welt/dorffest.js` |
 | `aurelia_q1.js` | Aurelia Quest 1: Durchsagen an den Rufmuscheln, Reisende beraten (Hörtexte mit Gong) |
 | `vocantia.js` | Vocantia (Sprechen): die fünf Quests (Erste Worte, Markt der Rollen, Halle der Dinge, Ratsrunde, Bühne am See) und der Schweigekönig |
 | `scriptoria_q5.js` | Scriptoria Quest 5: Überschriften zuordnen (Lesen Teil 5), Endkampf gegen den Bibliothekar der Schatten |
@@ -293,6 +294,24 @@ Ein Tor (`art: "tor"`) öffnet sich in 3D von selbst mit Staub und Funken, sobal
 `src/grafik3d/intro.js` zeigt zu jeder Tafel des Prologs (`PROLOG` in `src/start.js`) eine Szene. `titelZeigen` bekommt dafür `intro: { szene(nr), ende() }` (siehe `src/main3d.js`); die 16-Bit-Version zeigt den Prolog weiter ohne Szenen. Die Reiche werden nur für das Intro gebaut: Während des Intros gelten vorübergehend die Fortschritte bis zur Befreiung aller vier Reiche (damit sie „schön“ aussehen), danach wird der Zustand zurückgesetzt und die Intro-Karten werden verworfen. Die Kamerafahrten über die Reiche stehen in `REICHE` (Kachelkoordinaten). Szenen wechseln mit `spiel.ueberblenden(fn)`: Das letzte Bild bleibt als Standbild stehen und blendet über die neue Szene aus. Das Sprachsiegel ist ein gemeinsames Modell (`src/grafik3d/siegel.js`), Morgrath kann mit `schlagen(u)` mit dem Streitkolben zuschlagen.
 
 **Musik und Mikrofon:** Solange der Stimmkristall das Mikrofon benutzt, schweigt die Hintergrundmusik (`mikrofonStille` in `src/musik.js`), damit sie nicht mitgemessen oder mit aufgenommen wird. Beim Weitergehen (`sprechenStoppen`) kommt sie zurück.
+
+## Handlungsbogen „Das Dorffest“
+
+Nach jedem geretteten Reich öffnet sich im Dorf ein neues Kapitel. Die Kapitel kommen nacheinander, und jedes Kapitel hat zwei oder drei Schritte bei verschiedenen Figuren (blaues Zeichen). Die Aufgaben sind etwas leichter als in den Reichen, folgen aber den Prüfungsformaten.
+
+| Kapitel | frei nach | Schritte | Prüfungsbezug |
+|---|---|---|---|
+| 1 Wie Aldric ankam | Lythara | Aldric erzählt · eigener Text fürs Dorfblatt | Hören Teil 4 · Schreiben: Erfahrungen |
+| 2 Wilmas Ärger mit den Lieferanten | Aurelia (und „Mimi ist weg!“) | Muschelfon · Brief vom Müller · Anzeige am Katzenkorb | Hören Teil 2 · Lesen Teil 1 · Schreiben: Anzeige |
+| 3 Finn kommt aus Lumen zurück | Scriptoria (und „Finns Geheimnis“) | Interview im Radio · Antwort auf Finns Beitrag | Hören Teil 3 · Schreiben wie in der Prüfung |
+| 4 Lina kommt nach Hause | Vocantia | Linas Bericht · Gespräch mit Borin | Lesen Teil 2 · Sprechen vorbereiten |
+| 5 Finns Brief an Lina | Vocantia | Brief ordnen · Tratsch am Brunnen · Einladung | Brief · Hören Teil 5 · Schreiben: Einladung |
+| 6 Das Dorffest | Schattenzahn | Szenen auf dem Fest · Festrede und Tanz | Hören Teil 1 |
+
+- Ein neuer Schritt braucht einen Eintrag in `KAPITEL` (`src/welt/dorffest_kapitel.js`, mit `npc` = id des Objekts im Dorf) und eine Funktion in `SCHRITTE` (`src/welt/dorffest.js`). Die Figuren rufen `festAusfuehren(npc, welt)` auf; liegt der nächste Schritt bei derselben Figur, geht es direkt weiter.
+- Lina steht in Vocantia eingefroren neben Torvald und taut mit ihm auf (Quest 3). Ab `vocantia_finale` ist sie im Dorf.
+- Der Festschmuck (Wimpel, Laternen, Festtafel) hängt, sobald Kapitel 6 offen ist (`festSchmuck`), das tanzende Paar erscheint nach dem Fest (`src/grafik3d/welt.js`).
+- Für jedes Kapitel gibt es einen Sprungpunkt („Dorffest, Kapitel …“). Dabei gelten die alten Nebenquests und die Kapitel davor als erledigt.
 
 ## Namen der Spielwelt kursiv
 

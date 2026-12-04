@@ -10,19 +10,20 @@ export const WELTWOERTER = [
   "Eldoria", "Lythara", "Aurelia", "Scriptoria", "Vocantia", "Feste Schattenzahn", "Schattenzahn",
   "Dorf der Ankömmlinge", "Inseln der Stimmen", "Turm der Tausend Treppen", "Halle der Tausend Tore",
   "Kammern der Stimmen", "Reich der Tausend Bücher", "Hafenstadt der Glocken", "Bergdorf im Schweigen",
-  "Bücherwald", "Agora", "Kalmos",
+  "Bücherwald", "Agora", "Kalmos", "Lumen",
   // Figuren
   "Aldric", "Halvar", "Wilma", "Borin", "Torvald", "Finn", "Mimi", "Lyra", "Hedda",
   "Orpheon", "Nerea", "Ione", "Talos", "Kassia", "Timon", "Daria", "Ilias", "Daphne", "Kleon", "Fennick", "Pippo",
   "Lirien", "Mara", "Vesna", "Corvin", "Ilka", "Ambros", "Lio",
   "Runa", "Eik", "Brynja", "Sigrun", "Morgrath",
+  "Lina", "Rosa", "Jorin", "Bruno", "Ole", "Hilde", "Gerold", "Marta",
   // Wesen und Titel
   "Drachenrichter", "Schweigekönig", "Schweigefuchs", "Schweigefüchse", "Eistroll", "Schattenfürst", "Glockenhüter",
   "Bibliothekar der Schatten", "Torwächter der Quellen", "Wächter des Vergessens", "Endlose Echo", "Zauderer",
   "Hüterin der Bücher",
   // Magische Gegenstände und Orte
   "Sprachsiegel", "Siegelsplitter", "Sprechsiegel", "Stimmkristall", "Zauberspiegel",
-  "Rufmuschel", "Stimmenmuschel", "Klangperle", "Muschelfon", "Heiltrank", "Heiltränke",
+  "Rufmuschel", "Stimmenmuschel", "Klangperle", "Muschelfon", "Muschelwelle", "Heiltrank", "Heiltränke",
   "Amulett der Wortschätze", "Buch der Stimmen", "Feder der Klarheit", "Lupe der Buchstaben",
   "Leuchtende Seite", "Leuchtenden Seite", "Leuchtende Seiten", "Leuchtenden Seiten",
   "Rolle des Beobachters", "Rolle des Chronisten", "Rolle des Erzählers", "Rolle des Fürsprechers", "Rolle der Vollendung",

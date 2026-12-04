@@ -17,7 +17,7 @@ Seit dem Frühling bin ich Lehrling bei Borin, dem Schmied. Borin ist sehr nett 
 
 Am Abend lese ich. Ich lese jeden Abend, manchmal bis Mitternacht. Am liebsten lese ich Abenteuerbücher und Bücher über fremde Länder. Mein Traum ist eine Arbeit mit Büchern – so wie du in deiner Buchhandlung in Lumen.
 
-Aber ich habe Angst, mit Borin darüber zu sprechen. Er hat keine Kinder, und er sagt oft: „Eines Tages gehört die Schmiede dir, Finn.“ Ich will ihn nicht traurig machen.
+Aber ich habe Angst, mit Borin darüber zu sprechen. Seine Tochter Lina lernt weit weg in Vocantia, und seit einem Jahr schreibt sie nicht mehr. Borin glaubt, sie kommt nicht zurück. Deshalb sagt er oft: „Eines Tages gehört die Schmiede dir, Finn.“ Ich will ihn nicht traurig machen.
 
 Darf ich in den Sommerferien zwei Wochen bei dir in der Buchhandlung ein Praktikum machen? Dann weiß ich, ob der Beruf wirklich zu mir passt.
 

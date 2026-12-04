@@ -212,6 +212,16 @@ Grundsätze der Bewertung:
 - Endkampf Schweigekönig: kurze Sprechaufgaben zu Prüfungsthemen (Schule, Zukunft, Feste, Praktikum, Arbeitsplatz, Berufswahl) und Strategiefragen.
 - Das Sprechsiegel (Lehrercode) stellt sicher, dass vor dem Endkampf mindestens einmal vor echten Menschen gesprochen wurde. Die Bewertung der mündlichen Leistung bleibt bei der Lehrkraft.
 
+**Dorf: Handlungsbogen „Das Dorffest“** (nach jedem Reich ein Kapitel, bewusst etwas leichter zum Durchatmen):
+- Hören Teil 4: Aldrics Bericht, 6 Aufgaben A/B/C auf einem Blatt (Umschreibungen: „drei Uhr in der Nacht“ → *wenn die anderen schliefen*; Lockwort *Schmiede*).
+- Hören Teil 2: drei Nachrichten auf dem Muschelfon und eine Ansage, je eine Aufgabe (Zahlen als Lockwörter).
+- Lesen Teil 1: Brief vom Müller mit Wortliste, Beispiel (0) und Betreff.
+- Hören Teil 3: Finns Radiointerview, 5 × richtig/falsch (Angst ≠ Verbot, „nur in der Mittagspause“, „das weiß ich noch nicht“).
+- Lesen Teil 2: Linas Ausbildungsbericht, Beispiel Z, drei Abschnitte bleiben übrig (Lockwort *Zimmer*).
+- Hören Teil 5: Meinungen am Brunnen, vier Aussagen bleiben übrig (hier zweimal hören, mit Hinweis auf „einmal“ in der Prüfung).
+- Hören Teil 1: fünf kurze Szenen auf dem Fest, je eine Aufgabe (Korrekturen am Ende, Verneinung im Aufgabenstamm).
+- Schreiben: Erfahrungsbericht, Anzeige, Einladung und eine Antwort auf Finns Beitrag mit allen drei Teilaufgaben (Wiedergabe, Erfahrungen, begründete Meinung).
+
 **Feste Schattenzahn (finale Kampagne, Probeprüfung):**
 - Eine vollständige Probeprüfung in vier Dungeons, mit eigenen Texten zu Ausbildung, Praktikum, Arbeitsplatz, Kunden und Terminen.
 - **Hörverstehen** (24 Items):
