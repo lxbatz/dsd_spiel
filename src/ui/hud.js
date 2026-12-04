@@ -247,7 +247,11 @@ window.addEventListener("beforeunload", (e) => {
   e.returnValue = "Du hast deinen Spielstand noch nicht als Datei gespeichert.";
 });
 
-function dateiLaden(meldung) {
+/**
+ * Lädt einen Spielstand aus einer .sav-Datei.
+ * zurueck: was beim Abbrechen gezeigt wird; direkt: nach dem Laden ohne Titelbildschirm weiterspielen
+ */
+export function dateiLaden(meldung, { zurueck = menueAnzeigen, direkt = false } = {}) {
   const eingabe = el("input", { type: "file", accept: ".sav,.json,.txt", style: "display:none" });
   document.body.append(eingabe);
   eingabe.addEventListener("change", async () => {
@@ -257,9 +261,12 @@ function dateiLaden(meldung) {
     try {
       const daten = spielstandLesen(await datei.text());
       const wer = daten.held?.name ? `${daten.held.name} (${daten.xp} XP)` : `${daten.xp} XP`;
-      const ja = await bestaetigen("Spielstand laden?", `Gefunden: ${wer}. Dein jetziger Fortschritt auf diesem Gerät wird dadurch ersetzt.`, "Ja, laden");
-      if (!ja) return menueAnzeigen();
+      const hatFortschritt = Boolean(zustand.held) || zustand.xp > 0;
+      const ja = await bestaetigen("Spielstand laden?",
+        hatFortschritt ? `Gefunden: ${wer}. Dein jetziger Fortschritt auf diesem Gerät wird dadurch ersetzt.` : `Gefunden: ${wer}.`, "Ja, laden");
+      if (!ja) return zurueck();
       spielstandUebernehmen(daten);
+      if (direkt) try { sessionStorage.setItem("eldoria-direkt-weiter", "1"); } catch { /* egal */ }
       location.reload();
     } catch (e) {
       meldung.hidden = false;

@@ -2,7 +2,7 @@
 
 import { zustand, zuruecksetzen, spielzeitZaehlen, speichern } from "./zustand.js";
 import { el, zeigen, knopf, fokus, schliessen, dialog, bestaetigen } from "./ui/fenster.js";
-import { hudZeigen, codeAnzeigen, autoSicherungTakt } from "./ui/hud.js";
+import { hudZeigen, dateiLaden, autoSicherungTakt } from "./ui/hud.js";
 import "./ton.js";
 import { bild } from "./ui/bilder.js";
 import { musik } from "./musik.js";
@@ -103,13 +103,16 @@ export function titelZeigen({ beimStart, untertitel = null, titelBild = "boss_to
   if (direkt) { starten(); return; }
 
   const hatSpielstand = Boolean(zustand.held) || zustand.xp > 0;
+  const meldung = el("div", { class: "feedback", hidden: true });
+  const zurueck = () => titelZeigen({ beimStart, untertitel, titelBild, bildGroesse, intro });
+  const ladeKnopf = knopf("📂 Spiel laden", () => dateiLaden(meldung, { direkt: true, zurueck }), "knopf zweitrangig");
   const knoepfe = hatSpielstand
     ? [knopf("▶ Weiterspielen", () => { vollbildBeimStart(); starten(); }), knopf("Neues Spiel", async () => {
         const ja = await bestaetigen("Neues Spiel?", "Dein bisheriger Fortschritt auf diesem Gerät wird gelöscht.", "Ja, neu beginnen");
         if (ja) neuesSpiel();
-        else titelZeigen({ beimStart, untertitel, titelBild, bildGroesse, intro });
-      }, "knopf zweitrangig")]
-    : [knopf("▶ Das Abenteuer beginnt", neuesSpiel)];
+        else zurueck();
+      }, "knopf zweitrangig"), ladeKnopf]
+    : [knopf("▶ Das Abenteuer beginnt", neuesSpiel), ladeKnopf];
 
   zeigen(
     el("div", { class: "titelbild" },
@@ -122,11 +125,8 @@ export function titelZeigen({ beimStart, untertitel = null, titelBild = "boss_to
       untertitel ? el("p", { class: "titel-version" }, untertitel) : null,
       hatSpielstand && zustand.held ? el("p", {}, `Willkommen zurück, ${zustand.held.name}! (${zustand.xp} XP)`) : null),
     el("div", { class: "knopfleiste", style: "justify-content:center" }, knoepfe),
+    meldung,
     el("p", { class: "titel-steuerung" }, "Steuerung: Pfeiltasten oder WASD · E oder Leertaste zum Sprechen"),
-    el("p", { class: "titel-code" }, el("button", {
-      type: "button", class: "link-knopf",
-      onclick: () => codeAnzeigen({ zurueck: () => titelZeigen({ beimStart, untertitel, titelBild, bildGroesse, intro }) }),
-    }, "🔑 Code eingeben")),
   );
   fokus(knoepfe[0]);
 }
