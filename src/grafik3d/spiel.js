@@ -33,6 +33,7 @@ import { Touchsteuerung } from "./steuerung.js";
 import { Action } from "./action.js";
 import { herzenJetzt, herzenMax, herzenSetzen, vorrat, vorratAendern } from "../zustand.js";
 import { Schattenwerfer } from "./schatten.js";
+import { Zusammenfassung } from "./zusammenfassen.js";
 import { STUFEN, startStufe, gewaehlteStufe, stufeSpeichern, Messung, istTouch, geraetInfo, Leistung, bildrateAn, bildrateSetzen } from "./qualitaet.js";
 
 const BAUER = { dorf: dorfBauen, halle: halleBauen, turm: inselnBauen, nichts: nichtsBauen, aurelia: aureliaBauen, scriptoria: scriptoriaBauen, vocantia: vocantiaBauen, treppenturm: treppenturmBauen, schattenzahn: festeBauen };
@@ -395,6 +396,7 @@ export class Spiel3D {
     this.ersteAktualisierung = true;
     this.aktualisieren();
     this.ersteAktualisierung = false;
+    this.zusammenfassen(karte);
     this.action.karteGewechselt(karte);
     try { this.renderer.compile(karte.szene, this.kamera); } catch { /* egal */ }
     toast(`📍 ${karte.def.name}`);
@@ -858,6 +860,26 @@ export class Spiel3D {
     }
   }
 
+  /**
+   * Feststehende Teile je Material zusammenfassen (weniger Zeichenaufrufe, siehe zusammenfassen.js).
+   * Einmal je Karte, nachdem der Spielstand zum ersten Mal angewendet wurde. In interaktiven Objekten nur
+   * Geschwister; Marker, Ring, Held und frei laufende Tiere bleiben einzeln. Gegner kommen erst später dazu.
+   */
+  zusammenfassen(karte) {
+    if (karte.zusammenfassung) return;
+    this.schattenwerfer.ordnen(karte.szene);
+    const ausnahmen = { feste: new Set([karte.ring]), objekte: new Set() };
+    if (this.held) ausnahmen.feste.add(this.held.gruppe);
+    for (const o of karte.objekte) {
+      if (o.modell?.isObject3D) (o.dynamisch ? ausnahmen.feste : ausnahmen.objekte).add(o.modell);
+      if (o.marker?.isObject3D) ausnahmen.feste.add(o.marker);
+    }
+    // Der Probelauf spielt auch die Bewegungen der Figuren ab (z. B. Morgraths Umhang)
+    const probe = [...karte.animationen];
+    for (const o of karte.objekte) if (o.figur?.animieren && o.def) probe.push((t, dt) => o.figur.animieren(t + o.def.x, 0, dt));
+    karte.zusammenfassung = new Zusammenfassung(karte.szene, ausnahmen, probe);
+  }
+
   // ---------- Bildschleife ----------
 
   bild() {
@@ -928,6 +950,7 @@ export class Spiel3D {
       this.kamera.position.set(m.x + Math.sin(t * 0.08) * 26, 14, m.z + Math.cos(t * 0.08) * 22);
       this.kamera.lookAt(m.x, 1, m.z - 2);
     }
+    karte.zusammenfassung?.bild();
     this.renderer.info.reset();
     // Schatten: nur nahe Figuren werfen einen; auf „Mittel“ wird der Schatten nur jedes zweite Bild neu berechnet
     if (this.q.schatten) {

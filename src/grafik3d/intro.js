@@ -77,6 +77,7 @@ export class Intro {
     s.ersteAktualisierung = true;
     s.aktualisieren();
     s.ersteAktualisierung = false;
+    s.zusammenfassen(k);
     s.karte = vorher;
     for (const o of k.objekte) o.marker.visible = false;
     try { s.renderer.compile(k.szene, s.kamera); } catch { /* egal */ }
