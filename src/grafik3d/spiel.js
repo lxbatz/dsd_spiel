@@ -32,6 +32,7 @@ import { textur, lichtTextur } from "./texturen.js";
 import { Touchsteuerung } from "./steuerung.js";
 import { Action } from "./action.js";
 import { herzenJetzt, herzenMax, herzenSetzen, vorrat, vorratAendern } from "../zustand.js";
+import { Schattenwerfer } from "./schatten.js";
 import { STUFEN, startStufe, gewaehlteStufe, stufeSpeichern, Messung, istTouch, geraetInfo, Leistung, bildrateAn, bildrateSetzen } from "./qualitaet.js";
 
 const BAUER = { dorf: dorfBauen, halle: halleBauen, turm: inselnBauen, nichts: nichtsBauen, aurelia: aureliaBauen, scriptoria: scriptoriaBauen, vocantia: vocantiaBauen, treppenturm: treppenturmBauen, schattenzahn: festeBauen };
@@ -51,7 +52,9 @@ export class Spiel3D {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, this.q.pixelRatio));
     this.renderer.shadowMap.enabled = this.q.schatten;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = this.q.schattenWeich ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+    this.schattenwerfer = new Schattenwerfer();
+    this.schattenBild = 0;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.05;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -129,6 +132,7 @@ export class Spiel3D {
     if (speichern) stufeSpeichern(stufe);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, this.q.pixelRatio));
     this.renderer.shadowMap.enabled = this.q.schatten;
+    this.renderer.shadowMap.type = this.q.schattenWeich ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     for (const k of Object.values(this.karten)) {
       k.szene.traverse((o) => {
         if (o.isDirectionalLight) {
@@ -925,6 +929,13 @@ export class Spiel3D {
       this.kamera.lookAt(m.x, 1, m.z - 2);
     }
     this.renderer.info.reset();
+    // Schatten: nur nahe Figuren werfen einen; auf „Mittel“ wird der Schatten nur jedes zweite Bild neu berechnet
+    if (this.q.schatten) {
+      this.schattenwerfer.bild(karte.szene, this.kamera);
+      const neu = karte.szene !== this.schattenSzene;
+      this.schattenSzene = karte.szene;
+      this.renderer.shadowMap.autoUpdate = neu || ++this.schattenBild % this.q.schattenTakt === 0;
+    }
     if (this.q.bloom && karte.bau.bloom !== false) {
       if (!this.composer) this.composerBauen();
       if (this.renderPass.scene !== karte.szene) this.renderPass.scene = karte.szene;

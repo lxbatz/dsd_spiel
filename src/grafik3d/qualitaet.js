@@ -1,13 +1,14 @@
 // Grafikqualität: drei Stufen, automatisch passend zum Gerät gewählt.
 // Läuft das Spiel zu langsam, wird die Stufe selbsttätig gesenkt –
 // außer, jemand hat sie im Menü selbst eingestellt.
+// Schatten: „Hoch“ weich und in jedem Bild, „Mittel“ einfach und nur in jedem zweiten Bild.
 
 const SCHLUESSEL = "eldoria-grafik";
 
 export const STUFEN = {
-  hoch: { name: "Hoch", schatten: true, schattenGroesse: 1024, pixelRatio: 2, bloom: true, kerzenlichter: 6, partikel: 1 },
-  mittel: { name: "Mittel", schatten: true, schattenGroesse: 1024, pixelRatio: 1.5, bloom: false, kerzenlichter: 4, partikel: 0.75 },
-  niedrig: { name: "Niedrig", schatten: false, schattenGroesse: 512, pixelRatio: 1, bloom: false, kerzenlichter: 3, partikel: 0.45 },
+  hoch: { name: "Hoch", schatten: true, schattenGroesse: 1024, schattenWeich: true, schattenTakt: 1, pixelRatio: 2, bloom: true, kerzenlichter: 6, partikel: 1 },
+  mittel: { name: "Mittel", schatten: true, schattenGroesse: 1024, schattenWeich: false, schattenTakt: 2, pixelRatio: 1.5, bloom: false, kerzenlichter: 4, partikel: 0.75 },
+  niedrig: { name: "Niedrig", schatten: false, schattenGroesse: 512, schattenWeich: false, schattenTakt: 2, pixelRatio: 1, bloom: false, kerzenlichter: 3, partikel: 0.45 },
 };
 
 export const istTouch = () => ("ontouchstart" in window) || (window.matchMedia?.("(pointer: coarse)").matches ?? false);
