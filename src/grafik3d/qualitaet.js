@@ -1,4 +1,5 @@
 // Grafikqualität: drei Stufen, automatisch passend zum Gerät gewählt.
+// Eingebaute Intel-Grafik (typisch für Schul-PCs) startet auf „Mittel“.
 // Läuft das Spiel zu langsam, wird die Stufe selbsttätig gesenkt –
 // außer, jemand hat sie im Menü selbst eingestellt.
 // Schatten: „Hoch“ weich und in jedem Bild, „Mittel“ einfach und nur in jedem zweiten Bild.
@@ -30,12 +31,30 @@ export function stufeSpeichern(stufe) {
   } catch { /* egal */ }
 }
 
-/** Startstufe: Handy und Tablet „mittel“, sonst „hoch“. */
+/** Name des Grafikchips (einmal mit einer kleinen Probe-Leinwand ermittelt). */
+let chip;
+export function grafikChip() {
+  if (chip !== undefined) return chip;
+  chip = "";
+  try {
+    const gl = document.createElement("canvas").getContext("webgl");
+    const ext = gl?.getExtension("WEBGL_debug_renderer_info");
+    chip = String(gl ? gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) : "");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  } catch { /* egal */ }
+  return chip;
+}
+
+/** Eingebaute Intel-Grafik (UHD, HD, Iris) – auf Schul-PCs bei Full HD zu schwach für „Hoch“. Intel Arc ist eine eigene Grafikkarte. */
+export const intelGrafik = (name = grafikChip()) => /intel/i.test(name) && !/\barc\b/i.test(name);
+
+/** Startstufe: Handy „niedrig“, Tablet und eingebaute Intel-Grafik „mittel“, sonst „hoch“. */
 export function startStufe() {
   const g = gewaehlteStufe();
   if (g) return g;
   const klein = Math.min(screen.width, screen.height) < 700;
-  return istTouch() ? (klein ? "niedrig" : "mittel") : "hoch";
+  if (istTouch()) return klein ? "niedrig" : "mittel";
+  return intelGrafik() ? "mittel" : "hoch";
 }
 
 /** Misst die Bildrate und meldet, wenn eine Stufe tiefer nötig ist. */
