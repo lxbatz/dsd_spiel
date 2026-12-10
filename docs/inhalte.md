@@ -316,3 +316,11 @@ Nach jedem geretteten Reich öffnet sich im Dorf ein neues Kapitel. Die Kapitel 
 ## Namen der Spielwelt kursiv
 
 Namen von Reichen, Orten, Figuren, Wesen und magischen Gegenständen stehen in allen Texten des Spiels automatisch kursiv. So sehen Deutschlernende, dass sie diese Wörter nicht im Wörterbuch suchen müssen. Die Liste steht in `src/ui/weltwoerter.js`. Wer eine neue Figur oder einen neuen Gegenstand einbaut, trägt den Namen dort ein. Gebeugte Formen mit -s, -n, -en und -es (*Lyras*, *Klangperlen*) werden mit erkannt.
+
+## Schwierige Wörter erklären
+
+In Gesprächen (Dialoge, Fragen der Figuren, Einleitung und Ende der Kämpfe) sind schwierige Wörter der Geschichte gepunktet unterstrichen. Über dem Wort wird der Mauszeiger zur Lupe. Ein Klick (auf dem Tablet: Tippen) öffnet eine kleine Karte mit dem Wort, dem Artikel und einer Erklärung in einfachem Deutsch. Ein zweiter Klick, ein Klick daneben oder Esc schließt sie.
+
+Die Wörter stehen in `src/inhalte/wortschatz.js`: `{ formen: ["flackert", "flackern"], wort: "flackern", erklaerung: "…" }`. Unter `formen` stehen alle Formen, die im Text vorkommen; am Satzanfang großgeschriebene Formen werden automatisch erkannt. Die Erklärung ist kurz und auf A2-Niveau.
+
+Wichtig: Nur Wörter aus der Geschichte eintragen. In den Prüfungsaufgaben gibt es keine Erklärungen (markiert wird nur Sprechtext, nicht Aufgaben, Lesetexte oder Hörtexte). Namen der Spielwelt gehören nicht hierher, sondern in `src/ui/weltwoerter.js`.

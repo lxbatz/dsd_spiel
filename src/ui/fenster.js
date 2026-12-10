@@ -1,5 +1,7 @@
 // Das Overlay-Fenster für Dialoge, Aufgaben, Inventar usw.
 
+import { erklaerwoerterMarkieren, worterklaerungSchliessen } from "./worterklaerung.js";
+
 const overlay = document.getElementById("overlay");
 const fenster = document.getElementById("fenster");
 let offen = false;
@@ -32,14 +34,18 @@ export function beimSchliessen(fn) {
 
 /** Zeigt Inhalt im Fenster (öffnet es, falls nötig). */
 export function zeigen(...knoten) {
+  worterklaerungSchliessen();
   overlay.classList.remove("gespraech");
   fenster.replaceChildren(...knoten.flat().filter((k) => k !== null && k !== undefined && k !== false));
+  // Schwierige Wörter im Sprechtext unterstreichen (Klick zeigt eine Erklärung)
+  fenster.querySelectorAll(".rede").forEach(erklaerwoerterMarkieren);
   overlay.hidden = false;
   offen = true;
   fenster.scrollTop = 0;
 }
 
 export function schliessen() {
+  worterklaerungSchliessen();
   if (!offen) return;
   overlay.hidden = true;
   overlay.classList.remove("gespraech");

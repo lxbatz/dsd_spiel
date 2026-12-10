@@ -40,7 +40,7 @@ const MUSTER = new RegExp(
 );
 
 // Hier nichts verändern: Eingabefelder, schon Hervorgehobenes, Code, Name der eigenen Figur
-const AUSNAHMEN = "input, textarea, select, option, script, style, code, i, em, .weltwort, .kein-weltwort, #hud-name, canvas, svg";
+const AUSNAHMEN = "input, textarea, select, option, script, style, code, i, em, .weltwort, .kein-weltwort, .erklaerwort, .wortkarte, #hud-name, canvas, svg";
 
 /** Setzt Weltwörter in einem Textknoten kursiv (in <i class="weltwort">). */
 function textKnoten(k) {

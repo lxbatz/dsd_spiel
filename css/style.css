@@ -457,3 +457,24 @@ body.kino #angriff-knopf { opacity: 0; pointer-events: none; }
 
 /* Namen aus der Spielwelt (src/ui/weltwoerter.js): kursiv, damit Lernende sie als Namen erkennen */
 i.weltwort { font-style: italic; font-synthesis: style; }
+
+/* Worterklärungen in Gesprächen (src/ui/worterklaerung.js): unterstrichen, Mauszeiger wird zur Lupe */
+.erklaerwort {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--gold-text, #e0b84f);
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5' stroke='%23000' stroke-width='4.5'/%3E%3Cline x1='15' y1='15' x2='22.5' y2='22.5' stroke='%23000' stroke-width='6'/%3E%3Ccircle cx='10' cy='10' r='6.5' stroke='%23fff' stroke-width='2.2'/%3E%3Cline x1='15' y1='15' x2='22.5' y2='22.5' stroke='%23fff' stroke-width='3.4'/%3E%3C/g%3E%3C/svg%3E") 10 10, zoom-in;
+  border-radius: 3px;
+}
+.erklaerwort:hover, .erklaerwort.offen { background: rgba(242, 207, 116, .18); }
+.erklaerwort:focus-visible { outline: 2px solid var(--gold-text, #e0b84f); outline-offset: 1px; }
+.wortkarte {
+  position: fixed; z-index: 10000; max-width: min(320px, calc(100vw - 16px));
+  background: rgba(30, 27, 46, .98); color: var(--hell, #f5efe2);
+  border: 1px solid var(--goldrand, #c9a24e); border-radius: 10px; padding: 9px 12px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .45); font-size: 15px; line-height: 1.4;
+  animation: wortkarteAuf .12s ease-out;
+}
+.wortkarte-wort { font-weight: 700; color: var(--gold-text, #f2cf74); margin-bottom: 3px; }
+@keyframes wortkarteAuf { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
