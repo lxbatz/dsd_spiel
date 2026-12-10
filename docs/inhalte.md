@@ -324,3 +324,7 @@ In Gesprächen (Dialoge, Fragen der Figuren, Einleitung und Ende der Kämpfe) si
 Die Wörter stehen in `src/inhalte/wortschatz.js`: `{ formen: ["flackert", "flackern"], wort: "flackern", erklaerung: "…" }`. Unter `formen` stehen alle Formen, die im Text vorkommen; am Satzanfang großgeschriebene Formen werden automatisch erkannt. Die Erklärung ist kurz und auf A2-Niveau.
 
 Wichtig: Nur Wörter aus der Geschichte eintragen. In den Prüfungsaufgaben gibt es keine Erklärungen (markiert wird nur Sprechtext, nicht Aufgaben, Lesetexte oder Hörtexte). Namen der Spielwelt gehören nicht hierher, sondern in `src/ui/weltwoerter.js`.
+
+### Die Rolle der schwierigen Wörter
+
+Jedes unterstrichene Wort, das in einem Gespräch vorkommt, wird im Spielstand gespeichert (`zustand.woerter.gefunden`). Im Dorf steht vor dem Rathaus *Gelehrter Anselm* aus *Scriptoria* mit einer geöffneten Schriftrolle. Er fragt, ob man die *Rolle der schwierigen Wörter* sehen möchte. Die Rolle (`src/ui/wortrolle.js`) zeigt alle gefundenen Wörter alphabetisch: links das Wort mit Artikel, rechts dieselbe Erklärung wie auf der Wortkarte. Ein Balken zeigt, wie viele der Wörter schon gefunden sind; Wörter seit dem letzten Blick sind als „neu“ markiert. Anselm hat einen Nebenmarker, solange die Rolle noch nie geöffnet wurde und später, wenn mindestens acht neue Wörter dazugekommen sind. Neue Einträge in `wortschatz.js` erscheinen automatisch in der Rolle.

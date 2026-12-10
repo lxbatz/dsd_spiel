@@ -34,6 +34,7 @@ export const PORTRAITS = {
   npc_mara: { hintergrund: "#3a2a4a", augen: "#3a2a1a", ausdruck: "froh", szene: "bibliothek", brille: true, licht: { farbe: "#ffd890", seite: -1 } },
   npc_vesna: { hintergrund: "#1a1a3a", augen: "#e8b840", ausdruck: "ruhig", szene: "nacht", licht: { farbe: "#ffc860", seite: 1 } },
   npc_corvin: { hintergrund: "#3a2a1a", augen: "#4a6a7a", ausdruck: "weise", alt: true, brille: true, szene: "bibliothek", licht: { farbe: "#ffd890", seite: 1 } },
+  npc_anselm: { hintergrund: "#1e2a44", augen: "#5a7a5a", ausdruck: "neugierig", brille: true, szene: "bibliothek", feder: true, licht: { farbe: "#ffe0a0", seite: 1 } },
   npc_ilka: { hintergrund: "#2a4a3a", augen: "#3a7a5a", ausdruck: "neugierig", szene: "wald", licht: { farbe: "#ffe0a0", seite: -1 } },
   npc_lyra: { hintergrund: "#4a3a7a", augen: "#8a5ab0", ausdruck: "neugierig", brille: true, szene: "bibliothek", feder: true, licht: { farbe: "#ffd890", seite: -1 } },
   boss_torwaechter: { hintergrund: "#1e1a30", szene: "runen", waechter: {} },

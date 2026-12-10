@@ -589,6 +589,31 @@ function ausruestung(t, rumpf, arme, ellbogen, d) {
     t.in(b);
     ellbogen[0].rotation.x = -0.9;
   }
+  if (e === "schriftrolle") {
+    // Geöffnete Schriftrolle, mit beiden Händen vor der Brust gehalten (Schrift zeigt nach vorn)
+    const r = gruppe(rumpf, 0, SCHULTER_Y - 0.24, 0.35);
+    r.rotation.x = -0.12;
+    t.add(KASTEN(), "#f2e4bc", [0, 0, 0], [0, 0, 0], [0.4, 0.34, 0.008], { art: "stoff" });
+    for (let i = 0; i < 6; i++) {
+      t.add(KASTEN(), "#5a4630", [-0.02 + (i % 2) * 0.02, 0.11 - i * 0.045, 0.006], [0, 0, 0], [i === 0 ? 0.22 : 0.3 - (i % 3) * 0.04, 0.012, 0.004]);
+    }
+    t.add(KASTEN(), "#b83a30", [0.15, -0.12, 0.007], [0, 0, 0], [0.04, 0.04, 0.004], { art: "glanz" }); // Siegel
+    for (const s of [-1, 1]) {
+      t.add(ZYL(1, 1, 12), holz, [s * 0.215, 0, 0], [0, 0, 0], [0.03, 0.4, 0.03]);
+      t.add(ZYL(1, 1, 12), "#f2e4bc", [s * 0.215, 0, 0], [0, 0, 0], [0.036, 0.34, 0.036], { art: "stoff" });
+      for (const o of [-1, 1]) t.add(KUGEL_K(), "#e0b040", [s * 0.215, o * 0.205, 0], [0, 0, 0], 0.03, { art: "glanz" });
+    }
+    t.in(r);
+    // Arme bleiben in Haltung, auch wenn Ruhe- oder Sprechanimation sie bewegen wollen
+    anim = () => {
+      for (let i = 0; i < 2; i++) {
+        const s = i === 0 ? -1 : 1;
+        arme[i].rotation.set(-0.3, 0, s * -0.12);
+        ellbogen[i].rotation.x = -1.3;
+      }
+    };
+    anim();
+  }
   return anim;
 }
 

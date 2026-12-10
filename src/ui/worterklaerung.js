@@ -2,8 +2,10 @@
 // in Dialogfenstern unterstrichen. Über dem Wort wird der Mauszeiger zur Lupe; ein Klick (oder Tippen)
 // öffnet eine kleine Karte mit der Erklärung. Ein zweiter Klick, ein Klick daneben oder Esc schließt sie.
 // In Aufgaben gibt es diese Hilfe nicht: Markiert wird nur Text in .rede (Sprechtext der Dialoge).
+// Jedes Wort, das so vorkommt, landet in der Rolle der schwierigen Wörter (Gelehrter im Dorf).
 
 import { WORTSCHATZ } from "../inhalte/wortschatz.js";
+import { wortGefunden } from "../zustand.js";
 
 const maskieren = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const gross = (t) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -75,6 +77,7 @@ function textKnoten(k) {
     s.setAttribute("role", "button");
     s.setAttribute("aria-expanded", "false");
     s.title = "Wort erklären";
+    wortGefunden(NACH_FORM.get(m[0]).wort); // für die Rolle des Gelehrten im Dorf
     teile.append(s);
     pos = m.index + m[0].length;
   }

@@ -41,6 +41,7 @@ function neu() {
     herzen: null,        // Lebensenergie in der Welt (null = voll)
     vorrat: {},          // Hilfsmittel: id aus HILFSMITTEL -> Anzahl
     besiegt: 0,          // besiegte kleine Gegner (für die Statistik)
+    woerter: { gefunden: [], gesehen: 0 }, // schwierige Wörter aus Gesprächen (Rolle des Gelehrten im Dorf)
   };
 }
 
@@ -60,6 +61,7 @@ function ergaenzen(daten) {
   z.statistik = { ...neueStatistik(), ...(daten.statistik ?? {}) };
   z.statistik.leistung = { geraet: null, reiche: {}, abgesenkt: 0, ...(z.statistik.leistung ?? {}) };
   z.vorrat = { ...(daten.vorrat ?? {}) };
+  z.woerter = { gefunden: [], gesehen: 0, ...(daten.woerter ?? {}) };
   if (!daten.spielerId) z.spielerId = neueId();
   return z;
 }
@@ -148,6 +150,15 @@ export function geben(gegenstandId) {
 
 export function istErledigt(id) {
   return Boolean(zustand.erledigt[id]);
+}
+
+/** Ein schwieriges Wort ist in einem Gespräch vorgekommen (für die Rolle der schwierigen Wörter). */
+export function wortGefunden(wort) {
+  zustand.woerter ??= { gefunden: [], gesehen: 0 };
+  if (zustand.woerter.gefunden.includes(wort)) return false;
+  zustand.woerter.gefunden.push(wort);
+  speichern();
+  return true;
 }
 
 export function erledigen(id) {

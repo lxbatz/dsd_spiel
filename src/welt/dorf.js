@@ -13,6 +13,7 @@ import { TITEL_MEISTER } from "./schattenzahn.js";
 import { NICHTS_OFFEN } from "./nichts.js";
 import { festAusfuehren } from "./dorffest.js";
 import { festDran, festSchritt, festWartet } from "./dorffest_kapitel.js";
+import { wortrolleZeigen, neueWoerter } from "../ui/wortrolle.js";
 
 const DORF_QUESTS = [
   ["dorf_wilma", "Händlerin Wilma am Markt"],
@@ -445,6 +446,20 @@ async function brett() {
   await belohnung({ xp: 50, grund: "Quest abgeschlossen: Der Aushang", fanfare: true });
 }
 
+// Gelehrter Anselm aus Scriptoria: zeigt die Rolle der schwierigen Wörter (src/ui/wortrolle.js)
+const ANSELM = "Gelehrter Anselm";
+async function anselm() {
+  const B = bild("npc_anselm");
+  const antwort = await frage(ANSELM,
+    "Ah, du bist also ganz besonders an unserer Sprache interessiert. Möchtest du die Rolle der schwierigen Wörter sehen?",
+    ["Ja, gern!", "Nein, danke."], B);
+  if (antwort !== 0) {
+    await dialog(ANSELM, "Gut. Ich bleibe hier vor dem Rathaus. Jedes schwierige Wort aus deinen Gesprächen schreibe ich auf meine Rolle.", B);
+    return;
+  }
+  await wortrolleZeigen();
+}
+
 async function brunnen(welt) {
   if (await festAusfuehren("brunnen", welt)) return;
   await dialog("Brunnen", "Das Wasser ist klar und kalt. Im Wasser siehst du dein Spiegelbild. Du siehst mutig aus!");
@@ -508,6 +523,9 @@ export default {
         : mimiSchritt(z) === "aldric" ? "neben"
         : globalThis.eldoriaDreiD && REISE.some((r) => z.erledigt[r.fertig] && !z.erledigt[r.lobFlag]) ? true
         : festDran(z, "aldric") ? "neben" : false },
+    { id: "anselm", art: "npc", name: "Gelehrter Anselm", bild: "npc_anselm", x: 12, y: 5, aktion: anselm,
+      // Hinweis, solange die Rolle noch nie geöffnet wurde, später bei vielen neuen Wörtern
+      marker: (z) => z.erledigt.dorf_heldenpass && neueWoerter(z) > 0 && (!z.woerter?.gesehen || neueWoerter(z) >= 8) ? "neben" : false },
     { id: "wilma", art: "npc", name: "Händlerin Wilma", bild: "npc_wilma", x: 6, y: 9, aktion: wilma,
       marker: (z) => z.erledigt.dorf_heldenpass && !z.erledigt.dorf_wilma ? true
         : z.erledigt.dorf_wilma && nebenquestsOffen(z) && (!z.erledigt.dorf_markt || ["wilma", "wilma_ende"].includes(mimiSchritt(z)) || festDran(z, "wilma")) ? "neben" : false },

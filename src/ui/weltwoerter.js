@@ -14,7 +14,7 @@ export const WELTWOERTER = [
   // Figuren
   "Aldric", "Halvar", "Wilma", "Borin", "Torvald", "Finn", "Mimi", "Lyra", "Hedda",
   "Orpheon", "Nerea", "Ione", "Talos", "Kassia", "Timon", "Daria", "Ilias", "Daphne", "Kleon", "Fennick", "Pippo",
-  "Lirien", "Mara", "Vesna", "Corvin", "Ilka", "Ambros", "Lio",
+  "Lirien", "Mara", "Vesna", "Corvin", "Ilka", "Ambros", "Lio", "Anselm",
   "Runa", "Eik", "Brynja", "Sigrun", "Morgrath",
   "Lina", "Rosa", "Jorin", "Bruno", "Ole", "Hilde", "Gerold", "Marta",
   // Wesen und Titel
@@ -26,7 +26,7 @@ export const WELTWOERTER = [
   "Rufmuschel", "Stimmenmuschel", "Klangperle", "Muschelfon", "Muschelwelle", "Heiltrank", "Heiltränke",
   "Amulett der Wortschätze", "Buch der Stimmen", "Feder der Klarheit", "Lupe der Buchstaben",
   "Leuchtende Seite", "Leuchtenden Seite", "Leuchtende Seiten", "Leuchtenden Seiten",
-  "Rolle des Beobachters", "Rolle des Chronisten", "Rolle des Erzählers", "Rolle des Fürsprechers", "Rolle der Vollendung",
+  "Rolle der schwierigen Wörter", "Rolle des Beobachters", "Rolle des Chronisten", "Rolle des Erzählers", "Rolle des Fürsprechers", "Rolle der Vollendung",
   "Stimme der ersten Worte", "Stimme des Gesprächs", "Stimme der Dinge", "Stimme der Meinung", "Stimme der Bühne",
   "Ton des Hafens", "Ton des Markts", "Ton des Leuchtturms", "Ton der Werft", "Ton des Turms",
   "Briefbaum", "Baum der Erinnerungen", "Quelle der Echos", "Echo-Stein", "Spiegel der Erinnerung", "Siegeltür",

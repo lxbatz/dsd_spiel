@@ -110,6 +110,10 @@ export const AUSSEHEN = {
     haut: "#e0b898", haare: "#9a9a9a", frisur: "glatze", bart: "lang", bartfarbe: "#b8b8b8",
     kleid: "#4a3a2a", akzent: "#c8a050", hose: "#3a2a1a", stiefel: "#2a1a10", robe: true, extra: "buch",
   },
+  npc_anselm: {
+    haut: "#e8c0a0", haare: "#6a5a4a", frisur: "kurz", bart: "kurz", bartfarbe: "#7a6a5a",
+    kleid: "#2a3e6a", akzent: "#d8b860", hose: "#1e2a4a", stiefel: "#3a2a1a", robe: true, extra: "schriftrolle",
+  },
   npc_ilka: {
     haut: "#f2d0b0", haare: "#d8a040", frisur: "zopf", wangen: true,
     kleid: "#4a7a5a", akzent: "#f0e0b0", hose: "#3a4a6a", stiefel: "#4a3a2a",

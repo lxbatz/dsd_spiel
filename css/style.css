@@ -478,3 +478,24 @@ i.weltwort { font-style: italic; font-synthesis: style; }
 }
 .wortkarte-wort { font-weight: 700; color: var(--gold-text, #f2cf74); margin-bottom: 3px; }
 @keyframes wortkarteAuf { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+
+/* Rolle der schwierigen Wörter (Gelehrter Anselm im Dorf): links das Wort, rechts die Erklärung */
+.wortrolle-fortschritt { height: 10px; border-radius: 5px; background: var(--pergament-2); border: 1px solid var(--rand); overflow: hidden; margin: 4px 0 12px; }
+.wortrolle-fortschritt > div { height: 100%; background: linear-gradient(90deg, var(--gold-dunkel), var(--gold)); }
+.wortrolle {
+  margin: 0; background: #fffaf0; border: 1px solid var(--pergament-2); border-left: 4px solid var(--gold);
+  max-height: min(52vh, 460px); overflow-y: auto;
+}
+.wortrolle-zeile { display: grid; grid-template-columns: minmax(130px, 34%) 1fr; gap: 14px; padding: 7px 14px; border-bottom: 1px solid #eadcb8; }
+.wortrolle-zeile:last-child { border-bottom: 0; }
+.wortrolle-zeile.neu { background: #fff1c8; }
+.wortrolle dt { font-weight: 700; color: var(--tinte); }
+.wortrolle dd { margin: 0; color: var(--tinte-2); line-height: 1.45; }
+.wortrolle-neu {
+  display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; font-size: 11px; font-weight: 700;
+  background: var(--gold); color: var(--tinte); vertical-align: 2px;
+}
+.wortrolle-rest { color: inherit; opacity: .8; font-size: 14px; font-style: italic; margin: 10px 0 0; }
+@media (max-width: 480px) {
+  .wortrolle-zeile { grid-template-columns: 1fr; gap: 2px; }
+}
