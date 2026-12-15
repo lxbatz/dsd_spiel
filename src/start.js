@@ -69,8 +69,10 @@ function spielzeitMessen() {
  * titelBild:   Schlüssel des Bildes über dem Titel
  * bildGroesse: Anzeigegröße des Bildes in Pixeln
  * intro:       optional { szene(nr), ende() } – zeigt zu jeder Prolog-Tafel eine Szene im Hintergrund (3D)
+ * logo:        true = großer Titelbildschirm (3D): links Sprachsiegel und Schriftzug, rechts die Knöpfe,
+ *              im Hintergrund der Drachenrichter mit Rauch aus den Nüstern
  */
-export function titelZeigen({ beimStart, untertitel = null, titelBild = "boss_torwaechter", bildGroesse = 96, intro = null }) {
+export function titelZeigen({ beimStart, untertitel = null, titelBild = "boss_torwaechter", bildGroesse = 96, intro = null, logo = false }) {
   const starten = () => {
     schliessen();
     hudZeigen();
@@ -104,7 +106,7 @@ export function titelZeigen({ beimStart, untertitel = null, titelBild = "boss_to
 
   const hatSpielstand = Boolean(zustand.held) || zustand.xp > 0;
   const meldung = el("div", { class: "feedback", hidden: true });
-  const zurueck = () => titelZeigen({ beimStart, untertitel, titelBild, bildGroesse, intro });
+  const zurueck = () => titelZeigen({ beimStart, untertitel, titelBild, bildGroesse, intro, logo });
   const ladeKnopf = knopf("📂 Spiel laden", () => dateiLaden(meldung, { direkt: true, zurueck }), "knopf zweitrangig");
   const knoepfe = hatSpielstand
     ? [knopf("▶ Weiterspielen", () => { vollbildBeimStart(); starten(); }), knopf("Neues Spiel", async () => {
@@ -113,6 +115,30 @@ export function titelZeigen({ beimStart, untertitel = null, titelBild = "boss_to
         else zurueck();
       }, "knopf zweitrangig"), ladeKnopf]
     : [knopf("▶ Das Abenteuer beginnt", neuesSpiel), ladeKnopf];
+
+  if (logo) {
+    const rauch = [0, 1].map((n) => el("div", { class: `titel-nuester n${n}` },
+      el("i", {}), el("i", {}), el("i", {})));
+    zeigen(
+      el("div", { class: "titel-hg", "aria-hidden": "true" }, rauch),
+      el("div", { class: "titel-seite" },
+        el("div", { class: "titel-logo" },
+          el("img", { src: "bilder/siegel.svg", alt: "" }),
+          el("h1", { class: "kein-weltwort" },
+            el("span", { class: "titel-klein" }, "Die Chroniken von"), " ",
+            el("span", { class: "titel-gross" }, "Eldoria"))),
+        el("div", { class: "titel-menue" },
+          el("p", { class: "titel-motto" }, "Der Weg zum Sprachsiegel der Vier Reiche"),
+          untertitel ? el("p", { class: "titel-version" }, untertitel) : null,
+          hatSpielstand && zustand.held ? el("p", { class: "titel-willkommen" }, `Willkommen zurück, ${zustand.held.name}! (${zustand.xp} XP)`) : null,
+          el("div", { class: "titel-knoepfe" }, knoepfe),
+          meldung,
+          el("p", { class: "titel-steuerung" }, "Steuerung: Pfeiltasten oder WASD · E oder Leertaste zum Sprechen"))),
+    );
+    document.getElementById("overlay").classList.add("titelseite");
+    fokus(knoepfe[0]);
+    return;
+  }
 
   zeigen(
     el("div", { class: "titelbild" },

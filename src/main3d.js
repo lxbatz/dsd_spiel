@@ -13,8 +13,7 @@ spiel.vorbereiten();
 
 titelZeigen({
   beimStart: () => spiel.starten(),
-  titelBild: "boss_torwaechter",
-  bildGroesse: 128,
+  logo: true,
   // Zu den Tafeln des Prologs laufen kurze Szenen (Reiche, Siegel, Morgrath, Missverständnisse, Dorf)
   intro: { szene: (nr) => spiel.introSzene(nr), ende: () => spiel.introEnde() },
 });

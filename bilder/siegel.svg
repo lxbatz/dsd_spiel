@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -120 240 240">
+  <defs>
+    <radialGradient id="schein"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".38"/><stop offset=".55" stop-color="#ffc860" stop-opacity=".12"/><stop offset="1" stop-color="#ffc860" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="-1" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#fff1b8"/><stop offset=".35" stop-color="#f2c04e"/><stop offset=".6" stop-color="#b87a18"/><stop offset=".8" stop-color="#e9b443"/><stop offset="1" stop-color="#7a4a0a"/>
+    </linearGradient>
+    <linearGradient id="goldInnen" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fbe08a"/><stop offset="1" stop-color="#8a5a10"/></linearGradient>
+    <radialGradient id="g0" cx="-.2" cy="-.2" r="1.1"><stop offset="0" stop-color="#9ad2ff"/><stop offset=".7" stop-color="#3a8ae0"/><stop offset="1" stop-color="#1d4f9a"/></radialGradient>
+    <radialGradient id="g1" cx="1.2" cy="-.2" r="1.1"><stop offset="0" stop-color="#9af0b0"/><stop offset=".7" stop-color="#36b85a"/><stop offset="1" stop-color="#1a6e34"/></radialGradient>
+    <radialGradient id="g2" cx="1.2" cy="1.2" r="1.1"><stop offset="0" stop-color="#ffe89a"/><stop offset=".7" stop-color="#f0b42a"/><stop offset="1" stop-color="#9a6a0a"/></radialGradient>
+    <radialGradient id="g3" cx="-.2" cy="1.2" r="1.1"><stop offset="0" stop-color="#ffaa9a"/><stop offset=".7" stop-color="#e2483a"/><stop offset="1" stop-color="#8a1e18"/></radialGradient>
+    <radialGradient id="kern"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff6d8"/><stop offset="1" stop-color="#ffd27a"/></radialGradient>
+    <radialGradient id="kernSchein"><stop offset="0" stop-color="#fff8e0" stop-opacity=".9"/><stop offset="1" stop-color="#fff8e0" stop-opacity="0"/></radialGradient>
+    <filter id="schatten" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".55"/></filter>
+    <clipPath id="innen"><circle r="78"/></clipPath>
+  </defs>
+  <circle r="120" fill="url(#schein)"/>
+  <!-- Strahlen -->
+  <g stroke="#ffd98a" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round">
+    <path d="M0-114V-100M0 114V100M-114 0H-100M114 0H100M80.6-80.6l-9.9 9.9M-80.6 80.6l9.9-9.9M-80.6-80.6l9.9 9.9M80.6 80.6l-9.9-9.9"/>
+  </g>
+  <g filter="url(#schatten)">
+    <!-- äußerer Goldring mit Zacken -->
+    <circle r="96" fill="url(#gold)"/>
+    <circle r="96" fill="none" stroke="#5a3606" stroke-width="2"/>
+    <circle r="88" fill="none" stroke="#fff1b8" stroke-opacity=".6" stroke-width="1.2"/>
+    <g fill="#5a3606" fill-opacity=".55">
+      <circle cx="0" cy="-92" r="2.6"/><circle cx="0" cy="92" r="2.6"/><circle cx="-92" cy="0" r="2.6"/><circle cx="92" cy="0" r="2.6"/>
+      <circle cx="65" cy="-65" r="2"/><circle cx="-65" cy="-65" r="2"/><circle cx="65" cy="65" r="2"/><circle cx="-65" cy="65" r="2"/>
+    </g>
+    <circle r="82" fill="url(#goldInnen)"/>
+    <circle r="82" fill="none" stroke="#5a3606" stroke-width="1.5"/>
+    <!-- vier Viertel -->
+    <g clip-path="url(#innen)">
+      <path d="M0 0V-80A80 80 0 0 0-80 0Z" fill="url(#g0)"/>
+      <path d="M0 0V-80A80 80 0 0 1 80 0Z" fill="url(#g1)"/>
+      <path d="M0 0H80A80 80 0 0 1 0 80Z" fill="url(#g2)"/>
+      <path d="M0 0H-80A80 80 0 0 0 0 80Z" fill="url(#g3)"/>
+      <!-- Glanz -->
+      <ellipse cx="-14" cy="-44" rx="58" ry="30" fill="#fff" fill-opacity=".14"/>
+    </g>
+    <!-- goldenes Kreuz zwischen den Vierteln -->
+    <g fill="url(#gold)" stroke="#5a3606" stroke-width="1.2">
+      <rect x="-3.6" y="-81" width="7.2" height="162" rx="2"/>
+      <rect x="-81" y="-3.6" width="162" height="7.2" rx="2"/>
+    </g>
+    <circle r="78" fill="none" stroke="#5a3606" stroke-opacity=".5" stroke-width="1"/>
+    <!-- Zeichen der vier Kräfte (weiß) -->
+    <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+      <!-- Hören: Ohr -->
+      <g transform="translate(-38 -38)">
+        <path d="M-9 6c-1-9 1-19 10-21 9-2 15 5 14 12-1 6-6 8-8 12-2 4-1 9-6 11-4 1-6-2-6-4"/>
+        <path d="M-2 0c0-5 3-8 7-7 3 1 3 5 1 7"/>
+      </g>
+      <!-- Lesen: offenes Buch -->
+      <g transform="translate(38 -36)">
+        <path d="M0-8c-6-5-13-6-20-5v22c7-1 14 0 20 5 6-5 13-6 20-5v-22c-7-1-14 0-20 5z"/>
+        <path d="M0-8v22"/>
+      </g>
+      <!-- Schreiben: Feder -->
+      <g transform="translate(38 38)">
+        <path d="M-15 16C-6 4 4-7 16-17c-2 12-9 22-20 27l-6 1"/>
+        <path d="M-15 16l10-11"/>
+      </g>
+      <!-- Sprechen: Sprechblase -->
+      <g transform="translate(-38 38)">
+        <path d="M-16-12h32a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H-2l-9 8v-8h-5a4 4 0 0 1-4-4v-14a4 4 0 0 1 4-4z"/>
+      </g>
+    </g>
+    <!-- leuchtende Mitte -->
+    <circle r="26" fill="url(#kernSchein)"/>
+    <circle r="13" fill="url(#gold)" stroke="#5a3606" stroke-width="1.2"/>
+    <circle r="9" fill="url(#kern)"/>
+  </g>
+</svg>

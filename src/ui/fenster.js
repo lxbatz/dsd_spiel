@@ -35,7 +35,7 @@ export function beimSchliessen(fn) {
 /** Zeigt Inhalt im Fenster (öffnet es, falls nötig). */
 export function zeigen(...knoten) {
   worterklaerungSchliessen();
-  overlay.classList.remove("gespraech");
+  overlay.classList.remove("gespraech", "titelseite");
   fenster.replaceChildren(...knoten.flat().filter((k) => k !== null && k !== undefined && k !== false));
   // Schwierige Wörter im Sprechtext unterstreichen (Klick zeigt eine Erklärung)
   fenster.querySelectorAll(".rede").forEach(erklaerwoerterMarkieren);
@@ -48,7 +48,7 @@ export function schliessen() {
   worterklaerungSchliessen();
   if (!offen) return;
   overlay.hidden = true;
-  overlay.classList.remove("gespraech");
+  overlay.classList.remove("gespraech", "titelseite");
   offen = false;
   fenster.replaceChildren();
   document.activeElement?.blur?.();

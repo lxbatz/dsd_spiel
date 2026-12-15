@@ -109,3 +109,100 @@ body.kino #hud, body.kino .kompass, body.kino #joystick, body.kino #aktion-knopf
 .aussehen .wahl.gewaehlt { background: rgba(242, 207, 116, .2); border-color: var(--gold-text); color: var(--gold-text); }
 .aussehen .farbfeld { border-color: #fff5; }
 .aussehen .farbfeld.gewaehlt { outline-color: var(--gold-text); }
+
+/* ---------- Titelbildschirm (3D): links Siegel und Schriftzug, rechts die Knöpfe, hinten der Drachenrichter ---------- */
+#overlay.titelseite { background: #1a0804; padding: 0; overflow: hidden; }
+#overlay.titelseite #fenster {
+  width: 100%; max-height: none; height: 100%; padding: 0; overflow-y: auto;
+  background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none;
+}
+/* Das Bild deckt den Bildschirm wie „cover“ ab; der Rauch sitzt in Prozent auf den Nüstern */
+.titel-hg {
+  position: fixed; left: 50%; top: 50%; z-index: 0; pointer-events: none;
+  width: max(100vw, 177.78vh); height: max(56.25vw, 100vh);
+  --ty: -50%;
+  transform: translate(-50%, var(--ty));
+  background: url("../bilder/titel_drachenrichter.jpg") center / 100% 100% no-repeat;
+  animation: titel-zoom 26s ease-in-out infinite alternate;
+}
+.titel-hg::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(14, 6, 20, .82) 0%, rgba(14, 6, 20, .45) 26%, rgba(14, 6, 20, 0) 40%, rgba(14, 6, 20, 0) 60%, rgba(14, 6, 20, .45) 74%, rgba(14, 6, 20, .82) 100%),
+    radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 45%, rgba(10, 4, 10, .5) 100%);
+}
+@keyframes titel-zoom { from { transform: translate(-50%, var(--ty)) scale(1); } to { transform: translate(-50%, var(--ty)) scale(1.05); } }
+/* Himmel nach oben verlängern, falls das Bild im Hochformat nach unten rückt */
+.titel-hg::before { content: ""; position: absolute; left: 0; right: 0; bottom: 99.9%; height: 40vh; background: #190813; }
+.titel-nuester { position: absolute; width: 0; height: 0; z-index: 1; }
+.titel-nuester.n0 { left: 50.4%; top: 22%; --seite: -1; }
+.titel-nuester.n1 { left: 53.1%; top: 23.3%; --seite: 1; }
+.titel-nuester i {
+  position: absolute; left: -1.6vh; top: -1.6vh; width: 3.2vh; height: 3.2vh; border-radius: 50%;
+  background: radial-gradient(circle, rgba(235, 228, 220, .9) 0%, rgba(200, 190, 180, .55) 45%, rgba(200, 190, 180, 0) 72%);
+  opacity: 0; animation: titel-rauch 3.4s ease-out infinite;
+}
+.titel-nuester i:nth-child(2) { animation-delay: .12s; }
+.titel-nuester i:nth-child(3) { animation-delay: .24s; }
+.titel-nuester.n1 i { animation-delay: .05s; }
+.titel-nuester.n1 i:nth-child(2) { animation-delay: .17s; }
+.titel-nuester.n1 i:nth-child(3) { animation-delay: .29s; }
+@keyframes titel-rauch {
+  0% { opacity: 0; transform: translate(0, 0) scale(.3); }
+  6% { opacity: .85; }
+  45% { opacity: 0; transform: translate(calc(var(--seite) * 3vh), -4.5vh) scale(3.4); }
+  100% { opacity: 0; transform: translate(calc(var(--seite) * 3vh), -4.5vh) scale(3.4); }
+}
+.titel-seite {
+  position: relative; z-index: 1; min-height: 100%;
+  display: grid; grid-template-columns: 1fr minmax(0, 30%) 1fr; align-items: center;
+  padding: max(24px, env(safe-area-inset-top)) 3vw max(24px, env(safe-area-inset-bottom));
+}
+.titel-logo { grid-column: 1; text-align: center; }
+.titel-logo img { width: min(30vh, 24vw); height: auto; margin-bottom: -1.5vh; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .6)); }
+.titel-logo h1 { margin: 0; font-family: var(--titelschrift); font-weight: 600; line-height: 1; }
+.titel-klein {
+  display: block; font-size: min(3.1vh, 2.5vw); letter-spacing: .3em; color: #f3d68a;
+  text-shadow: 0 2px 0 #3a2204, 0 4px 14px rgba(0, 0, 0, .7);
+}
+.titel-gross {
+  display: inline-block; font-size: min(11vh, 8.6vw); letter-spacing: .04em; padding: 0 .05em;
+  background: linear-gradient(180deg, #fff6cf 0%, #f8d670 32%, #d99a26 55%, #f4c552 70%, #a2650c 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 #2a1604) drop-shadow(0 -1px 0 #2a1604) drop-shadow(1px 0 0 #2a1604) drop-shadow(-1px 0 0 #2a1604) drop-shadow(0 5px 0 #1a0c02) drop-shadow(0 8px 16px rgba(0, 0, 0, .75));
+}
+.titel-menue {
+  grid-column: 3; justify-self: center; width: min(400px, 100%);
+  background: linear-gradient(var(--glas-2), var(--glas)); border: 1px solid var(--goldrand); border-radius: 14px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .08), 0 20px 50px rgba(0, 0, 0, .6);
+  backdrop-filter: blur(6px); padding: 22px 24px; text-align: center;
+}
+.titel-motto { margin: 0 0 4px; color: var(--gold-text); font-family: var(--titelschrift); font-size: 16px; text-wrap: balance; }
+.titel-willkommen { margin: 10px 0 0; color: var(--hell); }
+.titel-version { margin: 4px 0 0; }
+.titel-knoepfe { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.titel-knoepfe .knopf { width: 100%; padding: 11px 18px; font-size: 17px; }
+.titel-menue .titel-steuerung { margin: 16px 0 0; font-size: 13px; color: var(--hell-2); }
+.titel-menue .feedback { margin-top: 12px; }
+/* Hochformat und schmale Bildschirme: Logo oben, Knöpfe unten, der Drache dazwischen */
+@media (max-aspect-ratio: 4/3), (max-width: 760px) {
+  .titel-hg { --ty: calc(-50% + 13vh); }
+  .titel-seite { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; justify-items: center; gap: 12px; }
+  .titel-logo, .titel-menue { grid-column: 1; }
+  .titel-logo { grid-row: 1; }
+  .titel-menue { grid-row: 3; }
+  .titel-logo img { width: min(16vh, 34vw); }
+  .titel-klein { font-size: min(2.6vh, 4.6vw); }
+  .titel-gross { font-size: min(8vh, 15vw); }
+  .titel-hg::after { background: linear-gradient(180deg, rgba(14, 6, 20, .92) 0%, rgba(14, 6, 20, .5) 10%, rgba(14, 6, 20, 0) 26%, rgba(14, 6, 20, 0) 50%, rgba(14, 6, 20, .8) 100%); }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 4/3) {
+  .titel-menue { padding: 14px 18px; }
+  .titel-knoepfe { margin-top: 10px; gap: 8px; }
+  .titel-knoepfe .knopf { padding: 8px 14px; font-size: 15px; }
+  .titel-menue .titel-steuerung { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .titel-hg { animation: none; }
+  .titel-nuester { display: none; }
+}
