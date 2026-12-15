@@ -13,6 +13,7 @@ Einblendungen in Full HD (1920 × 1080) für das Video für die DSD-Begleitung.
 | `04_drachenrichter_skizzen.png` | Konstruktionsblatt und Kopfstudie des Drachenrichters von Johannes Richter |
 | `05_thumbnail.png` | Vorschaubild für das Video (1920 × 1080): Logo, Held und Drachenrichter auf der Agora von *Aurelia* |
 | `05_thumbnail_1280.jpg` | dasselbe in 1280 × 720 und unter 2 MB (Größe, die Videoplattformen für Vorschaubilder erwarten) |
+| `05_thumbnail_ohne_schule.png`, `05_thumbnail_ohne_schule_1280.jpg` | dasselbe ohne den Namen der Schule, für andere Schulen |
 | `05_logo.png` | Logo mit Sprachsiegel und Schriftzug, transparenter Hintergrund |
 | `05_siegel.png`, `05_siegel.svg` | nur das Sprachsiegel (z. B. als Profilbild oder Symbol), als Bild und als Vektorgrafik |
 
