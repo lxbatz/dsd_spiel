@@ -11,5 +11,11 @@ Einblendungen in Full HD (1920 × 1080) für das Video für die DSD-Begleitung.
 | `03_fragebogen.png` | Fragebogen zum Beta-Test, Seiten 1 und 2 |
 | `03_fragebogen_alle_seiten.png` | alle vier Seiten nebeneinander |
 | `04_drachenrichter_skizzen.png` | Konstruktionsblatt und Kopfstudie des Drachenrichters von Johannes Richter |
+| `05_thumbnail.png` | Vorschaubild für das Video (1920 × 1080): Logo, Held und Drachenrichter auf der Agora von *Aurelia* |
+| `05_thumbnail_1280.jpg` | dasselbe in 1280 × 720 und unter 2 MB (Größe, die Videoplattformen für Vorschaubilder erwarten) |
+| `05_logo.png` | Logo mit Sprachsiegel und Schriftzug, transparenter Hintergrund |
+| `05_siegel.png`, `05_siegel.svg` | nur das Sprachsiegel (z. B. als Profilbild oder Symbol), als Bild und als Vektorgrafik |
 
 In der klassischen Fassung ist ein Objekt ausgeblendet, für das diese Fassung keine Grafik hat (das Gartentor aus einer späteren Nebenquest).
+
+Das Logo zeigt das *Sprachsiegel* aus dem Spiel: ein goldener Ring mit vier Vierteln für die Fertigkeiten Hören (blau), Lesen (grün), Schreiben (gold) und Sprechen (rot). Schrift: Cinzel wie im Titelbildschirm. Der Hintergrund des Vorschaubildes ist eine Aufnahme aus dem Spiel.
