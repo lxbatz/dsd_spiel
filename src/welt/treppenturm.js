@@ -47,8 +47,8 @@ async function lyra() {
     erledigen("lythara_q1_abschluss");
     await dialog(LYRA, [
       "Du hast die Rolle des Beobachters! Die erste Seite des Buches der Stimmen leuchtet wieder.",
-      "Jetzt ist das Siegel oben im Observatorium offen. Es führt hinaus zu den Inseln der Stimmen, hoch über dem Turm. Dort warten die vier anderen Schriftrollen.",
-      "Ich gehe schon voraus. Steig alle Treppen hinauf und geh durch das Siegel – ich warte auf dich!",
+      "Ich bin so schnell ich konnte die Treppen heraufgelaufen. Sieh nur: Das Siegel ist offen. Es führt hinaus zu den Inseln der Stimmen, hoch über dem Turm. Dort warten die vier anderen Schriftrollen.",
+      "Ich gehe schon voraus. Komm einfach durch das Siegel nach – ich warte drüben auf dich!",
     ], B);
     return;
   }
@@ -84,9 +84,13 @@ export default {
   },
   objekte: [
     { id: "lyra", art: "npc", name: "Meisterin Lyra", bild: "npc_lyra", x: 18, y: K.y1 - 3, aktion: lyra,
-      // Nach Quest 1 geht Lyra zu den Inseln der Stimmen voraus
-      sichtbar: (z) => !z.erledigt.lythara_q1_abschluss,
-      marker: (z) => !z.erledigt.lythara_intro || (z.erledigt.lythara_q1_boss && !z.erledigt.lythara_q1_abschluss) },
+      // Nach dem Sieg über den Torwächter kommt Lyra hinauf ins Observatorium (siehe lyra_oben)
+      sichtbar: (z) => !z.erledigt.lythara_q1_boss,
+      marker: (z) => !z.erledigt.lythara_intro },
+    { id: "lyra_oben", art: "npc", name: "Meisterin Lyra", bild: "npc_lyra", x: 17, y: OB.y0 + 2, aktion: lyra,
+      // Lyra wartet neben dem offenen Siegel; nach dem Gespräch geht sie zu den Inseln der Stimmen voraus
+      sichtbar: (z) => Boolean(z.erledigt.lythara_q1_boss && !z.erledigt.lythara_q1_abschluss),
+      marker: (z) => z.erledigt.lythara_q1_boss && !z.erledigt.lythara_q1_abschluss },
     { id: "rueckportal", art: "portal", name: "Portal ins Dorf", x: 10, y: K.y1 - 1, breite: 2, aktion: rueckportal, hinweis: "Portal ins Dorf benutzen",
       aktiv: () => true },
     ...toreObjekte,

@@ -108,7 +108,10 @@ export async function torwaechter(welt) {
   erledigen("lythara_q1_boss");
   welt.aktualisieren();
   await belohnung({ xp: 150, grund: "Bosskampf gewonnen und Quest abgeschlossen: Die Schriftrolle des Beobachters", gegenstaende: ["rolle_beobachter"] });
-  await dialog(LYRA, "Lyras Stimme hallt bis zu dir herauf: „Du hast es geschafft! Komm zu mir zum Eingang.“", bild("npc_lyra"));
+  // 3D (Turm der Tausend Treppen): Lyra kommt selbst hinauf ins Observatorium, kein Weg zurück in den Keller
+  await dialog(LYRA, welt.dreiD
+    ? "Schnelle Schritte auf der Treppe: Meisterin Lyra kommt ins Observatorium herauf. „Du hast es geschafft! Warte, ich bin gleich bei dir!“"
+    : "Lyras Stimme hallt bis zu dir herauf: „Du hast es geschafft! Komm zu mir zum Eingang.“", bild("npc_lyra"));
 }
 
 export async function siegel(welt) {
