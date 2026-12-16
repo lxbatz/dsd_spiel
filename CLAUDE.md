@@ -40,5 +40,7 @@ offiziellen Prüfungsdateien ins Repository. Nur Formate und Muster nachbauen, a
 - Neue Namen der Spielwelt (Reiche, Orte, Figuren, magische Gegenstände) in `src/ui/weltwoerter.js` eintragen. Sie erscheinen dann überall kursiv, damit Lernende sie als Namen erkennen.
 - Schwierige Wörter aus der Geschichte (nicht aus Aufgaben) mit einfacher Erklärung in `src/inhalte/wortschatz.js` eintragen. In Gesprächen sind sie unterstrichen und per Klick erklärt.
 - Sprungcodes stehen nur als SHA-256-Hash in `src/inhalte/codes.js`, die Klartext-Codes nie ins Repository.
+  **Ausdrücklicher Wunsch der Lehrkraft:** Das gilt hier ohne Ausnahme, auch nicht versteckt, verschlüsselt oder als Datei
+  in einem Unterordner. Anders als bei *Orthos* (dort liegt eine Klartext-Liste im Repository) darf das bei *Eldoria* nie passieren.
 - Vor dem Commit mit einem automatischen Playwright-Durchlauf testen (Sprungpunkt setzen, Objekte benutzen, Aufgaben lösen).
 - Keine Modellbezeichnungen in Commits, Code oder Doku.
