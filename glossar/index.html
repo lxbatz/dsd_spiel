@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Eldoria Glossar</title>
+<title>Glossar Spieleentwicklung</title>
   <link rel="icon" href="../bilder/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../bilder/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../bilder/apple-touch-icon.png">
-<meta name="description" content="Glossar zur Spieleentwicklung am Beispiel von „Die Chroniken von Eldoria“: Begriffe aus Web, 3D-Grafik, Spieldesign, Werkzeugen und KI, einfach erklärt.">
+<meta name="description" content="Glossar zur Spieleentwicklung am Beispiel von „Die Chroniken von Eldoria“ und „Orthos“: Begriffe aus Web, 3D-Grafik, Spieldesign, Werkzeugen und KI, dazu häufige Befehle, einfach erklärt.">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="../fonts/schriften.css">
@@ -16,7 +16,7 @@
      Oben eine feste Leiste mit Suche, Bereichen und A–Z; links (breit) das Stichwortverzeichnis. */
   :root {
     --bg: #eef0f4; --flaeche: #ffffff; --flaeche-2: #e4e6ee; --tinte: #1c1b2a; --tinte-2: #4f4d66; --linie: #d3d5e0;
-    --gold: #94650f; --gold-weich: #f2e6c9; --nacht: #14131f; --nacht-text: #f1ead6; --nacht-gold: #e2b553;
+    --gold: #94650f; --gold-weich: #f2e6c9; --orthos: #0a6a80; --nacht: #14131f; --nacht-text: #f1ead6; --nacht-gold: #e2b553;
     --display: "Cinzel", Georgia, "Times New Roman", serif;
     --text: "Inter", "Segoe UI", system-ui, sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -24,12 +24,12 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #11111a; --flaeche: #1b1b28; --flaeche-2: #242435; --tinte: #ecebf4; --tinte-2: #aaa8bf;
-      --linie: #2e2e42; --gold: #e2b553; --gold-weich: #33291a; color-scheme: dark;
+      --linie: #2e2e42; --gold: #e2b553; --gold-weich: #33291a; --orthos: #6fd0e6; color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
     --bg: #11111a; --flaeche: #1b1b28; --flaeche-2: #242435; --tinte: #ecebf4; --tinte-2: #aaa8bf;
-    --linie: #2e2e42; --gold: #e2b553; --gold-weich: #33291a; color-scheme: dark;
+    --linie: #2e2e42; --gold: #e2b553; --gold-weich: #33291a; --orthos: #6fd0e6; color-scheme: dark;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--tinte); font: 400 17px/1.65 var(--text); }
@@ -102,6 +102,10 @@
   article.eintrag p { margin: 0; max-width: 70ch; }
   .eldoria { font-size: 15.5px; color: var(--tinte-2); border-left: 3px solid var(--gold); padding-left: 12px; }
   .eldoria::before { content: "In Eldoria: "; font-weight: 700; color: var(--gold); }
+  .orthos { font-size: 15.5px; color: var(--tinte-2); border-left: 3px solid var(--orthos); padding-left: 12px; }
+  .orthos::before { content: "In Orthos: "; font-weight: 700; color: var(--orthos); }
+  pre.befehl { margin: 2px 0; padding: 12px 14px; font: 13.5px/1.55 var(--mono); background: var(--flaeche-2); border-radius: 8px; overflow-x: auto; max-width: 100%; }
+  pre.befehl code { background: none; padding: 0; font: inherit; white-space: pre; }
   .siehe { font-size: 14px; color: var(--tinte-2); display: flex; flex-wrap: wrap; gap: 4px 8px; }
   .siehe a { font-weight: 600; }
   mark { background: var(--gold-weich); color: inherit; border-radius: 3px; padding: 0 1px; }
@@ -115,17 +119,17 @@
 <body>
 <header class="titel">
   <div class="titel-innen">
-    <p class="ueberzeile">Die Chroniken von Eldoria · Glossar</p>
+    <p class="ueberzeile">Die Chroniken von Eldoria · Orthos · Glossar</p>
     <h1>Wie macht man ein Spiel? <span>Begriffe aus der Spieleentwicklung</span></h1>
-    <p>Three.js, Commit, Frustum Culling, Prompt: Bei der Arbeit an Eldoria fallen viele Fachwörter. Hier sind die wichtigsten erklärt, jeweils mit einem Beispiel, wo sie im Spiel vorkommen.</p>
-    <nav aria-label="Weitere Seiten"><a href="../">▸ Spiel starten</a><a href="../making-of/">▸ Making-of</a></nav>
+    <p>Three.js, Commit, Normal Map, Prompt: Bei der Arbeit an Eldoria und seinem Science-Fiction-Ableger Orthos fallen viele Fachwörter. Hier sind die wichtigsten erklärt, jeweils mit einem Beispiel, wo sie in den Spielen vorkommen, und mit Befehlen zum Ausprobieren.</p>
+    <nav aria-label="Weitere Seiten"><a href="../">▸ Eldoria spielen</a><a href="../making-of/">▸ Making-of Eldoria</a><a href="https://lxbatz.github.io/orthos/">▸ Orthos spielen</a><a href="https://lxbatz.github.io/orthos/making-of/">▸ Making-of Orthos</a></nav>
   </div>
 </header>
 
 <div class="leiste" id="leiste">
   <div class="leiste-innen">
     <div class="suche">
-      <input type="search" id="suche" placeholder="Begriff suchen, z. B. Shader, Commit, Token …" aria-label="Glossar durchsuchen" autocomplete="off">
+      <input type="search" id="suche" placeholder="Begriff suchen, z. B. Shader, Blender, git …" aria-label="Glossar durchsuchen" autocomplete="off">
       <output id="anzahl" aria-live="polite"></output>
     </div>
     <div class="bereiche" id="bereiche" role="group" aria-label="Nach Bereich filtern"></div>
@@ -138,13 +142,17 @@
   <main>
     <div class="einleitung">
       <p>Eldoria läuft komplett im Browser. Es gibt keinen eigenen Server und keine fertige Spiel-Engine wie Unity. Die Welt besteht aus Programmcode, der mit der Bibliothek Three.js 3D-Grafik erzeugt. Programmiert hat das Claude Code, ein KI-Agent. Gesteuert haben zwei Lehrkräfte mit Prompts und Rückmeldungen.</p>
+      <p>Orthos ist im Dezember 2026 aus Eldoria entstanden: dasselbe technische Grundgerüst, aber eine Raumstation statt Fantasy-Reichen, für den Deutschunterricht an Berufskollegs und Gymnasien. Dort kamen neue Techniken dazu, etwa Modelle aus Blender und Oberflächen mit Relief. Steht bei einem Begriff „In Orthos“, zeigt das Beispiel, wie er dort vorkommt. Der Bereich „Befehle und Code“ enthält kurze Beispiele zum Abtippen und Ausprobieren.</p>
       <p class="hinweis">Tipp: Oben suchen oder einen Bereich wählen. Unterstrichene Begriffe unter „Siehe auch“ führen zu verwandten Einträgen. Jeder Eintrag hat einen eigenen Link, den man zum Beispiel im Kurs teilen kann.</p>
     </div>
     <div id="liste"></div>
     <p class="leer" id="nichts" hidden>Kein Begriff gefunden. Versuche ein anderes Wort oder wähle „Alle“.</p>
     <footer class="ende">
-      <p>Dieses Glossar hat Claude Code auf Wunsch von Herrn Batzke geschrieben, für den KI-Kurs und für alle, die verstehen wollen, wie Eldoria gebaut ist. Die Beispiele beziehen sich auf den Stand von Ende November 2026.</p>
+      <p>Dieses Glossar hat Claude Code auf Wunsch von Herrn Batzke geschrieben, für den KI-Kurs und für alle, die verstehen wollen, wie Eldoria gebaut ist. Die Beispiele beziehen sich auf den Stand von Ende November 2026, die Einträge zu Orthos auf Mitte Dezember 2026.</p>
       <p>Die Chroniken von Eldoria · Idee und fachliche Leitung: Johannes Richter · Game Direction und ausführender Produzent: Alexander Batzke · Programmierung, Grafik, Questdesign, Texte: Claude Code</p>
+      <p>Orthos · Idee, Game Direction und fachliche Leitung: Alexander Batzke · Programmierung, Grafik und Texte: Claude Code</p>
+      <p>Eldoria: <a href="../">spielen</a> · <a href="../making-of/">Making-of</a> · <a href="https://github.com/lxbatz/dsd_spiel">Quellcode</a><br>
+         Orthos: <a href="https://lxbatz.github.io/orthos/">spielen</a> · <a href="https://lxbatz.github.io/orthos/making-of/">Making-of</a> · <a href="https://github.com/lxbatz/orthos">Quellcode</a></p>
     </footer>
   </main>
 </div>
@@ -159,9 +167,10 @@ const BEREICHE = {
   ki: "Künstliche Intelligenz",
   ton: "Ton und Sprache",
   daten: "Daten, Recht und Sicherheit",
+  code: "Befehle und Code",
 };
 
-// Einträge: id, begriff, auch (andere Namen), bereich, text, eldoria, siehe (ids)
+// Einträge: id, begriff, auch (andere Namen), bereich, text, eldoria, orthos, befehl (Codebeispiel, reiner Text), siehe (ids)
 const E = [
   // ---------- Web und Browser ----------
   { id: "browser", begriff: "Browser", bereich: "web",
@@ -195,7 +204,8 @@ const E = [
   { id: "canvas", begriff: "Canvas", bereich: "web",
     text: "Eine Zeichenfläche in einer Webseite. Auf ein Canvas kann ein Programm Pixel für Pixel malen (2D) oder mit WebGL 3D-Grafik ausgeben.",
     eldoria: "Die 3D-Welt wird in ein großes Canvas gezeichnet. Die Pixel-Porträts in den Gesprächen malt das Spiel beim Start ebenfalls auf ein Canvas.",
-    siehe: ["webgl", "pixel-art"] },
+    orthos: "Auch hier entstehen alle Texturen auf Canvas-Flächen, dazu die Höhenkarten für das Relief.",
+    siehe: ["webgl", "pixel-art", "befehl-canvas"] },
   { id: "responsive", begriff: "Responsive Design", bereich: "web",
     text: "Eine Webseite passt sich an verschiedene Bildschirme an, vom Handy bis zum großen Monitor. Elemente werden umgebrochen, kleiner oder anders angeordnet.",
     eldoria: "Auf dem Handy erscheinen ein Joystick und runde Knöpfe zum Sprechen und Angreifen, am PC gelten Tastatur und Maus.",
@@ -229,6 +239,7 @@ const E = [
   { id: "threejs", begriff: "Three.js", bereich: "grafik",
     text: "Eine freie JavaScript-Bibliothek, die WebGL viel einfacher macht. Statt einzelner Dreiecke arbeitet man mit Szenen, Kameras, Lichtern, Körpern und Materialien. Three.js ist keine vollständige Spiel-Engine: Steuerung, Kollision und Spiellogik muss man selbst schreiben.",
     eldoria: "Die ganze 3D-Welt ist mit Three.js gebaut. Die Bibliothek liegt als Datei im Ordner <code>vendor/</code>, damit das Spiel ohne fremde Server läuft.",
+    orthos: "Orthos nutzt dasselbe Grundgerüst mit Three.js, ebenfalls ohne Build-Schritt.",
     siehe: ["webgl", "engine", "szene"] },
   { id: "engine", begriff: "Game Engine", auch: "Spiel-Engine, Unity, Unreal, Godot", bereich: "grafik",
     text: "Ein fertiges Grundgerüst für Spiele mit Editor, Physik, Animation, Ton und Export für viele Plattformen. Bekannte Engines sind Unity, Unreal Engine und Godot. Man baut dort eher im Editor als im Code.",
@@ -237,7 +248,7 @@ const E = [
   { id: "szene", begriff: "Szene, Kamera, Renderer", bereich: "grafik",
     text: "Die drei Grundbausteine in Three.js. Die Szene enthält alle Dinge der Welt. Die Kamera legt fest, von wo man schaut. Der Renderer berechnet daraus das Bild auf dem Bildschirm.",
     eldoria: "Jedes Reich ist eine eigene Szene. Die Kamera schaut der Heldenfigur über die Schulter, in Zwischensequenzen führt das Spiel sie selbst.",
-    siehe: ["rendern", "third-person", "cutscene"] },
+    siehe: ["rendern", "third-person", "cutscene", "befehl-three"] },
   { id: "rendern", begriff: "Rendern", auch: "Rendering", bereich: "grafik",
     text: "Das Berechnen eines Bildes aus der 3D-Szene: Welche Dreiecke sind sichtbar, wie fällt das Licht, welche Farbe hat jeder Pixel? In Spielen passiert das viele Male pro Sekunde.",
     eldoria: "Das Spiel rendert in jedem Durchlauf der Spielschleife ein neues Bild, im besten Fall 60-mal pro Sekunde.",
@@ -245,7 +256,8 @@ const E = [
   { id: "mesh", begriff: "Mesh, Geometrie, Material", bereich: "grafik",
     text: "Ein Mesh ist ein sichtbarer 3D-Körper. Er besteht aus einer Geometrie (der Form aus Dreiecken) und einem Material (Farbe, Glanz, Textur). Aus vielen Meshes setzt sich eine Figur oder ein Haus zusammen.",
     eldoria: "Die Figuren bestehen aus Grundkörpern wie Kugeln, Zylindern und gedrehten Profilen. Es gibt keine Modelle aus einem Modellierprogramm.",
-    siehe: ["polygon", "lathe", "textur"] },
+    orthos: "Körper und viele Objekte kommen aus Blender. Kopf, Gesicht und Frisur der Figuren baut weiterhin das Spiel.",
+    siehe: ["polygon", "lathe", "textur", "blender", "rigging"] },
   { id: "polygon", begriff: "Polygon, Dreieck, Vertex", auch: "Vertices, Eckpunkt", bereich: "grafik",
     text: "3D-Formen bestehen aus vielen kleinen Flächen, meist Dreiecken (Polygonen). Ihre Eckpunkte heißen Vertices. Je mehr Dreiecke, desto runder sieht etwas aus und desto mehr muss die Grafikkarte rechnen.",
     eldoria: "Die Leistungsmessung zählt, wie viele Dreiecke in einem Reich höchstens gezeichnet werden, in Aurelia zum Beispiel rund 300 000.",
@@ -257,6 +269,7 @@ const E = [
   { id: "vertexfarben", begriff: "Vertexfarben", bereich: "grafik",
     text: "Statt ein Bild (Textur) auf eine Form zu kleben, bekommt jeder Eckpunkt eine eigene Farbe. Dazwischen mischt die Grafikkarte die Farben. Das spart Speicher.",
     eldoria: "Die Figuren sind mit Vertexfarben gefärbt. Dadurch kommen sie ganz ohne Bilddateien aus.",
+    orthos: "Die Blender-Objekte tragen in ihren Vertexfarben auch die Schatten in den Ecken.",
     siehe: ["polygon", "textur"] },
   { id: "lathe", begriff: "Lathe-Geometrie", auch: "Drehkörper", bereich: "grafik",
     text: "Eine Form, die entsteht, wenn man ein Profil (eine Umrisslinie) um eine Achse dreht, wie auf einer Töpferscheibe. So entstehen Vasen, Flaschen oder Körper.",
@@ -265,7 +278,8 @@ const E = [
   { id: "textur", begriff: "Textur", bereich: "grafik",
     text: "Ein Bild, das auf eine 3D-Fläche gelegt wird, etwa Holzmaserung, Pflaster oder ein Schild mit Schrift. Texturen können geladen oder vom Programm selbst gemalt werden.",
     eldoria: "Viele Texturen malt das Spiel beim Start selbst auf ein Canvas, zum Beispiel Wege und Wiesen, Fachwerkwände, Dachziegel, Holz und Stein. So braucht es kaum Bilddateien.",
-    siehe: ["canvas", "vertexfarben"] },
+    orthos: "Zu jeder Farbtextur berechnet das Spiel eine Normal Map und eine Glanzkarte. So bekommen Böden, Wände und Felsen Relief.",
+    siehe: ["canvas", "vertexfarben", "normal-map", "aufloesung", "prozedural"] },
   { id: "licht", begriff: "Licht und Schatten", auch: "Shadow Map", bereich: "grafik",
     text: "3D-Grafik braucht Lichtquellen: Sonnenlicht von einer Richtung, Punktlichter wie Kerzen, ein weiches Umgebungslicht. Schatten berechnet die Grafikkarte, indem sie die Szene zusätzlich aus Sicht des Lichts zeichnet (Shadow Map). Das kostet viel Leistung.",
     eldoria: "Auf den Stufen „Hoch“ und „Mittel“ werfen Figuren und Häuser Schatten, auf „Niedrig“ sind sie ausgeschaltet.",
@@ -289,7 +303,8 @@ const E = [
   { id: "shader", begriff: "Shader", bereich: "grafik",
     text: "Kleine Programme, die direkt auf der Grafikkarte laufen. Sie berechnen, wo ein Eckpunkt landet (Vertex-Shader) und welche Farbe ein Pixel bekommt (Fragment-Shader). Mit eigenen Shadern lassen sich besondere Effekte bauen.",
     eldoria: "Der Himmel mit seinem Farbverlauf, das Meer von Aurelia und einige Leuchteffekte nutzen eigene Shader. Gras und Bäume wiegen sich mit einem kleinen Shader-Zusatz im Wind.",
-    siehe: ["gpu", "webgl"] },
+    orthos: "Das Wasser im Brunnenhof von Orthogon ist ein eigener Shader: Wellenringe laufen nach außen, am Grund flackert ein Lichtnetz, die Oberfläche spiegelt den Himmel.",
+    siehe: ["gpu", "webgl", "himmel"] },
   { id: "instancing", begriff: "Instancing", bereich: "grafik",
     text: "Wenn dasselbe Objekt sehr oft vorkommt, etwa Grashalme oder Bäume, schickt man es nur einmal an die Grafikkarte, zusammen mit einer Liste von Positionen. Das spart viele Zeichenaufrufe.",
     eldoria: "Gras, Bäume, Blumen und die Eiszapfen in Vocantia werden mit Instancing gezeichnet.",
@@ -325,6 +340,7 @@ const E = [
   { id: "software-rendering", begriff: "Software-Rendering", auch: "SwiftShader, llvmpipe", bereich: "grafik",
     text: "Eine Notlösung, bei der der Prozessor die Arbeit der Grafikkarte nachahmt. Das funktioniert, ist aber oft zehnmal langsamer.",
     eldoria: "Claude Code testet das Spiel in einem Browser ohne Grafikkarte, mit SwiftShader. Deshalb sagen die Tests viel über Fehler, aber wenig über das Spielgefühl.",
+    orthos: "Ein Testlauf durch Organon bis zum Bosskampf dauert im Testbrowser rund eine Viertelstunde.",
     siehe: ["gpu", "playwright"] },
   { id: "fps", begriff: "Bildrate", auch: "FPS, Frames per Second, Bilder pro Sekunde", bereich: "grafik",
     text: "Wie viele Bilder ein Spiel pro Sekunde zeichnet. Ab etwa 30 wirkt Bewegung flüssig, 60 ist sehr angenehm. Fällt die Rate unter 25 oder gibt es einzelne lange Bilder (Hänger), ruckelt es.",
@@ -333,6 +349,7 @@ const E = [
   { id: "grafikstufen", begriff: "Grafikstufen", auch: "Qualitätseinstellungen", bereich: "grafik",
     text: "Viele Spiele lassen die Bildqualität einstellen, um auch auf schwächeren Geräten flüssig zu laufen. Weniger Effekte, weniger Auflösung, keine Schatten.",
     eldoria: "Es gibt Hoch, Mittel und Niedrig. Läuft das Spiel zu langsam, stellt es sich selbst eine Stufe herunter, außer man hat im Menü selbst gewählt.",
+    orthos: "Relief und Detailtexturen gibt es nur auf „Hoch“ und „Mittel“, Linsenreflexe nur auf „Hoch“. Auf „Niedrig“ bleiben die einfachen Texturen.",
     siehe: ["fps", "bloom", "licht", "pixeldichte"] },
   { id: "pixeldichte", begriff: "Pixeldichte", auch: "devicePixelRatio, Retina", bereich: "grafik",
     text: "Moderne Handys und Laptops haben viel mehr Pixel als früher auf gleicher Fläche. Ein Spiel, das in voller Schärfe rendert, muss dann zwei- bis dreimal so viele Pixel berechnen.",
@@ -341,6 +358,7 @@ const E = [
   { id: "performance", begriff: "Performance", auch: "Leistung, Optimierung", bereich: "grafik",
     text: "Wie schnell und flüssig ein Programm läuft. Optimieren heißt, die teuersten Stellen zu finden und zu verbessern. Dafür misst man zuerst, statt zu raten.",
     eldoria: "Seit Ende November misst das Spiel die Bildrate je Reich und Gerät. Erst danach soll gezielt optimiert werden.",
+    orthos: "Im Intro wurde das Spiel plötzlich sehr langsam. Die Höhenkarte von Organon wurde Linie für Linie weichgezeichnet. Seit nur noch einmal am Ende weichgezeichnet wird, dauert der Schritt im Testbrowser 7 statt 26 Sekunden.",
     siehe: ["fps", "draw-call", "lod", "frustum-culling"] },
   { id: "pixel-art", begriff: "Pixel Art", bereich: "grafik",
     text: "Grafik, bei der jeder einzelne Pixel bewusst gesetzt ist, wie in Spielen der 80er- und 90er-Jahre. Heute ist das ein beliebter Stil.",
@@ -387,7 +405,7 @@ const E = [
   { id: "bug", begriff: "Bug und Fehlerbehebung", auch: "Fix, Debugging", bereich: "spiel",
     text: "Ein Bug ist ein Fehler im Programm. Debugging ist die Suche nach der Ursache, ein Fix die Korrektur. Schwer sind Fehler, die nur selten und unter bestimmten Umständen auftreten.",
     eldoria: "Ein Beispiel: Wer in der letzten Sekunde vor einem Game Over noch etwas ansprach, konnte danach nichts mehr tun. Das Spiel blieb „beschäftigt“. Die Ursache wurde mit einem nachgestellten Test gefunden.",
-    siehe: ["game-over", "playwright", "playtest"] },
+    siehe: ["game-over", "playwright", "playtest", "befehl-konsole"] },
   { id: "tilemap", begriff: "Tilemap", auch: "Kachelkarte, Raster", bereich: "spiel",
     text: "Eine Spielwelt, die aus einem Raster gleich großer Felder (Kacheln) besteht. Jedes Feld hat einen Typ, zum Beispiel Weg, Wasser oder Wand. Das macht Karten leicht zu planen und zu ändern.",
     eldoria: "Jedes Reich ist in <code>src/welt/</code> als Raster aus Zeichen gespeichert. Aus diesen Zeichen baut das Spiel die 3D-Welt.",
@@ -399,6 +417,7 @@ const E = [
   { id: "npc", begriff: "NPC", auch: "Non-Player Character, Nicht-Spieler-Figur", bereich: "spiel",
     text: "Figuren, die nicht von Spielenden gesteuert werden: Händler, Mentoren, Dorfbewohner. Sie geben Aufgaben, erzählen die Geschichte oder helfen.",
     eldoria: "Wilma, Borin, Nerea oder Lyra sind NPCs. Jeder hat ein Pixel-Porträt und eigene Gespräche.",
+    orthos: "KASI, die Roboterkatze, streift frei über die Station und weicht Hindernissen aus. Spricht man sie an, piepst sie Fachbegriffe aus der Grammatik.",
     siehe: ["quest", "world-building"] },
   { id: "quest", begriff: "Quest", auch: "Haupt- und Nebenquest", bereich: "spiel",
     text: "Eine Aufgabe im Spiel mit Ziel und Belohnung. Hauptquests treiben die Geschichte voran, Nebenquests sind freiwillig und erweitern die Welt.",
@@ -407,6 +426,7 @@ const E = [
   { id: "boss", begriff: "Bosskampf", auch: "Endgegner", bereich: "spiel",
     text: "Ein besonders starker Gegner am Ende eines Abschnitts. Bosskämpfe sind Höhepunkte und prüfen, ob man gelernt hat, was der Abschnitt vermitteln wollte.",
     eldoria: "Jedes Reich endet mit einem Wächter, zum Beispiel dem Drachenrichter oder dem Eistroll. Man besiegt sie, indem man Fragen zum Reich richtig beantwortet. Im Beta-Test waren sie am beliebtesten.",
+    orthos: "Falsch beantwortete Fragen wandern ans Ende und kommen im selben Kampf noch einmal.",
     siehe: ["quest", "game-over"] },
   { id: "xp", begriff: "Erfahrungspunkte und Stufen", auch: "XP, Level, Leveling", bereich: "spiel",
     text: "Für erledigte Aufgaben gibt es Punkte. Ab einer bestimmten Zahl steigt man eine Stufe auf und wird stärker. Das zeigt Fortschritt und motiviert.",
@@ -423,7 +443,8 @@ const E = [
   { id: "cutscene", begriff: "Zwischensequenz", auch: "Cutscene", bereich: "spiel",
     text: "Ein kurzer, nicht spielbarer Filmabschnitt, der die Geschichte erzählt. Die Kamera führt dabei das Spiel selbst.",
     eldoria: "Das Intro mit dem zerbrochenen Siegel, das Verwandeln der Reiche nach dem Sieg und das Finale gegen Morgrath sind Zwischensequenzen.",
-    siehe: ["szene", "world-building"] },
+    orthos: "Jeder Planet hat beim ersten Besuch einen Anflug aus dem Hyperraum. Dazu kommen das Andocken an der Station, Auftritte der Endgegner, eine Szene nach jedem Sieg und das Finale mit einem Rundgang durch die Crew und dem Abspann.",
+    siehe: ["szene", "world-building", "interpolation"] },
   { id: "world-building", begriff: "World Building", bereich: "spiel",
     text: "Der Aufbau einer glaubwürdigen Spielwelt mit Geschichte, Orten, Kulturen und Details. Kleine Dinge wie Inschriften oder Tagebücher machen eine Welt lebendig.",
     eldoria: "Brunnen, Bäume und Statuen in allen Reichen haben kurze, oft poetische Texte. Sie sind zugleich nebenbei Leseanlässe.",
@@ -453,7 +474,8 @@ const E = [
   { id: "web-audio", begriff: "Web Audio API", bereich: "ton",
     text: "Eine Schnittstelle des Browsers, mit der man Töne abspielen und sogar aus Schwingungen selbst erzeugen kann, ganz ohne Audiodateien.",
     eldoria: "Alle Soundeffekte erzeugt das Spiel mit der Web Audio API selbst, vom Klick bis zum Miau der Katze.",
-    siehe: ["soundeffekte", "api"] },
+    orthos: "Auch in Orthos sind alle Geräusche selbst erzeugt, im Stil von Science-Fiction-Filmen.",
+    siehe: ["soundeffekte", "api", "fm-synthese"] },
   { id: "soundeffekte", begriff: "Soundeffekte", auch: "SFX", bereich: "ton",
     text: "Kurze Geräusche, die eine Aktion bestätigen: Klick, Treffer, Erfolg, Fehler. Sie geben Feedback, ohne dass man lesen muss.",
     eldoria: "14 Töne, zum Beispiel für richtig und falsch, Treffer, Schaden, Angriffe der vier Klassen und das Portal.",
@@ -475,10 +497,11 @@ const E = [
   { id: "git", begriff: "Git", bereich: "werkzeug",
     text: "Ein Programm zur Versionsverwaltung. Es speichert jede Änderung an einem Projekt mit Datum, Autor und Beschreibung. Man kann jederzeit zurückspringen, Änderungen vergleichen und gemeinsam arbeiten.",
     eldoria: "Jede Änderung an Eldoria ist ein Eintrag in Git. Man kann nachlesen, was wann geändert wurde, bis zurück zum ersten Tag.",
-    siehe: ["repository", "commit", "github"] },
+    siehe: ["repository", "commit", "github", "befehl-git"] },
   { id: "repository", begriff: "Repository", auch: "Repo", bereich: "werkzeug",
     text: "Der Projektordner unter Versionsverwaltung, mit allen Dateien und der ganzen Geschichte ihrer Änderungen.",
     eldoria: "Das Repository <code>lxbatz/dsd_spiel</code> liegt auf GitHub und als Kopie auf dem GitLab der Schule.",
+    orthos: "Orthos liegt öffentlich unter <code>lxbatz/orthos</code>.",
     siehe: ["git", "github", "gitlab"] },
   { id: "commit", begriff: "Commit", bereich: "werkzeug",
     text: "Ein gespeicherter Stand mit einer kurzen Beschreibung, was geändert wurde, etwa „Fix: Nach dem Aufwachen im Dorf hängt das Spiel nicht mehr“. Commits sind wie Speicherpunkte für Code.",
@@ -503,6 +526,7 @@ const E = [
   { id: "github-pages", begriff: "GitHub Pages", auch: "Hosting", bereich: "werkzeug",
     text: "Ein kostenloser Dienst, der Dateien aus einem Repository als Webseite ins Internet stellt. Er eignet sich für Seiten ohne eigenen Server, also nur HTML, CSS und JavaScript.",
     eldoria: "Das Spiel, das Making-of und dieses Glossar laufen auf <code>lxbatz.github.io/dsd_spiel</code>. Für die IT muss nur diese Adresse freigegeben sein.",
+    orthos: "Orthos läuft unter <code>lxbatz.github.io/orthos</code>, das Making-of unter <code>lxbatz.github.io/orthos/making-of</code>.",
     siehe: ["github", "push", "build"] },
   { id: "pipeline", begriff: "CI/CD-Pipeline", auch: "Continuous Integration, Deployment", bereich: "werkzeug",
     text: "Ein automatischer Ablauf, der nach jedem Push startet: Code prüfen, testen und veröffentlichen. Ein grüner Haken heißt, dass alles geklappt hat.",
@@ -523,15 +547,17 @@ const E = [
   { id: "terminal", begriff: "Terminal", auch: "Kommandozeile, Shell, Bash", bereich: "werkzeug",
     text: "Ein Textfenster, in dem man dem Computer Befehle eintippt, statt mit der Maus zu klicken. Programmierer und KI-Agenten arbeiten viel damit, weil Befehle sich genau wiederholen und kombinieren lassen.",
     eldoria: "Claude Code arbeitet fast nur über das Terminal: Dateien lesen und schreiben, Tests starten, Commits machen.",
-    siehe: ["claude-code", "lokaler-server"] },
+    siehe: ["claude-code", "lokaler-server", "befehl-shell"] },
   { id: "lokaler-server", begriff: "Lokaler Server", auch: "localhost", bereich: "werkzeug",
     text: "Ein kleiner Webserver auf dem eigenen Rechner, der ein Projekt zum Testen im Browser bereitstellt, bevor es online geht. Die Adresse ist dann zum Beispiel <code>127.0.0.1:8765</code>.",
     eldoria: "Für jeden Test startet Claude Code einen lokalen Server mit Python und öffnet das Spiel dort im Testbrowser.",
+    orthos: "Die Tests von Orthos kommen ohne Server aus: Playwright fängt die Anfragen des Browsers ab und liefert die Dateien direkt von der Festplatte.",
     siehe: ["playwright", "terminal"] },
   { id: "playwright", begriff: "Playwright", auch: "automatisierter Test, Headless-Browser", bereich: "werkzeug",
     text: "Ein Werkzeug, das einen Browser per Programm steuert: Seiten öffnen, klicken, tippen, Bildschirmfotos machen. Der Browser läuft dabei oft unsichtbar („headless“). So lassen sich Abläufe automatisch und immer gleich testen.",
     eldoria: "Vor jedem Commit spielt ein Playwright-Skript die neuen Stellen durch: Sprungpunkt setzen, Figuren ansprechen, Aufgaben lösen, Fotos machen. Das steht so in den Arbeitsregeln.",
-    siehe: ["software-rendering", "bug", "node"] },
+    orthos: "Die Tests spielen ganze Welten bis zum Endgegner durch. Ein eigenes Skript macht in jedem Bosskampf absichtlich Fehler und prüft, ob die Fragen wiederkommen.",
+    siehe: ["software-rendering", "bug", "node", "befehl-playwright"] },
 
   // ---------- KI ----------
   { id: "llm", begriff: "Großes Sprachmodell", auch: "LLM, Large Language Model", bereich: "ki",
@@ -541,6 +567,7 @@ const E = [
   { id: "claude-code", begriff: "Claude Code", bereich: "ki",
     text: "Ein KI-Agent von Anthropic, der Software entwickelt. Er liest und schreibt Dateien, führt Befehle im Terminal aus, testet und speichert Änderungen mit Git. Man gibt ihm Aufträge in normaler Sprache.",
     eldoria: "Claude Code hat Programmierung, Grafik, Questdesign und Texte übernommen. Die Richtung kam von Herrn Richter und Herrn Batzke.",
+    orthos: "Den Großteil von Orthos hat Claude Code zwischen dem 7. und 14. Dezember gebaut, gesteuert von Herrn Batzke.",
     siehe: ["ki-agent", "prompt", "claude-md"] },
   { id: "ki-agent", begriff: "KI-Agent", auch: "agentisches Arbeiten, Werkzeugnutzung", bereich: "ki",
     text: "Eine KI, die nicht nur antwortet, sondern selbst Schritte plant und Werkzeuge benutzt: Dateien öffnen, Programme starten, Ergebnisse prüfen und dann weitermachen. So kann sie längere Aufgaben selbstständig erledigen.",
@@ -553,6 +580,7 @@ const E = [
   { id: "claude-md", begriff: "CLAUDE.md", auch: "Arbeitsregeln, Systemanweisungen", bereich: "ki",
     text: "Eine Datei im Repository, die Claude Code bei jeder Sitzung liest. Dort stehen dauerhafte Regeln für das Projekt. So muss man Wichtiges nicht jedes Mal neu sagen.",
     eldoria: "Die Regeln lauten zum Beispiel: Vor neuen Aufgaben die Prüfungsformate lesen, keine Originaltexte aus Prüfungsunterlagen, vor jedem Commit testen, nur noch die 3D-Version weiterentwickeln.",
+    orthos: "Die Regeln von Orthos verlangen zum Beispiel: nur Begriffe aus der Science-Fiction, zu jeder Aufgabe eine Regel aus dem Fehlerkatalog und eine Erklärung mit Probe.",
     siehe: ["prompt", "markdown", "kontextfenster"] },
   { id: "token", begriff: "Token", bereich: "ki",
     text: "Die kleinsten Einheiten, in denen ein Sprachmodell Text verarbeitet, meist Wortteile. „Spieleentwicklung“ sind mehrere Token. Rechenzeit, Kosten und Grenzen werden in Token gemessen.",
@@ -579,7 +607,8 @@ const E = [
   { id: "hash", begriff: "Hash", auch: "Prüfsumme, SHA-256", bereich: "daten",
     text: "Eine Rechenvorschrift, die aus einem Text eine feste Zeichenfolge macht. Aus dem Hash kann man den Text nicht zurückrechnen, aber man kann prüfen, ob ein eingegebener Text denselben Hash ergibt. So prüft man Passwörter, ohne sie zu speichern.",
     eldoria: "Sprungcodes, Lehrercodes und das Passwort des Lehrerzimmers stehen nur als SHA-256-Hash im Code. Obwohl der Code öffentlich ist, kann man die Codes dort nicht ablesen.",
-    siehe: ["sprungcodes", "datenschutz"] },
+    orthos: "Auch in Orthos stehen die Sprungcodes nur als SHA-256-Hash im Spiel.",
+    siehe: ["sprungcodes", "datenschutz", "sicherer-kontext"] },
   { id: "datenschutz", begriff: "Datenschutz", auch: "DSGVO", bereich: "daten",
     text: "Regeln zum Schutz persönlicher Daten. In der EU gilt die Datenschutz-Grundverordnung (DSGVO). Für Schulen ist besonders wichtig, wohin Daten von Lernenden übertragen werden.",
     eldoria: "Das Spiel hat keinen eigenen Server. Spielstände bleiben im Browser oder als Datei bei der Schule, Schriften und Bibliotheken liegen im Projekt selbst. Eine KI-Bewertung von Texten wurde deshalb bewusst nicht eingebaut.",
@@ -587,6 +616,7 @@ const E = [
   { id: "urheberrecht", begriff: "Urheberrecht", bereich: "daten",
     text: "Texte, Bilder, Musik und Prüfungsmaterial gehören ihren Urhebern. Man darf sie nicht einfach kopieren und veröffentlichen. Formate und Ideen sind dagegen meist frei.",
     eldoria: "Die DSD-Modellsätze dienten nur als Muster. Alle Texte und Aufgaben im Spiel sind selbst geschrieben, Originaltexte sind laut Arbeitsregeln verboten.",
+    orthos: "Die Fehlertypen stammen aus Unterrichtsmaterial. Alle Sätze im Spiel sind neu geschrieben, Scans und Verlagsdateien kommen nicht ins Repository.",
     siehe: ["lizenz", "claude-md"] },
   { id: "lizenz", begriff: "Lizenz", bereich: "daten",
     text: "Die Erlaubnis, unter welchen Bedingungen man ein Werk nutzen darf, etwa „frei, mit Namensnennung“. Bekannte freie Lizenzen sind MIT (oft für Code), Creative Commons (für Medien) und SIL Open Font License (für Schriften).",
@@ -600,6 +630,209 @@ const E = [
     text: "Ein langer geheimer Schlüssel, mit dem ein Programm im Namen einer Person auf einen Dienst zugreifen darf, oft nur mit bestimmten Rechten. Er gehört nie in Chats oder in den Code. Nicht zu verwechseln mit den Token eines Sprachmodells.",
     eldoria: "Damit Claude Code auf das Schul-GitLab pushen kann, wurde ein Zugriffstoken über ein sicheres Formular hinterlegt, nicht im Chat.",
     siehe: ["gitlab", "token"] },
+
+  // ---------- 3D-Grafik: Oberflächen, Modelle, Bewegung (vor allem aus Orthos) ----------
+  { id: "normal-map", begriff: "Normal Map", auch: "Bump Mapping, Relief", bereich: "grafik",
+    text: "Eine Textur, die keine Farbe speichert, sondern die Neigung der Oberfläche an jeder Stelle. Rot, Grün und Blau stehen für die drei Raumrichtungen. Das Licht fällt dann so, als hätte die Fläche Fugen, Nieten oder Poren, obwohl sie in Wirklichkeit flach ist. Bump Mapping ist der ältere Name für dieselbe Idee.",
+    orthos: "Seit dem 13. Dezember haben alle Welten Relief: Riffelblech auf der Station, Krater im Kolonios-Gürtel, Fugen in Orthogon, Zellen und Adern auf Organon, Leiterbahnen auf Echo. Die Normal Maps berechnet das Spiel beim Laden aus Höhenkarten, nur auf „Hoch“ und „Mittel“.",
+    siehe: ["hoehenkarte", "pbr", "textur", "grafikstufen"] },
+  { id: "hoehenkarte", begriff: "Höhenkarte", auch: "Height Map", bereich: "grafik",
+    text: "Ein Graustufenbild: Hell bedeutet hoch, dunkel bedeutet tief. Aus dem Unterschied zwischen benachbarten Pixeln lässt sich ausrechnen, wie steil die Fläche an dieser Stelle ist. Daraus entsteht eine Normal Map. Mit Höhenkarten formt man auch ganze Landschaften.",
+    orthos: "Auf Organon malt das Spiel jede Ader zweimal: einmal in Farbe und einmal weiß auf grau in die Höhenkarte. So treten die Adern genau dort hervor, wo man sie sieht.",
+    siehe: ["normal-map", "prozedural"] },
+  { id: "pbr", begriff: "PBR", auch: "Physically Based Rendering, Rauheit, Glanzkarte", bereich: "grafik",
+    text: "Moderne Materialien beschreiben eine Oberfläche mit wenigen Werten, die sich an der Physik orientieren: Grundfarbe, Rauheit (matt oder glänzend) und ob es Metall ist. Daraus berechnet der Renderer, wie das Licht zurückgeworfen wird. Mit einer Glanzkarte (Roughness Map) glänzt jede Stelle anders.",
+    orthos: "Fast alle Materialien sind ein <code>MeshStandardMaterial</code> aus Three.js. Eine Glanzkarte lässt zum Beispiel die Vertiefungen im Gewebe von Organon feucht glänzen, während die Zellen matt bleiben.",
+    siehe: ["normal-map", "mesh", "licht"] },
+  { id: "leuchtkarte", begriff: "Leuchtkarte", auch: "Emissive Map, Selbstleuchten", bereich: "grafik",
+    text: "Eine Textur, die festlegt, welche Stellen selbst leuchten, ganz gleich, wie viel Licht in der Szene ist: Bildschirme, Lampen, glühende Linien. Schwarz leuchtet nicht, Weiß leuchtet voll. Die Farbe des Leuchtens stellt man im Material ein.",
+    orthos: "Die roten Adern auf Organon sind eine Leuchtkarte. Sie wird im Takt des Herzschlags heller und dunkler. Auch die Leiterbahnen auf Echo leuchten so.",
+    siehe: ["textur", "bloom", "aufloesung"] },
+  { id: "prozedural", begriff: "Prozedurale Texturen", auch: "Rauschen, Noise, Seed", bereich: "grafik",
+    text: "Texturen, die ein Programm nach Regeln berechnet, statt sie zu malen oder zu fotografieren. Grundlage ist meist Rauschen: Werte, die zufällig wirken, aber weich ineinander übergehen. Mehrere Lagen Rauschen in verschiedenen Größen übereinander (Oktaven) ergeben natürliche Muster wie Stein, Wolken oder Sand. Ein Startwert (Seed) sorgt dafür, dass bei jedem Start genau dasselbe Muster entsteht.",
+    eldoria: "Wege, Wiesen, Holz und Stein malt das Spiel beim Start selbst. Für Zufall nutzt es eine Funktion, die zu denselben Zahlen immer dasselbe Ergebnis liefert.",
+    orthos: "Keine einzige Oberfläche ist ein Foto. Krater, Fliesen, Zellen und Leiterbahnen entstehen beim Laden in <code>oberflaechen.js</code> aus Rauschen und Formen. Die Funktion <code>hash(x, y, saat)</code> liefert dabei „Zufallszahlen“, die bei jedem Start gleich sind.",
+    siehe: ["textur", "kachel", "canvas", "befehl-canvas"] },
+  { id: "kachel", begriff: "Nahtlose Kachel", auch: "Tiling, Wiederholung", bereich: "grafik",
+    text: "Eine Textur, deren rechter Rand genau zum linken passt und deren oberer Rand zum unteren. Dann kann man sie beliebig oft nebeneinanderlegen, ohne dass Kanten zu sehen sind. So bedeckt ein kleines Bild eine große Fläche.",
+    orthos: "Beim Malen der Adern zeichnet das Spiel jede Ader neunmal, jeweils um eine Kachelbreite verschoben. Was rechts aus dem Bild hinausläuft, kommt links wieder herein.",
+    siehe: ["prozedural", "aufloesung", "befehl-canvas"] },
+  { id: "aufloesung", begriff: "Texturauflösung und Mipmaps", auch: "Texel, Filterung, Anisotropie", bereich: "grafik",
+    text: "Eine Textur hat eine feste Zahl von Bildpunkten (Texel). Wird sie über eine riesige Fläche gestreckt, wirkt sie unscharf oder treppig. Mipmaps sind vorher verkleinerte Fassungen derselben Textur. Die Grafikkarte nimmt sie für ferne Flächen, damit nichts flimmert. Die anisotrope Filterung hält Texturen auch bei flachem Blickwinkel scharf. Mehr Auflösung kostet Speicher: Bei doppelter Kantenlänge braucht eine Textur viermal so viel.",
+    orthos: "Am 16. Dezember wirkte der Himmel über Organon verwaschen. Die Ursache war eine Aderkarte mit 512 × 512 Pixeln, die über die ganze Kuppel gestreckt war. Jetzt hat die Kuppel eine eigene Karte mit 2048 Pixeln, die sich viermal wiederholt. Den Planeten im Anflug malt das Spiel seitdem in doppelter Auflösung.",
+    siehe: ["kachel", "textur", "uv", "himmel", "pixeldichte"] },
+  { id: "uv", begriff: "Texturkoordinaten", auch: "UV-Koordinaten, UV-Mapping", bereich: "grafik",
+    text: "Jeder Eckpunkt eines 3D-Körpers bekommt zwei Zahlen, U und V. Sie geben an, welche Stelle der Textur dort hingehört, ähnlich wie bei einem Schnittmuster, das man auf Stoff legt. Ohne Texturkoordinaten weiß die Grafikkarte nicht, wie ein Bild auf die Form passt.",
+    orthos: "Böden und Wände haben Texturkoordinaten. Die Blender-Modelle und die Figuren haben keine. Deshalb bekommen sie ihr Relief triplanar.",
+    siehe: ["triplanar", "textur", "polygon"] },
+  { id: "triplanar", begriff: "Triplanares Mapping", bereich: "grafik",
+    text: "Eine Textur wird von drei Seiten zugleich auf einen Körper projiziert: von vorn, von der Seite und von oben. Je nachdem, wohin eine Fläche zeigt, mischt die Grafikkarte die drei Bilder. So braucht man keine Texturkoordinaten.",
+    orthos: "Kleine Detailtexturen für Metall, Stein, Gestein, Zeltplane und Uniformstoff liegen so auf allen Blender-Objekten und Figuren. Die Farben bleiben, wie sie sind. Nur Licht und Glanz ändern sich.",
+    siehe: ["uv", "normal-map", "blender"] },
+  { id: "ao", begriff: "Umgebungsverschattung", auch: "Ambient Occlusion, Backen", bereich: "grafik",
+    text: "In Ecken, Fugen und Spalten kommt weniger Licht an, darum wirken sie dunkler. Die Berechnung ist aufwendig. Oft rechnet man sie deshalb einmal vorher aus und speichert das Ergebnis im Modell. Das nennt man Backen (Baking).",
+    orthos: "Bei den Objekten aus Blender sind die Schatten in den Ecken in die Vertexfarben gebacken. Im Spiel reicht dann ein einfaches Material ohne Textur.",
+    siehe: ["blender", "vertexfarben", "licht"] },
+  { id: "rigging", begriff: "Skelett und Rigging", auch: "Knochen, Bones, Skinning, Gewichte", bereich: "grafik",
+    text: "Damit sich eine Figur biegen kann, bekommt sie ein unsichtbares Skelett aus Knochen. Für jeden Eckpunkt der Körperhülle ist festgelegt, wie stark er welchem Knochen folgt (Gewichtung). Bewegt sich ein Knochen, biegt sich die Hülle mit. Das Einrichten nennt man Rigging.",
+    eldoria: "Die Figuren bestehen aus einzelnen Teilen, die als Gruppen bewegt werden. Ein Skelett mit Hülle gibt es nicht.",
+    orthos: "Die 20 Figuren der Spielwelt haben seit dem 13. Dezember eine durchgehende Körperhülle aus Blender. Die Gewichte hat Blender automatisch berechnet. Die Roboterkatze KASI hat 24 Knochen.",
+    siehe: ["blender", "idle", "mesh"] },
+  { id: "idle", begriff: "Ruheanimation", auch: "Idle-Animation", bereich: "grafik",
+    text: "Kleine Bewegungen einer Figur, die gerade nichts tut: atmen, das Gewicht verlagern, sich umsehen. Ohne sie wirken Figuren wie Statuen.",
+    orthos: "Die Figuren atmen und machen ab und zu eine Geste, die zu ihrem Beruf passt, etwa auf die Uhr sehen, die Arme verschränken oder ins Funkgerät sprechen.",
+    siehe: ["rigging", "npc", "immersion"] },
+  { id: "interpolation", begriff: "Interpolation und Easing", auch: "Lerp, Smoothstep, Kamerafahrt", bereich: "grafik",
+    text: "Lerp (lineare Interpolation) berechnet einen Wert zwischen Start und Ziel: Bei 0 ist man am Start, bei 1 am Ziel, bei 0,5 genau in der Mitte. Easing macht Bewegungen weich, also langsam anfahren und langsam abbremsen. Eine typische Kurve dafür heißt Smoothstep.",
+    orthos: "Alle Kamerafahrten in den Zwischensequenzen nutzen das. Im Spiel folgt die Kamera der Figur, indem sie in jedem Bild ein Stück näher rückt. Wie groß dieses Stück ist, hängt von der vergangenen Zeit ab. So bewegt sie sich auf schnellen und langsamen Geräten gleich.",
+    befehl: `const glatt = (t) => t * t * (3 - 2 * t);           // Smoothstep: 0 … 1, weich
+kamera.position.lerp(ziel, 1 - Math.exp(-dt * 3.5));  // jedes Bild ein Stück näher`,
+    siehe: ["cutscene", "game-loop", "third-person"] },
+  { id: "himmel", begriff: "Skybox und Himmelskuppel", auch: "Skydome", bereich: "grafik",
+    text: "Der Himmel in einem 3D-Spiel ist meist eine riesige Kugel oder ein Würfel um die ganze Welt. Auf die Innenseite ist der Himmel gemalt. Weil man von innen hinsieht, zeichnet man nur die Rückseiten der Flächen (in Three.js <code>BackSide</code>).",
+    eldoria: "Der Himmel ist eine große Kugel mit einem Shader, der den Farbverlauf berechnet.",
+    orthos: "Über Organon spannt sich eine Kuppel aus Gewebe mit leuchtenden Adern. Im Inneren eines lebenden Planeten gibt es keinen Himmel, nur Nebel und Fleisch.",
+    siehe: ["shader", "nebel", "aufloesung"] },
+  { id: "lens-flare", begriff: "Linsenreflexe und Lichtstrahlen", auch: "Lens Flare, God Rays", bereich: "grafik",
+    text: "Bei echten Kameras erzeugt helles Licht Ringe und Flecken auf der Linse. Staub oder Dunst machen Lichtstrahlen sichtbar. Spiele ahmen das nach, damit Szenen wie im Kino wirken.",
+    orthos: "Auf „Hoch“ werfen die Sonnen von Orthogon und dem Kolonios-Gürtel Strahlen und Linsenreflexe. Steht ein Gebäude oder Asteroid davor, verblassen sie. „JJ Abrams wäre stolz“, schrieb Herr Batzke.",
+    siehe: ["bloom", "grafikstufen", "immersion"] },
+
+  // ---------- Werkzeuge: Blender und Python ----------
+  { id: "blender", begriff: "Blender", bereich: "werkzeug",
+    text: "Ein freies 3D-Programm zum Modellieren, Animieren und Rendern, das auch für Filme und Spiele benutzt wird. Man kann es mit der Maus bedienen oder vollständig mit Python-Skripten steuern.",
+    eldoria: "In Eldoria gibt es kein Blender. Alle Figuren und Gebäude sind direkt im Code aus Grundkörpern gebaut.",
+    orthos: "Claude Code bedient Blender ohne Bildschirm. Die Skripte liegen im Ordner <code>tools/blender/</code>. Sie bauen Körperhüllen, Kisten, Konsolen, das Shuttle und die Roboterkatze KASI und speichern das Ergebnis als JavaScript-Datei, die das Spiel direkt lädt. Die Idee kam aus Herrn Batzkes Projekt Flurfunk, samt Notizen, welche Fehler man vermeiden sollte.",
+    befehl: `python3 tools/blender/koerper.py -- export src/grafik3d/koerper_daten.js`,
+    siehe: ["python", "paketverwaltung", "rigging", "ao"] },
+  { id: "python", begriff: "Python", bereich: "werkzeug",
+    text: "Eine Programmiersprache, die als besonders gut lesbar gilt. Sie wird viel für Datenauswertung, KI und Automatisierung benutzt und dient in Programmen wie Blender als Skriptsprache. Die Einrückung gehört bei Python zur Grammatik: Sie zeigt, welche Zeilen zusammengehören.",
+    eldoria: "Für die Tests startet Python einen lokalen Server. Claude Code schreibt außerdem kleine Python-Skripte, etwa um eine Stelle in einer großen Datei sicher zu ersetzen.",
+    orthos: "Alle Blender-Skripte sind in Python geschrieben. Das Spiel selbst ist JavaScript.",
+    befehl: `import bpy                                    # Blender als Python-Modul
+bpy.ops.mesh.primitive_cube_add(size=2)       # einen Würfel anlegen
+kiste = bpy.context.object
+kiste.modifiers.new("Kante", "BEVEL")         # Kanten abrunden`,
+    siehe: ["blender", "paketverwaltung", "terminal", "javascript"] },
+  { id: "paketverwaltung", begriff: "Paketverwaltung", auch: "pip, npm, Bibliothek", bereich: "werkzeug",
+    text: "Fertige Programmbausteine anderer Leute (Pakete oder Bibliotheken) installiert man mit einem Paketverwalter. Für Python heißt er pip, für Node.js npm. Er lädt das Paket herunter und auch alles, was es selbst braucht.",
+    eldoria: "Das Spiel braucht keine Pakete: Three.js liegt als einzelne Datei im Projekt. Nur die Tests nutzen Playwright.",
+    orthos: "Blender gibt es als Python-Paket <code>bpy</code>. So läuft es ohne Fenster in der Arbeitsumgebung von Claude Code.",
+    befehl: `pip install bpy          # Blender für Python
+npm install playwright   # Playwright für Node.js`,
+    siehe: ["python", "node", "blender"] },
+  { id: "spin-off", begriff: "Spin-off und Fork", bereich: "werkzeug",
+    text: "Ein neues Projekt, das aus einem bestehenden hervorgeht. Bei Software spricht man von einem Fork, wenn man den Code kopiert und danach eigenständig weiterentwickelt.",
+    eldoria: "Eldoria ist das Ausgangsprojekt und wird unabhängig weitergeführt.",
+    orthos: "Orthos ist ein Spin-off von Eldoria. Am 7. Dezember wurde das Grundgerüst kopiert: 3D-Technik, Aufgabentypen, Spielstand. Statt Fantasy und Deutsch als Fremdsprache geht es um Science-Fiction und sprachliche Richtigkeit für Muttersprachlerinnen und Muttersprachler.",
+    siehe: ["repository", "git", "world-building"] },
+
+  // ---------- Spieldesign ----------
+  { id: "asset", begriff: "Asset", auch: "Spielinhalte", bereich: "spiel",
+    text: "Alles, was ein Spiel außer dem Programmcode braucht: Modelle, Texturen, Musik, Geräusche, Schriften. Assets kann man selbst bauen, kaufen oder aus freien Sammlungen nehmen und manchmal zwischen Projekten weitergeben.",
+    eldoria: "Die Musik besteht aus freien MIDI-Stücken. Fast alles andere ist Code.",
+    orthos: "Die Roboterkatze KASI ist ein Geschenk aus Herrn Batzkes Spiel Flurfunk. Dort hat eine andere Claude-Sitzung sie gebaut und mit einer Übergabe-Datei verschickt. Die Musik hat Herr Batzke auf OpenGameArt.org ausgesucht.",
+    siehe: ["lizenz", "blender", "uebergabe"] },
+
+  // ---------- Ton ----------
+  { id: "fm-synthese", begriff: "FM-Synthese", auch: "Frequenzmodulation, Synthesizer", bereich: "ton",
+    text: "Ein Verfahren, um Klänge zu erzeugen: Eine Schwingung verändert ständig die Tonhöhe einer zweiten. So entstehen metallische, glockige oder piepsende Klänge, wie bei vielen Synthesizern der 80er-Jahre.",
+    orthos: "Die Geräusche im Raumschiff-Stil entstehen so: das Zirpen der Knöpfe, der Klang beim Aufstieg im Dienstgrad und das Piepsen von KASI.",
+    siehe: ["web-audio", "soundeffekte"] },
+
+  // ---------- KI ----------
+  { id: "uebergabe", begriff: "Übergabe-Datei", auch: "Handover, UEBERGABE.md", bereich: "ki",
+    text: "Eine KI-Sitzung weiß nichts von anderen Sitzungen. Soll eine Arbeit woanders weitergehen, schreibt man das Wichtigste auf: was es ist, wie man es einbaut und welche Fallen es gibt. Das hilft genauso, wenn Menschen im Team Arbeit weitergeben.",
+    orthos: "Mit KASI kam eine Datei <code>UEBERGABE.md</code>. Claude Code hat sie zuerst gelesen, dann den mitgeschickten Code geprüft und erst danach die Katze eingebaut.",
+    siehe: ["kontextfenster", "claude-md", "asset"] },
+  { id: "bildgenerator", begriff: "Bildgenerator", auch: "Text-zu-Bild-KI", bereich: "ki",
+    text: "KI-Programme, die aus einer Beschreibung ein fertiges Bild malen, etwa die Bildfunktionen von ChatGPT, Gemini oder Copilot. Die Ergebnisse sehen oft beeindruckend aus, sind aber flache Bilder: Man kann nicht um sie herumgehen, und einzelne Details lassen sich schwer gezielt ändern.",
+    eldoria: "Kein Bild im Spiel stammt aus einem Bildgenerator. Figuren, Texturen und Pixel-Porträts berechnet das Programm selbst.",
+    orthos: "Auch hier ist alles Code. Das ist mühsamer, lässt sich aber genau steuern, jederzeit ändern und kommt ohne Bilddateien aus. Ein Fehler wie der Daumen an der falschen Seite der Hand war ein einziges Vorzeichen im Skript.",
+    siehe: ["prozedural", "llm", "halluzination"] },
+
+  // ---------- Daten, Recht, Sicherheit ----------
+  { id: "sicherer-kontext", begriff: "Sicherer Kontext", auch: "HTTPS, crypto.subtle", bereich: "daten",
+    text: "Manche Funktionen gibt der Browser nur Seiten, die verschlüsselt über HTTPS geladen werden oder vom eigenen Rechner kommen. Dazu gehören Mikrofon und Kamera und die eingebaute Verschlüsselung <code>crypto.subtle</code>, mit der man Hashes berechnet.",
+    eldoria: "Das Mikrofon in Vocantia funktioniert deshalb nur auf der echten Webseite oder auf dem eigenen Rechner.",
+    orthos: "Ein Test der Sprungcodes schlug einmal fehl, weil die Testseite über unverschlüsseltes HTTP lief. Der Browser bot dort keine Hash-Funktion an. Mit HTTPS klappte es.",
+    siehe: ["hash", "mikrofon", "playwright"] },
+
+  // ---------- Befehle und Code ----------
+  { id: "befehl-git", begriff: "Git-Befehle", auch: "clone, status, diff, add, commit, push, log", bereich: "code",
+    text: "Die wichtigsten Befehle für die Versionsverwaltung. Mit <code>clone</code> holt man sich eine Kopie eines Repositorys, zum Beispiel den ganzen Code von Orthos. Danach geht es immer im gleichen Kreis: nachsehen, was sich geändert hat, Änderungen auswählen, als Commit speichern und hochladen.",
+    eldoria: "Eldoria wird an zwei Stellen gespeichert: <code>git push origin main</code> lädt zu GitHub hoch, <code>git push schule main</code> zum GitLab der Schule.",
+    orthos: "Der Commit für die scharfe Kuppel steht im Log als <code>d152a10 Organon: scharfe Adern an der Kuppel</code>.",
+    befehl: `git clone https://github.com/lxbatz/orthos.git   # Kopie holen
+git status                       # Was hat sich geändert?
+git diff                         # Änderungen Zeile für Zeile ansehen
+git add src/grafik3d/organon3d.js
+git commit -m "Organon: scharfe Adern an der Kuppel"
+git push origin main             # hochladen
+git log --oneline -5             # die letzten fünf Commits`,
+    siehe: ["git", "commit", "push", "repository"] },
+  { id: "befehl-shell", begriff: "Befehle im Terminal", auch: "ls, cd, cat, grep", bereich: "code",
+    text: "Mit wenigen Befehlen findet man sich in jedem Projekt zurecht: Ordner ansehen, wechseln, Dateien anzeigen und vor allem suchen. <code>grep</code> ist eines der meistbenutzten Werkzeuge von Claude Code. Es findet ein Wort in tausenden Zeilen und zeigt die Zeilennummer.",
+    orthos: "Die Suche nach dem unscharfen Himmel begann mit einem <code>grep</code> nach „himmel“ und „background“ in der Datei von Organon.",
+    befehl: `ls src/grafik3d                  # Dateien in einem Ordner auflisten
+cd orthos                        # in einen Ordner wechseln
+cat CLAUDE.md                    # Datei anzeigen
+grep -n "Kuppel" src/grafik3d/organon3d.js   # Wort suchen, mit Zeilennummer
+grep -rn "KASI" src/             # in allen Dateien eines Ordners suchen
+node test.js                     # JavaScript-Datei ausführen
+python3 skript.py                # Python-Datei ausführen`,
+    siehe: ["terminal", "node", "python"] },
+  { id: "befehl-three", begriff: "Eine Szene in Three.js", auch: "Scene, Camera, Mesh, Renderer", bereich: "code",
+    text: "So sieht das kleinste 3D-Programm aus: eine Szene, eine Kamera, eine Kugel mit Material, ein Licht und eine Schleife, die immer wieder zeichnet. Alles Weitere in Eldoria und Orthos baut auf genau diesen Bausteinen auf.",
+    befehl: `const szene = new THREE.Scene();
+const kamera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 500);
+kamera.position.z = 4;
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.append(renderer.domElement);
+const kugel = new THREE.Mesh(
+  new THREE.SphereGeometry(1, 32, 16),
+  new THREE.MeshStandardMaterial({ color: "#c03040", roughness: 0.4 })
+);
+szene.add(kugel, new THREE.HemisphereLight("#ffffff", "#333333", 2));
+renderer.setAnimationLoop((zeit) => {
+  kugel.rotation.y = zeit / 1000;      // dreht sich langsam
+  renderer.render(szene, kamera);
+});`,
+    siehe: ["szene", "mesh", "threejs", "game-loop"] },
+  { id: "befehl-canvas", begriff: "Eine Textur selbst malen", auch: "CanvasTexture, RepeatWrapping", bereich: "code",
+    text: "Eine Textur entsteht auf einer unsichtbaren Malfläche (Canvas) und wird dann an Three.js übergeben. Die letzten Zeilen legen fest, wie oft sie sich wiederholt und dass sie auch bei flachem Blick scharf bleibt.",
+    befehl: `const c = document.createElement("canvas");
+c.width = c.height = 1024;
+const x = c.getContext("2d");
+x.fillStyle = "#000"; x.fillRect(0, 0, 1024, 1024);       // schwarzer Grund
+x.strokeStyle = "#fff"; x.lineWidth = 4; x.lineCap = "round";
+x.beginPath(); x.moveTo(80, 900); x.lineTo(520, 240); x.lineTo(900, 300); x.stroke();
+const textur = new THREE.CanvasTexture(c);
+textur.wrapS = textur.wrapT = THREE.RepeatWrapping;       // nahtlos wiederholen
+textur.repeat.set(4, 2);                                  // 4 × quer, 2 × hoch
+textur.anisotropy = 8;                                    // scharf bei flachem Blick`,
+    siehe: ["canvas", "textur", "kachel", "aufloesung", "leuchtkarte"] },
+  { id: "befehl-playwright", begriff: "Ein Playwright-Test", auch: "Testskript", bereich: "code",
+    text: "Ein kurzes Skript, das einen Browser öffnet, das Spiel lädt, einen Knopf drückt und ein Bildschirmfoto macht. Echte Tests prüfen danach noch, ob Fehler aufgetreten sind und ob das Richtige auf dem Bildschirm steht.",
+    orthos: "Statt eines Servers fangen die Tests die Anfragen des Browsers mit <code>page.route</code> ab und liefern die Dateien direkt von der Festplatte. Ein Skript macht in jedem Bosskampf absichtlich Fehler und prüft, ob die falsch beantworteten Fragen wiederkommen.",
+    befehl: `const { chromium } = require("playwright");
+(async () => {
+  const browser = await chromium.launch();
+  const seite = await browser.newPage();
+  seite.on("pageerror", (f) => console.log("Fehler:", f.message));
+  await seite.goto("https://lxbatz.github.io/orthos/");
+  await seite.click("text=Mission starten");
+  await seite.screenshot({ path: "start.png" });
+  await browser.close();
+})();`,
+    siehe: ["playwright", "node", "bug"] },
+  { id: "befehl-konsole", begriff: "Entwicklerkonsole", auch: "F12, DevTools, console.log", bereich: "code",
+    text: "Jeder Browser hat eingebaute Entwicklerwerkzeuge, meist mit der Taste F12. In der Konsole stehen Fehlermeldungen in Rot, und man kann selbst JavaScript eintippen und sofort ausprobieren. Bei einer Fehlermeldung hilft ein Bildschirmfoto der Konsole oft mehr als jede Beschreibung.",
+    befehl: `console.log("Hallo aus der Konsole");    // Text ausgeben
+document.title                           // Titel der Seite anzeigen
+navigator.userAgent                      // Welcher Browser ist das?`,
+    siehe: ["bug", "javascript", "dom"] },
 ];
 
 // ---------- Aufbau der Seite ----------
@@ -608,8 +841,9 @@ const nachId = Object.fromEntries(E.map((e) => [e.id, e]));
 const sortiert = [...E].sort((a, b) => a.begriff.localeCompare(b.begriff, "de", { sensitivity: "base" }));
 const buchstabe = (e) => { const c = e.begriff.normalize("NFD")[0].toUpperCase(); return /[A-Z]/.test(c) ? c : /[0-9]/.test(c) ? "0–9" : "#"; };
 const ABC = ["0–9", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+const roh = (t) => t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 const reinText = (html) => { const d = document.createElement("div"); d.innerHTML = html; return d.textContent; };
-const suchtext = Object.fromEntries(E.map((e) => [e.id, [e.begriff, e.auch, reinText(e.text), reinText(e.eldoria)].join(" ").toLowerCase()]));
+const suchtext = Object.fromEntries(E.map((e) => [e.id, [e.begriff, e.auch, reinText(e.text), reinText(e.eldoria), reinText(e.orthos), e.befehl].join(" ").toLowerCase()]));
 
 // Einträge als HTML (einmal), mit Ankern für Links
 const liste = $("liste");
@@ -622,7 +856,9 @@ for (const b of ABC.filter((b) => gruppen[b])) {
     <article class="eintrag" id="${e.id}" data-bereich="${e.bereich}">
       <header><h3>${e.begriff}</h3>${e.auch ? `<span class="auch">${e.auch}</span>` : ""}<span class="bereich">${BEREICHE[e.bereich]}</span></header>
       <p class="text">${e.text}</p>
+      ${e.befehl ? `<pre class="befehl"><code>${roh(e.befehl)}</code></pre>` : ""}
       ${e.eldoria ? `<p class="eldoria">${e.eldoria}</p>` : ""}
+      ${e.orthos ? `<p class="orthos">${e.orthos}</p>` : ""}
       ${e.siehe?.length ? `<div class="siehe">Siehe auch: ${e.siehe.filter((s) => nachId[s]).map((s) => `<a href="#${s}">${nachId[s].begriff}</a>`).join(" · ")}</div>` : ""}
     </article>`).join("");
   liste.append(sek);
@@ -667,7 +903,7 @@ function filtern() {
     const ok = (bereich === "alle" || e.bereich === bereich) && (!wort || suchtext[e.id].includes(wort));
     art.hidden = !ok;
     if (ok) { n++; sichtbar.add(buchstabe(e)); }
-    for (const t of art.querySelectorAll("h3, .text, .eldoria")) markieren(t, ok ? wort : "");
+    for (const t of art.querySelectorAll("h3, .text, .eldoria, .orthos, .befehl code")) markieren(t, ok ? wort : "");
   }
   for (const s of liste.querySelectorAll("section.gruppe")) s.hidden = !sichtbar.has(s.dataset.b);
   for (const b of bereichBox.children) b.setAttribute("aria-pressed", b.dataset.k === bereich);
