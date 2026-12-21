@@ -72,6 +72,13 @@ function spielzeitMessen() {
  * logo:        true = großer Titelbildschirm (3D): links Sprachsiegel und Schriftzug, rechts die Knöpfe,
  *              im Hintergrund der Drachenrichter mit Rauch aus den Nüstern
  */
+/** In der 3D-Version springt man mit der Leertaste; die alten Versionen sprechen damit. */
+function steuerungText() {
+  return globalThis.eldoriaDreiD
+    ? "Steuerung: Pfeiltasten oder WASD · Leertaste springen · Shift sprinten · E zum Sprechen"
+    : "Steuerung: Pfeiltasten oder WASD · E oder Leertaste zum Sprechen";
+}
+
 export function titelZeigen({ beimStart, untertitel = null, titelBild = "boss_torwaechter", bildGroesse = 96, intro = null, logo = false }) {
   const starten = () => {
     schliessen();
@@ -133,7 +140,7 @@ export function titelZeigen({ beimStart, untertitel = null, titelBild = "boss_to
           hatSpielstand && zustand.held ? el("p", { class: "titel-willkommen" }, `Willkommen zurück, ${zustand.held.name}! (${zustand.xp} XP)`) : null,
           el("div", { class: "titel-knoepfe" }, knoepfe),
           meldung,
-          el("p", { class: "titel-steuerung" }, "Steuerung: Pfeiltasten oder WASD · E oder Leertaste zum Sprechen"))),
+          el("p", { class: "titel-steuerung" }, steuerungText()))),
     );
     document.getElementById("overlay").classList.add("titelseite");
     fokus(knoepfe[0]);
@@ -152,7 +159,7 @@ export function titelZeigen({ beimStart, untertitel = null, titelBild = "boss_to
       hatSpielstand && zustand.held ? el("p", {}, `Willkommen zurück, ${zustand.held.name}! (${zustand.xp} XP)`) : null),
     el("div", { class: "knopfleiste", style: "justify-content:center" }, knoepfe),
     meldung,
-    el("p", { class: "titel-steuerung" }, "Steuerung: Pfeiltasten oder WASD · E oder Leertaste zum Sprechen"),
+    el("p", { class: "titel-steuerung" }, steuerungText()),
   );
   fokus(knoepfe[0]);
 }

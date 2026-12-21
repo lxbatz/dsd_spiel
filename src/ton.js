@@ -9,6 +9,7 @@
 //   schaden    man wird selbst getroffen        herz     Herz oder Gegenstand aufgesammelt
 //   portal     magisches Klingeln beim Reisen   katze    Miau (Mimi streicheln)
 //   gameover   alle Herzen verloren
+//   sprung     Absprung: kurzer, leiser Luftstoß  landen   Landung: weicher, dumpfer Tritt
 
 import { istStumm } from "./musik.js";
 
@@ -179,6 +180,14 @@ const EFFEKTE = {
     mix.connect(ausgang);
     o.start(t); vib.start(t);
     o.stop(t + 0.7); vib.stop(t + 0.7);
+  },
+  sprung(c) {
+    rauschen(c, { dauer: 0.16, laut: 0.07, typ: "bandpass", frequenz: [700, 1800], q: 1.2 });
+    ton1(c, { typ: "sine", frequenz: [180, 320], dauer: 0.12, laut: 0.06 });
+  },
+  landen(c) {
+    ton1(c, { typ: "sine", frequenz: [110, 55], dauer: 0.14, laut: 0.16 });
+    rauschen(c, { dauer: 0.12, laut: 0.06, typ: "lowpass", frequenz: 900 });
   },
   gameover(c) {
     [67, 66, 65, 64].forEach((n, i) => ton1(c, { typ: "triangle", frequenz: NOTE(n), start: i * 0.28, dauer: i === 3 ? 1.0 : 0.3, laut: 0.3 }));
