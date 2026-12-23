@@ -8,6 +8,7 @@ import * as THREE from "../../vendor/three.module.min.js";
 import { Teile, KUGEL, KUGEL_K, ZYL, KASTEN, KEGEL, figurBauen } from "./figuren.js";
 import { AUSSEHEN } from "../grafik16/figuren.js";
 import { textur, lichtTextur } from "./texturen.js";
+import { mitRelief } from "./oberflaechen.js";
 import { hash } from "../grafik16/pinsel.js";
 import { E } from "./welt.js";
 import { schmetterlingeBauen, voegelBauen } from "./effekte.js";
@@ -62,7 +63,7 @@ function bodenTextur(raster, winter) {
   g.filter = "blur(2px)";
   g.drawImage(c, 0, 0);
   g.filter = "none";
-  return c;
+  return mitRelief(c, "erde", [raster[0].length * 2, raster.length * 2]);
 }
 
 function eisTextur() {

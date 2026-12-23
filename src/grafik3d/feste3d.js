@@ -8,6 +8,7 @@
 import * as THREE from "../../vendor/three.module.min.js";
 import { Teile, KUGEL, KUGEL_K, ZYL, KAPSEL, RING, KASTEN, KEGEL } from "./figuren.js";
 import { textur, lichtTextur } from "./texturen.js";
+import { mitRelief } from "./oberflaechen.js";
 import { hash } from "../grafik16/pinsel.js";
 import { E } from "./welt.js";
 import { morgrathBauen } from "./morgrath.js";
@@ -46,7 +47,7 @@ function felsTextur(hell, dunkel, quader) {
     g.globalAlpha = 1;
   }
   for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(0,0,0,${hash(i, 7, 4) * 0.3})`; g.fillRect(hash(i, 8, 4) * 128, hash(i, 9, 4) * 128, 2, 2); }
-  return c;
+  return mitRelief(c, quader ? "stein" : "fels");
 }
 
 /** Boden mit glühenden Rissen (Lava schimmert durch) */

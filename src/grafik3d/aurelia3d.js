@@ -7,6 +7,7 @@
 import * as THREE from "../../vendor/three.module.min.js";
 import { Teile, KUGEL, KUGEL_K, ZYL, KAPSEL, RING, KASTEN, KEGEL, DREH, V } from "./figuren.js";
 import { textur, lichtTextur, dachTextur, holzTextur } from "./texturen.js";
+import { mitRelief } from "./oberflaechen.js";
 import { hash } from "../grafik16/pinsel.js";
 import { E } from "./welt.js";
 import { lichtpunkteBauen, voegelBauen } from "./effekte.js";
@@ -53,7 +54,7 @@ function bodenTextur(raster) {
     g.fillRect(x, y, PX, 1); g.fillRect(x, y, 1, PX);
     if (agora && (tx + ty) % 4 === 0) { g.fillStyle = "rgba(60,120,180,0.25)"; g.fillRect(x + 12, y + 12, 8, 8); }
   }));
-  return c;
+  return mitRelief(c, "platten");
 }
 
 /** Kalkputz mit Fenstern (blaue Läden), wiederholbar je 2 Welteinheiten. */
@@ -71,7 +72,7 @@ function putzTextur() {
   fenster(36);
   // Sockelstreifen unten
   g.fillStyle = "#d8ccb0"; g.fillRect(0, 236, 128, 20);
-  return c;
+  return mitRelief(c, "platten");
 }
 
 function wasserTextur() {

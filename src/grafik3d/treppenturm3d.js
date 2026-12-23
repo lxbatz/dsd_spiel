@@ -7,6 +7,7 @@
 import * as THREE from "../../vendor/three.module.min.js";
 import { Teile, KUGEL, KUGEL_K, ZYL, KAPSEL, RING, KASTEN, KEGEL, DREH, V } from "./figuren.js";
 import { textur, lichtTextur } from "./texturen.js";
+import { mitRelief } from "./oberflaechen.js";
 import { hash } from "../grafik16/pinsel.js";
 import { E } from "./welt.js";
 import { halleObjektModell } from "./halle3d.js";
@@ -79,7 +80,7 @@ function bodenTextur(art) {
     g.strokeStyle = "rgba(200,170,90,0.6)"; g.lineWidth = 1;
     g.strokeRect(0.5, 0.5, 127, 127);
   }
-  return c;
+  return mitRelief(c, art === "grob" ? "fels" : art === "dielen" || art === "parkett" ? "holz" : "platten");
 }
 
 function wandTextur(farbe, fuge, art) {
@@ -88,7 +89,7 @@ function wandTextur(farbe, fuge, art) {
   if (art === "putz") {
     g.fillStyle = farbe; g.fillRect(0, 0, 128, 128);
     for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(${hash(i, 1, 9) > 0.5 ? "255,255,255" : "0,0,0"},0.05)`; g.fillRect(hash(i, 2, 9) * 128, hash(i, 3, 9) * 128, 3, 3); }
-    return c;
+    return mitRelief(c, "stein");
   }
   const hoch = art === "quader" ? 32 : 21;
   for (let y = 0, r = 0; y < 128; y += hoch, r++) {
@@ -98,7 +99,7 @@ function wandTextur(farbe, fuge, art) {
       g.fillRect(x + 1.5, y + 1.5, 45, hoch - 3);
     }
   }
-  return c;
+  return mitRelief(c, "stein");
 }
 
 /** Fensterbild: Himmel und Landschaft, je höher die Etage, desto tiefer liegt der Horizont */

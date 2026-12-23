@@ -12,6 +12,7 @@
 import * as THREE from "../../vendor/three.module.min.js";
 import { Teile, KUGEL, KUGEL_K, ZYL, RING, KASTEN, KEGEL, DREH, V, torwaechterBauen } from "./figuren.js";
 import { textur, lichtTextur } from "./texturen.js";
+import { mitRelief } from "./oberflaechen.js";
 import { hash } from "../grafik16/pinsel.js";
 import { E } from "./welt.js";
 import { lichtpunkteBauen, voegelBauen } from "./effekte.js";
@@ -58,7 +59,7 @@ function bodenTextur(thema) {
     }
     g.strokeStyle = "#c9a24e"; g.lineWidth = 4;
     g.strokeRect(2, 2, 252, 252); g.beginPath(); g.moveTo(128, 0); g.lineTo(128, 256); g.moveTo(0, 128); g.lineTo(256, 128); g.stroke();
-    return c;
+    return mitRelief(c, "platten");
   }
   if (thema === "siegel") {
     // Nachtblauer Stein mit Sternbildern
@@ -72,19 +73,19 @@ function bodenTextur(thema) {
       g.beginPath(); punkte.forEach(([x, y], k) => (k ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke();
       for (const [x, y] of punkte) { g.beginPath(); g.arc(x, y, 2.6, 0, Math.PI * 2); g.fill(); }
     }
-    return c;
+    return mitRelief(c, "platten");
   }
   if (thema === "erinnerungen") {
     g.fillStyle = "#7a7a3a"; g.fillRect(0, 0, 256, 256);
     fleck(["#8a8440", "#6a6a30", "#94884a"], 90, 8, 30, 41);
     fleck(["#d8782a", "#c84a2a", "#e8b040", "#a8402a"], 150, 2, 5, 42);   // Laub
-    return c;
+    return mitRelief(c, "erde", [6, 6]);
   }
   if (thema === "echos") {
     g.fillStyle = "#4a7a6a"; g.fillRect(0, 0, 256, 256);
     fleck(["#3e6e60", "#5a8a74", "#4a6a6a"], 90, 8, 30, 51);
     fleck(["#7a8a88", "#6a7472"], 22, 6, 14, 52);                         // Kiesel
-    return c;
+    return mitRelief(c, "erde", [6, 6]);
   }
   // Ankunft: heller Stein mit Moos
   g.fillStyle = "#9a94a8"; g.fillRect(0, 0, 256, 256);
@@ -92,7 +93,7 @@ function bodenTextur(thema) {
   fleck(["#6a8a5a", "#7a9a62"], 40, 4, 12, 62);
   g.strokeStyle = "rgba(60,56,80,0.18)"; g.lineWidth = 1.5;
   for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) g.strokeRect(i * 64 + (k % 2) * 32, k * 64, 64, 64);
-  return c;
+  return mitRelief(c, "platten");
 }
 
 function wolkenTextur(seed, hell = "#fff4f8", schatten = "#c8a8c8") {

@@ -34,6 +34,7 @@ import { Action } from "./action.js";
 import { herzenJetzt, herzenMax, herzenSetzen, vorrat, vorratAendern } from "../zustand.js";
 import { Schattenwerfer } from "./schatten.js";
 import { Zusammenfassung } from "./zusammenfassen.js";
+import { reliefSetzen } from "./oberflaechen.js";
 import { STUFEN, startStufe, gewaehlteStufe, stufeSpeichern, Messung, istTouch, geraetInfo, Leistung, bildrateAn, bildrateSetzen } from "./qualitaet.js";
 
 const BAUER = { dorf: dorfBauen, halle: halleBauen, turm: inselnBauen, nichts: nichtsBauen, aurelia: aureliaBauen, scriptoria: scriptoriaBauen, vocantia: vocantiaBauen, treppenturm: treppenturmBauen, schattenzahn: festeBauen };
@@ -141,6 +142,7 @@ export class Spiel3D {
     this.renderer.shadowMap.enabled = this.q.schatten;
     this.renderer.shadowMap.type = this.q.schattenWeich ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     for (const k of Object.values(this.karten)) {
+      reliefSetzen(k.szene, this.q.relief);
       k.szene.traverse((o) => {
         if (o.isDirectionalLight) {
           o.castShadow = this.q.schatten;
@@ -153,7 +155,12 @@ export class Spiel3D {
         if (o.material) for (const m of [].concat(o.material)) m.needsUpdate = true;
       });
     }
-    if (!this.q.bloom) { this.composer?.dispose(); this.composer = null; }
+    if (!this.q.bloom) {
+      // Auch die Zwischenbilder des Leuchtens freigeben, sonst bleiben sie im Grafikspeicher
+      for (const p of this.composer?.passes ?? []) p.dispose?.();
+      this.composer?.dispose();
+      this.composer = null;
+    }
     this.groesseAnpassen();
   }
 
@@ -902,6 +909,7 @@ export class Spiel3D {
    * Geschwister; Marker, Ring, Held und frei laufende Tiere bleiben einzeln. Gegner kommen erst später dazu.
    */
   zusammenfassen(karte) {
+    reliefSetzen(karte.szene, this.q.relief);
     if (karte.zusammenfassung) return;
     this.schattenwerfer.ordnen(karte.szene);
     const ausnahmen = { feste: new Set([karte.ring]), objekte: new Set() };

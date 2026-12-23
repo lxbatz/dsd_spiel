@@ -5,6 +5,7 @@
 import * as THREE from "../../vendor/three.module.min.js";
 import { Teile, KUGEL_K, ZYL, RING, KASTEN, KEGEL, DREH, V, torwaechterBauen } from "./figuren.js";
 import { textur, holzTextur, lichtTextur } from "./texturen.js";
+import { mitRelief } from "./oberflaechen.js";
 import { hash } from "../grafik16/pinsel.js";
 import { E, welt } from "./welt.js";
 
@@ -94,7 +95,7 @@ function mauerTextur() {
     }
   }
   for (let i = 0; i < 400; i++) { g.fillStyle = hash(i, 1, 9) > 0.5 ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.12)"; g.fillRect(hash(i, 2, 9) * 256, hash(i, 3, 9) * 256, 2, 2); }
-  return c;
+  return mitRelief(c, "stein");
 }
 
 function schildTextur(text, farbe) {

@@ -92,6 +92,8 @@ Das Spiel läuft in **3D** (`index.html`): Man sieht der Heldin oder dem Helden 
 - **Hilfsmittel:** 🧪 Heiltrank (zwei Herzen, im Bosskampf eins; Taste H oder Inventar), 🪶 Feder der Klarheit (streicht eine falsche Antwort oder löst eine Lücke, Aussage oder Zuordnung), 🔍 Lupe der Buchstaben (Anfangsbuchstaben im Lückentext, erster Baustein beim Satzbauen). In Aufgaben und Bosskämpfen über „🎒 Hilfsmittel einsetzen“, höchstens eins pro Aufgabe; in der Probeprüfung nicht. Man bekommt sie von Gegnern, in den Nebenquests im Dorf und beim Stufenaufstieg (`src/inhalte/hilfsmittel.js`).
 - **Töne:** Klicks, richtig/falsch, Treffer, Portal, Katze und die Angriffe werden im Browser erzeugt (`src/ton.js`, keine Dateien) und schweigen, wenn der Ton aus ist.
 - **Grafikstufen:** Hoch, Mittel, Niedrig. Das Spiel wählt automatisch eine passende Stufe und schaltet selbst herunter, wenn es ruckelt. Im Menü kann man die Stufe auch selbst wählen.
+- **Relief (nur auf „Hoch“):** Fugen, Dachziegel, Balken, Baumrinde, Wege und Schnee fangen Licht und Schatten (Normal Maps). Das Relief wird beim Laden aus den gemalten Texturen berechnet (`src/grafik3d/oberflaechen.js`), nichts wird heruntergeladen. Auf „Mittel“ und „Niedrig“, also auf den Schul-PCs mit eingebauter Intel-Grafik, bleibt alles wie zuvor.
+- **Textfenster:** Pergament mit rissigem Rand in einem Holzrahmen mit Messingecken (`css/thema3d.css`). Die Bilder erzeugt `tools/fenster_rahmen.py`, zusammen 66 KB.
 - **Figuren sparsam gezeichnet:** Alle Teile einer Figur (Mensch, Katze, Wächter, Boss) werden beim Bauen zu höchstens drei großen Teilen verschmolzen, die Gelenke bewegen sie weiter (`figurVerschmelzen` in `src/grafik3d/figuren.js`). Das Aussehen bleibt gleich, aber die Grafikkarte bekommt viel weniger einzelne Aufträge. Neue Figuren sollten das auch nutzen.
 
 **Kompass:** Oben rechts im Spielbild zeigt ein Kompass, wo Norden ist – die Aufgabenliste nennt Orte mit Himmelsrichtungen.
@@ -172,6 +174,7 @@ src/grafik3d/          3D: Figuren, Dorf, Halle, Effekte, Katze, Kamera, Touch, 
 src/grafik16/          Pixel-Porträts (und die archivierte 16-Bit-Version)
 tools/lehrercodes.html Werkzeug zum Erzeugen von Lehrercodes
 tools/sperre.js        Passwortabfrage für Lehrerzimmer und Lehrercodes
+src/grafik3d/oberflaechen.js  Relief der Oberflächen für die Stufe „Hoch“
 src/grafik3d/action.js Kleine Gegner, Angriffe der Klassen, Comic-Wörter, Beute, Game Over
 src/ton.js             Soundeffekte (Web Audio, ohne Dateien)
 src/ui/hilfsmittel.js  Knopf „Hilfsmittel einsetzen“ in Aufgaben und Bosskämpfen
@@ -179,5 +182,6 @@ src/held.js            Aussehen der eigenen Figur (Heldin/Held, Haut, Haare, Fri
 src/ui/aussehen.js     Editor für das Aussehen (Heldenpass)
 src/grafik3d/vorschau.js  3D-Vorschau der Spielfigur im Editor
 tools/vorschau3d.html  Alle 3D-Figuren ansehen
+tools/fenster_rahmen.py  Erzeugt Holzrahmen und Pergament der Textfenster (Python)
 vendor/                Three.js (MIT), Phaser (MIT, nur ältere Versionen)
 ```

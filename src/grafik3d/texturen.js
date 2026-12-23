@@ -2,6 +2,7 @@
 
 import * as THREE from "../../vendor/three.module.min.js";
 import { hash } from "../grafik16/pinsel.js";
+import { mitRelief } from "./oberflaechen.js";
 
 export const PX_PRO_KACHEL = 32;
 
@@ -72,7 +73,7 @@ export function bodenTexturen(raster) {
     bctx.fillStyle = hash(i, 3, 4) > 0.5 ? "rgba(255,255,220,0.10)" : "rgba(20,40,10,0.12)";
     bctx.fillRect(x, y, 2, 2);
   }
-  return { boden, wasser: mweich };
+  return { boden: mitRelief(boden, "erde", [W / P * 2, H / P * 2]), wasser: mweich };
 }
 
 /** Putz mit Fachwerk, Fenstern und optional Tür. */
@@ -139,7 +140,7 @@ export function wandTextur({ breite, hoehe, tuer = null, fenster = true, farbe =
       ctx.fillStyle = "#f8f0d0"; ctx.fillRect(tuerX - 3, H - th - 52, 6, 24); ctx.fillRect(tuerX - 10, H - th - 43, 20, 6);
     }
   }
-  return c;
+  return mitRelief(c, "fachwerk");
 }
 
 /** Dachziegel. */
@@ -157,7 +158,7 @@ export function dachTextur(farbe) {
       ctx.fillStyle = "rgba(255,255,255,0.12)"; ctx.fillRect(x + versatz + 3, y + 2, 26, 2);
     }
   }
-  return c;
+  return mitRelief(c, "ziegel");
 }
 
 export function holzTextur(farbe = "#8a5a32") {
@@ -169,7 +170,7 @@ export function holzTextur(farbe = "#8a5a32") {
     const x = hash(i, 3, 2) * 128;
     ctx.beginPath(); ctx.moveTo(x, 0); ctx.bezierCurveTo(x + 6, 40, x - 6, 80, x + 3, 128); ctx.stroke();
   }
-  return c;
+  return mitRelief(c, "holz");
 }
 
 export function steinTextur(farbe = "#9a94a0") {
@@ -183,7 +184,7 @@ export function steinTextur(farbe = "#9a94a0") {
       ctx.beginPath(); ctx.roundRect(x + (r % 2) * 16 + 1, r * 16 + 1, 30, 14, 4); ctx.fill();
     }
   }
-  return c;
+  return mitRelief(c, "stein");
 }
 
 export function markiseTextur() {

@@ -5,6 +5,7 @@
 import * as THREE from "../../vendor/three.module.min.js";
 import { Teile, KUGEL, KUGEL_K, ZYL, KASTEN, KEGEL } from "./figuren.js";
 import { textur, lichtTextur } from "./texturen.js";
+import { mitRelief } from "./oberflaechen.js";
 import { hash } from "../grafik16/pinsel.js";
 import { E } from "./welt.js";
 import { lichtpunkteBauen, schmetterlingeBauen, voegelBauen } from "./effekte.js";
@@ -44,7 +45,7 @@ function bodenTextur(raster, tag = false) {
   g.filter = "blur(3px)";
   g.drawImage(c, 0, 0);
   g.filter = "none";
-  return c;
+  return mitRelief(c, "erde", [raster[0].length * 2, raster.length * 2]);
 }
 
 function buecherTextur() {
@@ -65,7 +66,7 @@ function buecherTextur() {
     }
     g.fillStyle = "#24160c"; g.fillRect(0, y0 + 26, 128, 6);
   }
-  return c;
+  return mitRelief(c, "holz");
 }
 
 let _tex = null;
