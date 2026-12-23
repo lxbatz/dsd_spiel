@@ -617,28 +617,31 @@ const ABBRUCH = Symbol("abbruch");
  * kann man sich die Lösung zeigen lassen. Eine Aufgabe mit gezeigter Lösung kommt am Ende
  * noch einmal (ohne „Lösung zeigen“): Eine Quest ist erst geschafft, wenn alles selbst gelöst ist.
  * Mit „Quest abbrechen“ kann man jederzeit aufhören; dann wird nichts gespeichert.
+ * training (nur im Übungsbuch, ui/training.js): { bereich(aufgabe), tipp(aufgabe), nachschub(aufgabe), gemerkt(eintrag, aufgabe) }.
+ *   Dann gibt es keine Hilfsmittel, und nach einem Fehler kommt am Ende eine ähnliche Aufgabe dazu.
  * Liefert { gesamt, ersterVersuch, faktor } (faktor: Anteil der XP, siehe leistungWert)
  * oder { abgebrochen: true }.
  */
-export async function aufgabenFolge({ id, titel, untertitel, aufgaben: roh, lesetext, kopf }) {
+export async function aufgabenFolge({ id, titel, untertitel, aufgaben: roh, lesetext, kopf, training = null }) {
   const aufgaben = roh.map(aufgabeAufloesen)
     .map((a) => (a.typ === "freitext" && lesetext && !a.lesetext ? { ...a, vergleich: [...(a.vergleich ?? []), lesetext] } : a));
   const schonErledigt = Boolean(id && zustand.erledigt?.[id]);
-  leistungOffen = null;
+  if (!training) leistungOffen = null;
   let ersterVersuch = 0;
   const protokoll = [];
   const werte = aufgaben.map(() => 0);
   // Warteschlange: [Index der Aufgabe, Wiederholung?]
   const schlange = aufgaben.map((_, i) => [i, false]);
+  const zusatz = new Set(); // Nummern der Aufgaben, die das Training nachgelegt hat
   for (let schritt = 0; schritt < schlange.length; schritt++) {
     const [i, wiederholung] = schlange[schritt];
     const a = aufgaben[i];
-    const letzte = schritt === schlange.length - 1;
+    const letzte = () => schritt === schlange.length - 1; // erst beim Klicken: Das Training legt manchmal nach
     const start = performance.now();
-    let fehlerZahl = 0, loesungGezeigt = false;
+    let fehlerZahl = 0, loesungGezeigt = false, teilpunkte = null;
     const ok = await new Promise((fertig) => {
       const r = aufgabeErstellen(a);
-      const abbruch = knopf("Quest abbrechen", () => fertig(ABBRUCH), "knopf zweitrangig abbrechen");
+      const abbruch = knopf(training ? "Training beenden" : "Quest abbrechen", () => fertig(ABBRUCH), "knopf zweitrangig abbrechen");
       const feedback = el("div", { class: "feedback", hidden: true });
       const leiste = el("div", { class: "knopfleiste" });
       const mitte = el("div", { class: "knopfmitte" });
@@ -653,7 +656,7 @@ export async function aufgabenFolge({ id, titel, untertitel, aufgaben: roh, lese
       };
 
       const weiterKnopf = (warRichtig, nochmal = false) => {
-        const w = knopf(nochmal ? "Weiter ▸" : letzte ? "Fertig ✔" : "Nächste Aufgabe ▸", () => fertig(warRichtig));
+        const w = knopf(nochmal ? "Weiter ▸" : letzte() ? "Fertig ✔" : "Nächste Aufgabe ▸", () => fertig(warRichtig));
         leiste.replaceChildren(w);
         mitte.replaceChildren();
         fokus(w);
@@ -664,7 +667,8 @@ export async function aufgabenFolge({ id, titel, untertitel, aufgaben: roh, lese
         r.sperren();
         loesungGezeigt = true;
         melden("info", ["So ist es richtig.", a.erklaerung,
-          "Merk dir die Lösung gut! Diese Aufgabe kommt am Ende noch einmal. Die Quest ist erst geschafft, wenn du sie selbst löst. Für diese Aufgabe gibt es keine XP."].filter(Boolean).join("\n"));
+          training ? "Merk dir die Lösung gut! Diese Aufgabe kommt am Ende noch einmal."
+            : "Merk dir die Lösung gut! Diese Aufgabe kommt am Ende noch einmal. Die Quest ist erst geschafft, wenn du sie selbst löst. Für diese Aufgabe gibt es keine XP."].filter(Boolean).join("\n"));
         weiterKnopf(false, true);
       }, "knopf zweitrangig");
 
@@ -679,20 +683,28 @@ export async function aufgabenFolge({ id, titel, untertitel, aufgaben: roh, lese
         }
         versuche++;
         fehlerZahl = versuche;
+        if (versuche === 1) teilpunkte = r.punkte?.() ?? null; // für den Lernstand: „fast alles richtig“ bei langen Aufgaben
+        // Training: gleich nach dem ersten Fehler eine ähnliche Aufgabe ans Ende legen
+        if (training && versuche === 1 && !wiederholung) {
+          const neu = training.nachschub(a);
+          if (neu) { zusatz.add(aufgaben.length); schlange.push([aufgaben.length, false]); aufgaben.push(neu); werte.push(0); }
+        }
         const loesungErlaubt = versuche >= 2 && !wiederholung && a.typ !== "freitext";
-        melden("schlecht", [e.meldung, loesungErlaubt ? "Versuch es noch einmal. Oder lass dir die Lösung zeigen. Dann kommt die Aufgabe später noch einmal." : "Versuch es noch einmal!"].join("\n"));
+        melden("schlecht", [e.meldung, loesungErlaubt ? "Versuch es noch einmal. Oder lass dir die Lösung zeigen. Dann kommt die Aufgabe später noch einmal." : "Versuch es noch einmal!",
+          training && versuche === 1 ? `💡 Tipp: ${training.tipp(a)}` : null].filter(Boolean).join("\n"));
         if (loesungErlaubt && !leiste.contains(loesungKnopf)) leiste.prepend(loesungKnopf);
       });
       leiste.append(pruefKnopf);
-      const hilfe = hilfsmittelKnopf(r);
+      const hilfe = training ? null : hilfsmittelKnopf(r);
       if (hilfe) mitte.append(hilfe);
 
       const zaehlung = aufgaben.length > 1 ? (wiederholung ? `Wiederholung: Aufgabe ${i + 1}` : `Aufgabe ${i + 1} von ${aufgaben.length}`) : (wiederholung ? "Wiederholung" : null);
       zeigen(
         kopf?.() ?? null,
         el("h2", {}, titel),
-        el("div", { class: "fortschritt" }, [untertitel, zaehlung].filter(Boolean).join(" · ")),
+        el("div", { class: "fortschritt" }, [untertitel, training?.bereich(a), zaehlung].filter(Boolean).join(" · ")),
         dsdBezugElement(id),
+        zusatz.has(i) && !wiederholung ? el("div", { class: "feedback info" }, "➕ Zusatzaufgabe: Das hat vorhin noch nicht geklappt. Hier ist eine ähnliche Aufgabe.") : null,
         wiederholung ? el("div", { class: "feedback info" }, "🔁 Diese Aufgabe hast du vorhin mit der Lösung gesehen. Jetzt löst du sie selbst!") : null,
         lesetextElement(a.lesetext ?? lesetext),
         hoertextElement(a.hoertext),
@@ -716,15 +728,16 @@ export async function aufgabenFolge({ id, titel, untertitel, aufgaben: roh, lese
     }
     protokoll.push({
       nr: i + 1, frage: a.frage, typ: a.typ, fehler: fehlerZahl, ersterVersuch: Boolean(ok) && !wiederholung, loesungGezeigt,
-      ...(wiederholung ? { wiederholung: true } : {}),
+      ...(wiederholung ? { wiederholung: true } : teilpunkte?.max >= 4 ? { teilpunkte } : {}),
       sekunden: Math.round((performance.now() - start) / 1000),
       ...(a.typ === "freitext" ? { woerter: woerterZaehlen(zustand.texte[a.id]?.text ?? "") } : {}),
     });
+    training?.gemerkt(protokoll.at(-1), a);
   }
   questErgebnis(id, protokoll);
   const faktor = aufgaben.length ? werte.reduce((x, y) => x + y, 0) / aufgaben.length : 1;
   // Die nächste Belohnung (XP) richtet sich nach dieser Leistung – aber nicht beim freiwilligen Wiederholen.
-  if (!schonErledigt) leistungOffen = { faktor, zeit: Date.now(), fehler: protokoll.reduce((x, p) => x + (p.wiederholung ? 0 : p.fehler), 0), loesungen: protokoll.filter((p) => p.loesungGezeigt).length };
+  if (!schonErledigt && !training) leistungOffen = { faktor, zeit: Date.now(), fehler: protokoll.reduce((x, p) => x + (p.wiederholung ? 0 : p.fehler), 0), loesungen: protokoll.filter((p) => p.loesungGezeigt).length };
   return { gesamt: aufgaben.length, ersterVersuch, faktor };
 }
 
@@ -823,7 +836,7 @@ export function pruefungsAuswertung(titel, e) {
         el("tbody", {},
           e.teile.map((t) => el("tr", {}, el("td", {}, t.teil), el("td", {}, `${t.punkte} / ${t.max}`))),
           el("tr", { class: "summe" }, el("td", {}, "Gesamt"), el("td", {}, `${e.punkte} / ${e.max}`)))),
-      el("p", { class: "untertitel" }, "Dein Ergebnis steht im Heldenpass. Schau dir die Teile mit wenigen Punkten noch einmal in den Reichen an."),
+      el("p", { class: "untertitel" }, "Dein Ergebnis steht im Heldenpass. Teile mit wenigen Punkten kannst du im Training üben (Knopf „Aufgaben“)."),
       el("div", { class: "knopfleiste" }, k),
     );
     fokus(k);

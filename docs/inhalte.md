@@ -26,6 +26,8 @@ Alle Lerninhalte liegen in `src/inhalte/`. Für neue Aufgaben muss man nichts am
 | `quests.js` | Liste aller Quests für die Statistik und das Lehrerzimmer (neue Quests hier eintragen). Dazu `DSD_BEZUG`: zu welchem Prüfungsteil eine Quest passt (`"wie"` = Format wie in der Prüfung, `"uebung"` = bereitet darauf vor). Der Hinweis erscheint über den Aufgaben und vor dem Bosskampf. Neue Quests hier mit eintragen |
 | `gegenstaende.js` | Gegenstände und ihre Wirkung |
 | `codes.js` | Ältere Lehrercodes und Sprungcodes (nur Prüfsummen). Neue Lehrercodes erzeugt `tools/lehrercodes.html` mit eingebauter Prüfsumme (`src/codesignatur.js`), sie brauchen keinen Eintrag hier |
+| `bereiche.js` | Übungsbereiche für das Training mit Lerntipps, Zuordnung der Quests |
+| `training.js` | Aufgaben für das Training (Anselms Übungsbuch) |
 | `klassen.js` | Heldenklassen im Heldenpass (mit Namen für Heldin und Held). Das Aussehen der eigenen Figur steht in `src/held.js` |
 
 Die Dialoge der Figuren stehen in `src/welt/dorf.js`, `src/welt/halle.js` und `src/welt/turm.js`.
@@ -184,6 +186,17 @@ Vorsicht bei Angaben, die die Grammatik ändern (z. B. „aus Polen“, aber „
 - **Hilfsmittel:** Jeder Aufgabentyp kann `hilfen: { feder(), lupe() }` anbieten (liefern `true`, wenn sie etwas bewirkt haben). Der Knopf „Hilfsmittel einsetzen“ zeigt nur die passenden. Neue Hilfsmittel in `src/inhalte/hilfsmittel.js`; als Belohnung: `belohnung({ …, hilfsmittel: { feder: 1 } })`.
 - **Zauberspiegel (`muster`):** Ein Muster zählt erst bei einem fertigen Satz (mehr Wörter als der Treffer, Satzende . ! ? oder neue Zeile). Mit `wert: (z) => …` muss zusätzlich ein Wert aus dem Spielstand (z. B. der Name aus dem Heldenpass) genau so im Satz stehen.
 - **Bosskampf:** Jede Frage hat nur einen Versuch. Richtig = Schaden am Gegner, falsch = ein Herz weniger (danach wird die Lösung gezeigt). Fragen werden zufällig gezogen. Lebenspunkte und Schaden stehen beim Gegner (`lp`, `schaden`). Die Herzen kommen aus der Welt (`herzenJetzt()`), übrige Herzen gehen danach zurück.
+
+## Training zu den eigenen Fehlern (nur 3D)
+
+Das Training heißt im Spiel „Anselms Übungsbuch“. Es öffnet sich über „Aufgaben“ (Q), über den Heldenpass und beim Gelehrten Anselm im Dorf.
+
+- **Übungsbereiche** (`src/inhalte/bereiche.js`): 19 Bereiche nach den Teilen der Prüfung, z. B. `H3` = Interview, `L1` = Brief mit Wortliste, `S4` = Meinung begründen. Jeder Bereich hat einen Lerntipp in einfacher Sprache.
+- **Lernstand** (`src/ui/lernstand.js`): Jede Quest gehört über `QUEST_BEREICH` zu einem Bereich. Deshalb zählen auch Spielstände mit, die vor dem Training entstanden sind. **Neue Quests bitte dort eintragen.** Fragen aus gemischten Endkämpfen stehen in `KAMPF_BEREICH`, Probeprüfungen werden nach ihren Teilen zugeordnet. Freie Texte und Sprechaufgaben zählen nicht.
+- **Nebel:** Ein Bereich liegt „im Nebel“, wenn von den letzten fünf Aufgaben weniger als 70 % im ersten Versuch richtig waren (ab zwei Aufgaben). Drei richtige in Folge vertreiben ihn.
+- **Eine Runde** (`src/ui/training.js`) hat acht Aufgaben: zuerst Bereiche im Nebel, dann Bereiche mit Fehlern in letzter Zeit, dann etwas zum Auffrischen. Nach einem Fehler kommen ein Lerntipp und am Ende eine ähnliche Aufgabe (höchstens drei). Einzelne Bereiche übt man mit vier Aufgaben.
+- **XP:** 2 XP für jede Aufgabe im ersten Versuch, höchstens 30 XP am Tag. Hilfsmittel gibt es im Training nicht.
+- **Aufgaben** (`src/inhalte/training.js`): 80 eigene Aufgaben, mindestens vier pro Bereich, dazu passende Aufgaben aus geschafften Quests. Neue Aufgaben einfach mit den Kurzformen `wahl`, `luecke`, `satz`, `paare`, `stimmt` oder `blatt` ergänzen. Bei `wahl` und `blatt` steht die richtige Antwort an erster Stelle, gemischt wird beim Anzeigen.
 
 ## XP im Spiel
 

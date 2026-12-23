@@ -14,6 +14,7 @@ import { NICHTS_OFFEN } from "./nichts.js";
 import { festAusfuehren } from "./dorffest.js";
 import { festDran, festSchritt, festWartet } from "./dorffest_kapitel.js";
 import { wortrolleZeigen, neueWoerter } from "../ui/wortrolle.js";
+import { uebungsbuchZeigen } from "../ui/training.js";
 
 const DORF_QUESTS = [
   ["dorf_wilma", "Händlerin Wilma am Markt"],
@@ -451,8 +452,14 @@ const ANSELM = "Gelehrter Anselm";
 async function anselm() {
   const B = bild("npc_anselm");
   const antwort = await frage(ANSELM,
-    "Ah, du bist also ganz besonders an unserer Sprache interessiert. Möchtest du die Rolle der schwierigen Wörter sehen?",
-    ["Ja, gern!", "Nein, danke."], B);
+    globalThis.eldoriaDreiD && zustand.held
+      ? "Ah, du interessierst dich also für unsere Sprache! Ich habe zwei Dinge für dich: die Rolle der schwierigen Wörter und mein Übungsbuch. Darin stehen Aufgaben zu allem, was dir noch schwerfällt."
+      : "Ah, du bist also ganz besonders an unserer Sprache interessiert. Möchtest du die Rolle der schwierigen Wörter sehen?",
+    globalThis.eldoriaDreiD && zustand.held ? ["Die Rolle ansehen", "Im Übungsbuch üben", "Nein, danke."] : ["Ja, gern!", "Nein, danke."], B);
+  if (antwort === 1 && globalThis.eldoriaDreiD && zustand.held) {
+    await new Promise((fertig) => uebungsbuchZeigen(fertig));
+    return;
+  }
   if (antwort !== 0) {
     await dialog(ANSELM, "Gut. Ich bleibe hier vor dem Rathaus. Jedes schwierige Wort aus deinen Gesprächen schreibe ich auf meine Rolle.", B);
     return;

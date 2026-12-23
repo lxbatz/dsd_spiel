@@ -2,6 +2,7 @@
 
 import { el, zeigen, knopf, fokus, schliessen, istOffen, toast, textZeigen, bestaetigen } from "./fenster.js";
 import { heldenpassAnzeigen, kennungErfragen } from "./heldenpass.js";
+import { uebungsbuchZeigen, nebelHinweis } from "./training.js";
 import { HILFSMITTEL } from "../inhalte/hilfsmittel.js";
 import {
   zustand, beobachten, stufeVon, xpGeben, geben, speichern, herzenJetzt, herzenMax, vorrat,
@@ -64,12 +65,18 @@ beobachten(hudAktualisieren);
 
 // ---------- Fenster ----------
 
+// Das Übungsbuch gibt es nur in der 3D-Version und erst mit Heldenpass
+const mitTraining = () => Boolean(globalThis.eldoriaDreiD && zustand.held);
+
 function aufgabenAnzeigen() {
   const liste = ziele(zustand);
   zeigen(
     el("h2", {}, "📋 Aufgaben"),
     el("ul", { class: "ziel-liste" },
       liste.map((z) => el("li", { class: z.erledigt ? "erledigt" : "" }, z.erledigt ? "✔ " : "◻ ", z.text))),
+    mitTraining() ? el("div", { class: "tr-hinweis" },
+      el("span", {}, el("b", {}, "🎯 Training: "), nebelHinweis() ?? "Übe, was dir noch schwerfällt."),
+      knopf("Übungsbuch öffnen", () => uebungsbuchZeigen(aufgabenAnzeigen), "knopf zweitrangig")) : null,
     el("div", { class: "knopfleiste" }, knopf("Schließen", schliessen)),
   );
 }

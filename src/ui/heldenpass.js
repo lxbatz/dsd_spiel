@@ -4,6 +4,7 @@ import { KLASSEN } from "../inhalte/klassen.js";
 import { zustand, stufeVon, speichern } from "../zustand.js";
 import { TEXT_NAMEN } from "../inhalte/quests.js";
 import { heldBild, klassenName } from "../held.js";
+import { uebungsbuchZeigen } from "./training.js";
 import { aussehenEditor, aussehenAendern } from "./aussehen.js";
 
 const FELDER = [
@@ -140,6 +141,7 @@ export function heldenpassAnzeigen() {
           el("div", { class: "lesetext" }, t.text)))
       : el("p", {}, "Noch keine Texte."),
     el("div", { class: "knopfleiste" },
+      globalThis.eldoriaDreiD ? knopf("🎯 Training", () => uebungsbuchZeigen(heldenpassAnzeigen), "knopf zweitrangig") : null,
       knopf("🎨 Aussehen ändern", () => aussehenAendern({ zurueck: heldenpassAnzeigen }), "knopf zweitrangig"),
       knopf("Schließen", schliessen)),
   );

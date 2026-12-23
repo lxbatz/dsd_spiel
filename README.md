@@ -73,6 +73,8 @@ Die Spielenden reisen als Sprachwächterinnen und Sprachwächter durch Eldoria. 
 
 Die Quests in Lythara folgen dem Aufbau des Readers (Teil B, Aufgaben B1–B64); die Übungen sind eigene Texte.
 
+**Training zu den eigenen Fehlern:** In „Anselms Übungsbuch“ (über „Aufgaben“, den Heldenpass oder den Gelehrten Anselm im Dorf) übt jede Person genau die Prüfungsteile, die noch nicht sicher sitzen. Das Spiel erkennt sie aus allen bisherigen Aufgaben, auch aus älteren Spielständen (`docs/inhalte.md`, Abschnitt „Training“).
+
 Dazu: XP und Stufen, Inventar, Aufgabenliste, Heldenpass mit gespeicherten Texten, Lehrercodes, automatisches Speichern, Spielstand-Export.
 
 Alle Texte und Aufgaben sind **eigene Beispielinhalte**. Die Lythara-Quests sind nach dem Aufbau des Readers gestaltet, schreiben ihn aber nicht ab.
@@ -132,6 +134,7 @@ Dann im Browser `http://localhost:8000` öffnen.
 - **Lehrercodes** für Teamarbeit, mündliche Beiträge, das Sprechsiegel usw.: `tools/lehrercodes.html` öffnen (ebenfalls über den Webserver, z. B. `http://localhost:8000/tools/lehrercodes.html`). Die Codes haben eine eingebaute Prüfsumme (`src/codesignatur.js`) und funktionieren sofort im Spiel – in `codes.js` muss nichts eingetragen werden. Im Spiel: ☰ Menü → Lehrercode einlösen.
 - **Eigene Figur:** Im Heldenpass gestaltet man die Figur selbst: Heldin oder Held, Hautfarbe, Haarfarbe, Frisur (auch Kapuze oder Zauberhut), Bart, Augenfarbe und Kleidung. Die Vorschau zeigt das Porträt und die echte 3D-Spielfigur, die sich dreht (mit Maus oder Finger selbst drehen). Später geht das im Heldenpass über „🎨 Aussehen ändern“. Das Aussehen gilt für die 3D-Figur, das Porträt in der Kopfleiste und die 16-Bit-Version. Mit „Heldin“ oder „Held“ heißt die Klasse z. B. „Kriegerin“ oder „Krieger“ (`src/held.js`, `src/ui/aussehen.js`).
 - **Bezug zur Prüfung:** Über den Aufgaben und vor Bosskämpfen steht ein kurzer Hinweis, zu welchem Teil des DSD I PRO die Quest passt, z. B. „🎓 Wie im DSD I PRO: Leseverstehen, Teil 1“ oder „🎓 Übung für das DSD I PRO: Hörverstehen, Teil 2“ (`DSD_BEZUG` in `src/inhalte/quests.js`).
+- **Übungsbereiche im Lehrerzimmer:** In der Akte jeder Person steht, welche Prüfungsteile sicher sitzen, welche noch „im Nebel“ liegen und wie oft sie im Übungsbuch trainiert hat.
 - **Texte der Schüler:** Freie Texte (Vorstellung, Einleitung) werden im Heldenpass unter „Meine Texte“ gespeichert und können kopiert werden.
 - **Passwort für die Lehrerseiten:** Lehrerzimmer (`tools/dashboard.html`) und Lehrercodes (`tools/lehrercodes.html`) fragen beim Öffnen nach einem Passwort (`tools/sperre.js`). Es gilt, bis der Browser-Tab geschlossen wird. Im Repository steht nur die SHA-256-Prüfsumme. Das ist eine Hürde gegen neugierige Blicke, kein echter Schutz: Wer den Quelltext liest, kommt auch ohne Passwort an die Seiten. Ein neues Passwort setzt man, indem man die Prüfsumme von `eldoria-lehrerzimmer|<Passwort>` in `tools/sperre.js` einträgt.
 - **Vollbild:** Beim Klick auf „Weiterspielen“ oder „Das Abenteuer beginnt“ wechselt das Spiel in den Vollbildmodus (`src/ui/vollbild.js`). Mit Esc verlässt man ihn; im Menü gibt es den Schalter „Vollbild an/aus“. Wer ihn dort ausschaltet, startet beim nächsten Mal ohne Vollbild. Auf dem iPhone und in eingebetteten Ansichten (z. B. im Artefakt) unterstützt der Browser das nicht; dort fehlt der Schalter.

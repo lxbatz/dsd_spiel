@@ -3,6 +3,8 @@
 
 import { spielstandMitKopf, stufeVon } from "../src/spielstand.js";
 import { QUESTS, FERTIGKEITEN, TEXT_NAMEN } from "../src/inhalte/quests.js";
+import { BEREICHE } from "../src/inhalte/bereiche.js";
+import { aufgabenSammeln, bereicheAuswerten, imNebel } from "../src/ui/lernstand.js";
 import { KLASSEN } from "../src/inhalte/klassen.js";
 import { beispielKlasse } from "./dashboard-beispiel.js";
 
@@ -100,6 +102,17 @@ function questAuswerten(z, q) {
   return info;
 }
 
+/** Übungsbereiche (auch aus älteren Spielständen) und Runden im Training */
+function trainingAuswerten(z) {
+  const runden = (z.statistik?.training?.runden ?? []).filter((r) => r.aufgaben?.length);
+  const aufgaben = runden.flatMap((r) => r.aufgaben);
+  return {
+    bereiche: bereicheAuswerten(aufgabenSammeln(z.statistik)),
+    runden: runden.length, n: aufgaben.length, richtig: aufgaben.filter((a) => a.ok).length,
+    letzte: runden.at(-1)?.datum ?? null,
+  };
+}
+
 function auswerten(z, gespeichert, dateiname) {
   const quests = Object.fromEntries(QUESTS.map((q) => [q.id, questAuswerten(z, q)]));
   // Fertigkeiten: alle Aufgaben aus ersten Durchgängen, nach Prüfungsteil
@@ -139,6 +152,7 @@ function auswerten(z, gespeichert, dateiname) {
     protokoll: z.protokoll ?? [],
     codes: (z.codes ?? []).length,
     leistung: z.statistik?.leistung ?? null,
+    training: trainingAuswerten(z),
     dateiname,
   };
 }
@@ -460,6 +474,8 @@ function akte() {
         el("p", { class: "klein" }, "Balken: diese Person · schwarzer Strich: Durchschnitt der Klasse"))),
     el("h3", { style: "margin-top:18px" }, "Quests"),
     el("div", { class: "tabelle-rahmen" }, questTabelle),
+    el("h3", { style: "margin-top:18px" }, "Übungsbereiche und Training"),
+    ...bereicheAkte(s.training),
     el("h3", { style: "margin-top:18px" }, `Beim ersten Versuch falsch (${schwer.length})`),
     schwer.length
       ? el("ul", { class: "klein", style: "margin:6px 0 0;padding-left:18px;max-width:90ch" }, schwer.map(({ q, a }) => el("li", {}, `${q.titel}, Aufgabe ${a.nr}: ${a.frage}`, a.loesungGezeigt ? " (Lösung angesehen)" : a.fehler ? ` (${a.fehler} ${a.fehler === 1 ? "Fehlversuch" : "Fehlversuche"})` : "")))
@@ -481,6 +497,26 @@ function akte() {
     el("h3", { style: "margin-top:18px" }, "Technik: Wie flüssig läuft das Spiel?"),
     ...technikAkte(s.leistung),
   );
+}
+
+/** Übungsbereiche nach Prüfungsteilen: was sicher sitzt und was „im Nebel“ liegt (so nennt es das Übungsbuch im Spiel). */
+function bereicheAkte(t) {
+  const ids = Object.keys(BEREICHE).filter((id) => t.bereiche[id]);
+  return [
+    el("p", { class: "klein" }, t.n
+      ? `Training im Übungsbuch: ${t.runden} ${t.runden === 1 ? "Runde" : "Runden"} · ${t.richtig} von ${t.n} Aufgaben im ersten Versuch richtig (${prozent(t.richtig / t.n)}) · zuletzt ${datumLang(t.letzte)}`
+      : "Noch keine Runde im Übungsbuch gespielt."),
+    ids.length ? el("div", { class: "tabelle-rahmen" }, el("table", { class: "einzel" },
+      el("thead", {}, el("tr", {}, el("th", {}, "Übungsbereich"), el("th", {}, "Prüfungsteil"), el("th", { class: "r" }, "1. Versuch"), el("th", {}, "Letzte Aufgaben"), el("th", {}, "Stand"))),
+      el("tbody", {}, ids.map((id) => {
+        const b = t.bereiche[id];
+        return el("tr", {}, el("td", {}, BEREICHE[id].name), el("td", { class: "klein" }, BEREICHE[id].pruefung),
+          el("td", { class: "r" }, `${prozent(b.richtig / b.gesamt)} (${b.richtig}/${b.gesamt})`),
+          el("td", {}, b.letzte.map((x) => (x ? "✓" : "✗")).join(" ")),
+          el("td", {}, imNebel(b.letzte) ? el("span", { class: "status" }, "🌫️ im Nebel") : el("span", { class: "status ok" }, "✓ in Ordnung")));
+      })))) : null,
+    el("p", { class: "klein" }, "Quests, Endkämpfe, Probeprüfungen und Training zusammen. „Im Nebel“: weniger als 70 % der letzten fünf Aufgaben im ersten Versuch richtig. Drei richtige in Folge heben das auf."),
+  ].filter(Boolean);
 }
 
 // ---------- Technik (Bildrate je Reich, Gerät) ----------

@@ -21,6 +21,7 @@ function neueStatistik() {
     spielzeit: 0,   // Sekunden
     tage: {},       // "2026-11-07" -> Sekunden
     leistung: { geraet: null, reiche: {}, abgesenkt: 0 }, // Bildrate je Reich, Gerät (für das Lehrerzimmer)
+    training: { runden: [], xpTag: null }, // Übungsbuch: runden [{ datum, ziel, aufgaben: [{ k, bereich, ok }] }], xpTag { tag, xp }
   };
 }
 
@@ -60,6 +61,7 @@ function ergaenzen(daten) {
   const z = { ...neu(), ...daten };
   z.statistik = { ...neueStatistik(), ...(daten.statistik ?? {}) };
   z.statistik.leistung = { geraet: null, reiche: {}, abgesenkt: 0, ...(z.statistik.leistung ?? {}) };
+  z.statistik.training = { runden: [], xpTag: null, ...(z.statistik.training ?? {}) };
   z.vorrat = { ...(daten.vorrat ?? {}) };
   z.woerter = { gefunden: [], gesehen: 0, ...(daten.woerter ?? {}) };
   if (!daten.spielerId) z.spielerId = neueId();
@@ -225,6 +227,21 @@ export function questErgebnis(questId, aufgaben, { abgebrochen = false } = {}) {
 
 export function kampfErgebnis(eintrag) {
   zustand.statistik.kaempfe.push({ ...eintrag, datum: new Date().toISOString(), fragen: eintrag.fragen.map((f) => ({ ...f, frage: kurz(f.frage) })) });
+  speichern();
+}
+
+const RUNDEN_MAX = 60; // ältere Trainingsrunden fallen weg, damit der Spielstand klein bleibt
+
+/** Beginnt eine Trainingsrunde (ziel: Übungsbereich oder null). */
+export function trainingsrunde(ziel) {
+  const t = zustand.statistik.training;
+  const runde = { datum: new Date().toISOString(), ziel, aufgaben: [] };
+  t.runden = [...t.runden, runde].slice(-RUNDEN_MAX);
+  return runde;
+}
+
+export function trainingMerken(runde, eintrag) {
+  runde.aufgaben.push(eintrag);
   speichern();
 }
 
