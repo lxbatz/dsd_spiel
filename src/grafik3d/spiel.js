@@ -293,6 +293,7 @@ export class Spiel3D {
     const pos = this.held?.gruppe.position.clone();
     const rot = this.held?.gruppe.rotation.y ?? Math.PI;
     this.held?.gruppe.removeFromParent();
+    this.held?.entsorgen();
     this.heldKey = this.heldSchluessel();
     this.held = figurBauen(heldAussehen(zustand.held), klassenTextur(zustand.held?.klasse), heldPortraitAngaben(zustand.held));
     if (pos) this.held.gruppe.position.copy(pos);

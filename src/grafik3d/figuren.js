@@ -124,6 +124,96 @@ function zusammenfuegen(liste) {
   return out;
 }
 
+// ---------- Figur zu wenigen großen Teilen verschmelzen ----------
+// Jedes Mesh kostet einen Zeichenaufruf (und einen zweiten für den Schatten). Eine Figur hat etwa 20 bis 40 davon.
+// Deshalb werden alle Teile zu höchstens drei Meshes verschmolzen. Die Gelenk-Gruppen bleiben und bewegen die Teile
+// weiter: Jeder Eckpunkt gehört zu genau einem Gelenk, die Grafikkarte rechnet seine Lage aus.
+// Das Aussehen bleibt gleich, auch Rauheit und Metallglanz stecken in den Eckpunkten.
+
+const KLEIN = 0.12;   // kleinere Teile werfen keinen Schatten (wie in schatten.js)
+const EINS = new THREE.Matrix4();
+
+function einGelenk(shader) {
+  shader.vertexShader = shader.vertexShader
+    .replace("#include <skinbase_vertex>", "mat4 gelenk = bindMatrixInverse * getBoneMatrix( skinIndex.x );")
+    .replace("#include <skinnormal_vertex>", "objectNormal = ( gelenk * vec4( objectNormal, 0.0 ) ).xyz;")
+    .replace("#include <skinning_vertex>", "transformed = ( gelenk * vec4( transformed, 1.0 ) ).xyz;");
+}
+function mitFlaeche(shader) {
+  einGelenk(shader);
+  shader.vertexShader = shader.vertexShader
+    .replace("void main() {", "attribute vec2 flaeche;\nvarying vec2 vFlaeche;\nvoid main() {\n  vFlaeche = flaeche;");
+  shader.fragmentShader = shader.fragmentShader
+    .replace("void main() {", "varying vec2 vFlaeche;\nvoid main() {")
+    .replace("#include <roughnessmap_fragment>", "float roughnessFactor = vFlaeche.x;")
+    .replace("#include <metalnessmap_fragment>", "float metalnessFactor = vFlaeche.y;");
+}
+const VERBUND_MAT = {
+  koerper: new THREE.MeshStandardMaterial({ vertexColors: true }),
+  leucht: new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
+  schatten: new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }),
+};
+VERBUND_MAT.koerper.onBeforeCompile = mitFlaeche;
+VERBUND_MAT.leucht.onBeforeCompile = einGelenk;
+VERBUND_MAT.schatten.onBeforeCompile = einGelenk;
+
+/**
+ * Verschmilzt alle Teile (aus Teile.in) unter wurzel. Meshes mit eigenem Material (glühende Augen, Eis, Flughaut …)
+ * bleiben einzeln. klein: Radius, unter dem Teile keinen Schatten werfen (bei vergrößerten Figuren kleiner wählen).
+ * wurzel ist die Gruppe, die sich als Ganzes bewegt; darunter darf nichts einzeln ausgeblendet werden.
+ */
+export function figurVerschmelzen(wurzel, klein = KLEIN) {
+  wurzel.updateMatrixWorld(true);
+  const huelle = new THREE.Box3().setFromObject(wurzel).applyMatrix4(wurzel.matrixWorld.clone().invert());
+  const art = new Map(Object.entries(FIGUR_MAT).map(([k, m]) => [m, k]));
+  const toepfe = {}, gelenke = [];
+  const sammeln = (o) => {
+    if (!o.visible) return;
+    if (o.isMesh && art.has(o.material) && o.matrixWorld.determinant() > 0) {   // gespiegelte Teile (Drachenflügel) bleiben einzeln, sonst sähe man ihre Innenseite
+      const a = art.get(o.material);
+      const wirft = o.castShadow && o.geometry.boundingSphere.radius >= klein;
+      (toepfe[a === "leucht" ? "leucht" : wirft ? "mitSchatten" : "ohneSchatten"] ??= []).push([o, a]);
+    }
+    o.children.forEach(sammeln);
+  };
+  sammeln(wurzel);
+  const skelett = new THREE.Skeleton([], []);
+  for (const [topf, liste] of Object.entries(toepfe)) {
+    const anzahl = liste.reduce((n, [o]) => n + o.geometry.attributes.position.count, 0);
+    const knoten = new Uint8Array(anzahl * 4), gewicht = new Uint8Array(anzahl * 4), flaeche = new Uint8Array(anzahl * 2);
+    let v = 0;
+    for (const [o, a] of liste) {
+      let nr = gelenke.indexOf(o.parent);
+      if (nr < 0) nr = gelenke.push(o.parent) - 1;
+      const m = FIGUR_MAT[a];
+      for (let i = o.geometry.attributes.position.count; i > 0; i--, v++) {
+        knoten[v * 4] = nr; gewicht[v * 4] = 255;
+        if (a !== "leucht") { flaeche[v * 2] = Math.round(m.roughness * 255); flaeche[v * 2 + 1] = Math.round(m.metalness * 255); }
+      }
+    }
+    const g = zusammenfuegen(liste.map(([o]) => o.geometry));
+    g.setAttribute("skinIndex", new THREE.BufferAttribute(knoten, 4));
+    g.setAttribute("skinWeight", new THREE.BufferAttribute(gewicht, 4, true));
+    if (topf !== "leucht") g.setAttribute("flaeche", new THREE.BufferAttribute(flaeche, 2, true));
+    const mesh = new THREE.SkinnedMesh(g, topf === "leucht" ? VERBUND_MAT.leucht : VERBUND_MAT.koerper);
+    mesh.customDepthMaterial = VERBUND_MAT.schatten;
+    mesh.castShadow = topf === "mitSchatten";
+    mesh.receiveShadow = topf !== "leucht";
+    mesh.userData.figur = true;
+    mesh.bind(skelett, EINS);
+    // Feste Hülle mit etwas Luft für die Bewegungen (sonst müsste sie über alle Gelenke berechnet werden)
+    mesh.boundingBox = huelle.clone();
+    mesh.boundingSphere = huelle.getBoundingSphere(new THREE.Sphere());
+    mesh.boundingSphere.radius = mesh.boundingSphere.radius * 1.25 + 0.1;
+    for (const [o] of liste) o.removeFromParent();
+    wurzel.add(mesh);
+  }
+  skelett.bones = gelenke;
+  skelett.boneInverses = gelenke.map(() => EINS);
+  skelett.init();
+  return () => { for (const o of [...wurzel.children]) if (o.isSkinnedMesh) o.geometry.dispose(); skelett.dispose(); };
+}
+
 function gruppe(eltern, x = 0, y = 0, z = 0) {
   const g = new THREE.Group();
   g.position.set(x, y, z);
@@ -177,7 +267,7 @@ function aufGesicht(x, y, aussen = 0) {
 /**
  * Baut eine Figur aus einer AUSSEHEN-Beschreibung.
  * portrait: eigene Porträt-Angaben (Augen, Ausdruck), sonst PORTRAITS[schluessel].
- * Liefert { gruppe, animieren(zeit, tempo, dt, luft), kopf, sprechen(an) }. luft (0–1): Sprungpose.
+ * Liefert { gruppe, animieren(zeit, tempo, dt, luft), kopf, sprechen(an), entsorgen() }. luft (0–1): Sprungpose.
  * Ursprung: zwischen den Füßen, Blick in Richtung +z.
  */
 export function figurBauen(d, schluessel = null, portrait = null) {
@@ -334,7 +424,7 @@ export function figurBauen(d, schluessel = null, portrait = null) {
   t.in(kopf);
   const extras = ausruestung(t, rumpf, arme, ellbogen, d);
 
-  wurzel.traverse((o) => { if (o.isMesh) o.userData.figur = true; });
+  const entsorgen = figurVerschmelzen(wurzel);
 
   // ----- Animation -----
   let phase = 0, blinzeln = 2 + Math.random() * 3, sprichtSeit = -1;
@@ -404,7 +494,7 @@ export function figurBauen(d, schluessel = null, portrait = null) {
   const sprechen = (an, zeit = performance.now() / 1000) => { sprichtSeit = an ? zeit : -1; };
   let angriff = -1, angriffDauer = 0.35, luftGewicht = 0;
   const angreifen = (dauer = 0.35) => { angriff = 0; angriffDauer = dauer; };
-  return { gruppe: wurzel, animieren, kopf, sprechen, angreifen };
+  return { gruppe: wurzel, animieren, kopf, sprechen, angreifen, entsorgen };
 }
 
 // ---------- Frisuren ----------
@@ -699,7 +789,7 @@ export function torwaechterBauen(f = {}) {
     kristall.rotation.y = zeit * 1.2;
     glut.scale.setScalar(1 + Math.sin(zeit * 3) * 0.02);
   };
-  wurzel.traverse((o) => { if (o.isMesh) o.userData.figur = true; });
+  figurVerschmelzen(wurzel);
   return { gruppe: wurzel, animieren, kopf: schwebe, sprechen: () => {} };
 }
 

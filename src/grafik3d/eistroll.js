@@ -8,7 +8,7 @@
 // Ursprung: Mitte vor dem Thron, Blick in Richtung +z (wie alle Figuren).
 
 import * as THREE from "../../vendor/three.module.min.js";
-import { Teile, KUGEL, KUGEL_K, ZYL, KAPSEL, RING, KASTEN, KEGEL, gruppe } from "./figuren.js";
+import { Teile, KUGEL, KUGEL_K, ZYL, KAPSEL, RING, KASTEN, KEGEL, gruppe, figurVerschmelzen } from "./figuren.js";
 
 const HAUT = "#8ea8bc", HAUT_DUNKEL = "#5e7890", HAUT_HELL = "#c4d6e4", FELL = "#7a6a58", FELL_DUNKEL = "#4e4234";
 const EIS = "#bfe8ff", EIS_HELL = "#e8f8ff", EISEN = "#4a4e58", AUGE = "#8af0ff";
@@ -180,6 +180,7 @@ export function eistrollBauen({ thron = true, ziel: rueckzug = GIPFEL } = {}) {
   }
 
   aussen.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  figurVerschmelzen(koerper, 0.08);   // ohne die Ketten: Die verschwinden, wenn sie zerspringen
 
   let ziel = "thron", fortschritt = 0, splitterZeit = -1;  // fortschritt: 0 = am Thron, 1 = auf dem Gipfel
   const start = new THREE.Vector3(0, 0, thron ? 0.6 : 0), rand = thron ? new THREE.Vector3(1.5, 0, -3.5) : start;

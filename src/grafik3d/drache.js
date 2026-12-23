@@ -14,7 +14,7 @@
 // Ursprung: zwischen den Füßen, Blick in Richtung +z (wie alle Figuren).
 
 import * as THREE from "../../vendor/three.module.min.js";
-import { Teile, KUGEL, KUGEL_K, ZYL, KASTEN, KEGEL, gruppe } from "./figuren.js";
+import { Teile, KUGEL, KUGEL_K, ZYL, KASTEN, KEGEL, gruppe, figurVerschmelzen } from "./figuren.js";
 import { textur } from "./texturen.js";
 
 export const DRACHE_FARBEN = {
@@ -327,6 +327,7 @@ export function drachenrichterBauen() {
   }
 
   wurzel.traverse((o) => { if (o.isMesh) o.userData.figur = true; });
+  figurVerschmelzen(wurzel, 0.08);
 
   // ----- Posen -----
   const POSEN = {

@@ -90,12 +90,13 @@ Das Spiel läuft in **3D** (`index.html`): Man sieht der Heldin oder dem Helden 
 - **Hilfsmittel:** 🧪 Heiltrank (zwei Herzen, im Bosskampf eins; Taste H oder Inventar), 🪶 Feder der Klarheit (streicht eine falsche Antwort oder löst eine Lücke, Aussage oder Zuordnung), 🔍 Lupe der Buchstaben (Anfangsbuchstaben im Lückentext, erster Baustein beim Satzbauen). In Aufgaben und Bosskämpfen über „🎒 Hilfsmittel einsetzen“, höchstens eins pro Aufgabe; in der Probeprüfung nicht. Man bekommt sie von Gegnern, in den Nebenquests im Dorf und beim Stufenaufstieg (`src/inhalte/hilfsmittel.js`).
 - **Töne:** Klicks, richtig/falsch, Treffer, Portal, Katze und die Angriffe werden im Browser erzeugt (`src/ton.js`, keine Dateien) und schweigen, wenn der Ton aus ist.
 - **Grafikstufen:** Hoch, Mittel, Niedrig. Das Spiel wählt automatisch eine passende Stufe und schaltet selbst herunter, wenn es ruckelt. Im Menü kann man die Stufe auch selbst wählen.
+- **Figuren sparsam gezeichnet:** Alle Teile einer Figur (Mensch, Katze, Wächter, Boss) werden beim Bauen zu höchstens drei großen Teilen verschmolzen, die Gelenke bewegen sie weiter (`figurVerschmelzen` in `src/grafik3d/figuren.js`). Das Aussehen bleibt gleich, aber die Grafikkarte bekommt viel weniger einzelne Aufträge. Neue Figuren sollten das auch nutzen.
 
 **Kompass:** Oben rechts im Spielbild zeigt ein Kompass, wo Norden ist – die Aufgabenliste nennt Orte mit Himmelsrichtungen.
 
-**Steuerung am PC:** W A S D oder Pfeiltasten · E oder Leertaste spricht an · Maus ziehen dreht die Kamera, Mausrad zoomt · Klick auf eine Stelle oder Figur läuft dorthin · C setzt die Kamera hinter die Figur · Q Aufgaben · I Inventar · P Heldenpass · M Musik (in Kämpfen und Prüfungen auch über den Knopf „Musik an/aus“ oben im Fenster) · Esc Menü
+**Steuerung am PC:** W A S D oder Pfeiltasten · E spricht an und benutzt Dinge · Leertaste springt · Shift gedrückt halten sprintet · Maus ziehen dreht die Kamera, Mausrad zoomt · Klick auf eine Stelle oder Figur läuft dorthin · C setzt die Kamera hinter die Figur · Q Aufgaben · I Inventar · P Heldenpass · M Musik (in Kämpfen und Prüfungen auch über den Knopf „Musik an/aus“ oben im Fenster) · Esc Menü
 
-**Steuerung an Handy und Tablet:** Joystick links · runder Knopf rechts spricht an · auf eine Stelle oder Figur tippen läuft dorthin · wischen dreht die Kamera · zwei Finger zoomen
+**Steuerung an Handy und Tablet:** Joystick links · runder Knopf rechts spricht an · Pfeilknopf springt · Knopf » sprintet (bleibt an, bis man ihn wieder antippt) · auf eine Stelle oder Figur tippen läuft dorthin · wischen dreht die Kamera · zwei Finger zoomen
 
 **Spielstand:** wird automatisch im Browser gespeichert. Über *Menü → Als Datei speichern* entsteht eine `.sav`-Datei (z. B. `Eldoria_Mira_2026-11-07.sav`), die man auf einem anderen Gerät direkt im Titelbildschirm über *📂 Spiel laden* (ohne Intro) oder im Spiel über *Menü → Datei laden* wieder einliest. Die Datei hat eine Prüfsumme, damit niemand nebenbei seine XP verändert.
 

@@ -3,7 +3,7 @@
 // und schnurrt, wenn man sie streichelt.
 
 import * as THREE from "../../vendor/three.module.min.js";
-import { Teile, KUGEL, KUGEL_K, KAPSEL, KEGEL, RING, gruppe } from "./figuren.js";
+import { Teile, KUGEL, KUGEL_K, KAPSEL, KEGEL, RING, gruppe, figurVerschmelzen } from "./figuren.js";
 
 const FELL = "#e8a050", FELL_HELL = "#f8e0c0", FELL_DUNKEL = "#b86a2a";
 
@@ -51,6 +51,7 @@ export function katzeBauen() {
     pos = [0, 0.07, 0];
   }
   wurzel.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  figurVerschmelzen(wurzel);
 
   let phase = 0;
   const animieren = (zeit, tempo, dt, sitzt) => {

@@ -7,7 +7,7 @@
 // Ursprung: zwischen den Füßen, Blick in Richtung +z (wie alle Figuren).
 
 import * as THREE from "../../vendor/three.module.min.js";
-import { Teile, KUGEL, KUGEL_K, ZYL, KAPSEL, RING, KASTEN, KEGEL, gruppe, figurBauen } from "./figuren.js";
+import { Teile, KUGEL, KUGEL_K, ZYL, KAPSEL, RING, KASTEN, KEGEL, gruppe, figurBauen, figurVerschmelzen } from "./figuren.js";
 import { AUSSEHEN } from "../grafik16/figuren.js";
 import { textur, lichtTextur } from "./texturen.js";
 
@@ -101,6 +101,7 @@ function wolfBauen() {
   buch.add(KASTEN(), "#e8dcc0", [0.5, -0.05, 0.35], [0.2, 0.3, 0.1], [0.24, 0.32, 0.09]);
   buch.in(rumpf);
   wurzel.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  figurVerschmelzen(wurzel, 0.08);
   return { wurzel, rumpf, kopf, arme, beine, augen };
 }
 

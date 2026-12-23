@@ -12,7 +12,7 @@
 // Liefert { gruppe, animieren(zeit, tempo, dt), pose(name), sofort(name), sprechen(an) }.
 
 import * as THREE from "../../vendor/three.module.min.js";
-import { Teile, KUGEL, KUGEL_K, ZYL, KAPSEL, RING, KASTEN, KEGEL, gruppe } from "./figuren.js";
+import { Teile, KUGEL, KUGEL_K, ZYL, KAPSEL, RING, KASTEN, KEGEL, gruppe, figurVerschmelzen } from "./figuren.js";
 import { textur, lichtTextur } from "./texturen.js";
 
 const EISEN = "#26232c", EISEN_H = "#3e3a46", EISEN_D = "#16141a", KANTE = "#5a5262", GLUT = "#ff6a1a", GLUT_H = "#ffc060";
@@ -225,6 +225,7 @@ export function morgrathBauen() {
   }
 
   aussen.traverse((m) => { if (m.isMesh && !m.material?.isMeshBasicMaterial) { m.castShadow = true; m.receiveShadow = true; } });
+  figurVerschmelzen(wurzel, 0.08);
 
   // Wie weit der Sturz fortgeschritten ist: stehen 0, taumeln (getroffen zurückweichen) 0.3, gefallen 1
   const POSEN = { stehen: 0, taumeln: 0.3, gefallen: 1 };
