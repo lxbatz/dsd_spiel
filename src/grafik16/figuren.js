@@ -9,144 +9,146 @@ export const RICHTUNGEN = ["unten", "oben", "seite"];
 export const BILDER_PRO_RICHTUNG = 4;
 
 // Aussehen aller Figuren. Schlüssel wie in klassen.js (textur) und welt/*.js (bild).
+// Nur für die 3D-Figur (Teile aus tools/blender/figuren.py): koerper (m, w), kopfform (w1–w4, m1–m4), haarform, bartform,
+// schnitt ("kleid" statt Robe), umhang und pelz (Farbe), merkmal. Die 16-Bit-Figuren und Porträts übergehen diese Angaben.
 export const AUSSEHEN = {
-  held_neu: {
+  held_neu: { koerper: "m", kopfform: "m1",
     haut: "#f0c49a", haare: "#6b4a2e", frisur: "kapuze", kapuze: "#8a8070",
     kleid: "#7a6e5c", akzent: "#5a4630", hose: "#4f4a58", stiefel: "#5a3a24",
   },
-  held_kriegerin: {
+  held_kriegerin: { koerper: "w", kopfform: "w1",
     haut: "#f0c49a", haare: "#c4472a", frisur: "zopf",
     kleid: "#b83838", akzent: "#c9c9d6", hose: "#4a3a34", stiefel: "#6a4024", extra: "schwert",
   },
-  held_magier: {
+  held_magier: { koerper: "m", kopfform: "m2",
     haut: "#e8b890", haare: "#3a2a48", frisur: "spitzhut", hut: "#3654b8", hutband: "#e0b040",
     kleid: "#3654b8", akzent: "#e0b040", hose: "#2a3470", stiefel: "#3a2a2a", robe: true, extra: "stab",
   },
-  held_waldlaeufer: {
+  held_waldlaeufer: { koerper: "w", kopfform: "w2",
     haut: "#f2cca4", haare: "#e6be5a", frisur: "kapuze", kapuze: "#3e7e44",
     kleid: "#4f9a4a", akzent: "#7a5230", hose: "#5a4a32", stiefel: "#5a3a20", extra: "koecher",
   },
-  held_barde: {
+  held_barde: { koerper: "m", kopfform: "m1",
     haut: "#c98b5e", haare: "#5a2a14", frisur: "lockig",
     kleid: "#e0a030", akzent: "#b03030", hose: "#6a3a8a", stiefel: "#4a2a1a", extra: "laute",
   },
-  npc_aldric: {
+  npc_aldric: { koerper: "m", kopfform: "m4", umhang: "#24407f",
     haut: "#f0c8a4", haare: "#e6e2d8", frisur: "lang", bart: "lang", bartfarbe: "#efebe2",
     kleid: "#2f4f9f", akzent: "#e0b040", hose: "#2f4f9f", stiefel: "#3a2a1a", robe: true, extra: "wanderstab",
   },
-  npc_wilma: {
+  npc_wilma: { koerper: "w", kopfform: "w3", schnitt: "kleid",
     haut: "#f2c8a0", haare: "#8a4a2a", frisur: "dutt", wangen: true,
     kleid: "#4f8a3c", akzent: "#f0e6d0", hose: "#4f8a3c", stiefel: "#4a2a1a", robe: true, schuerze: "#f0e6d0",
   },
-  npc_borin: {
+  npc_borin: { koerper: "m", kopfform: "m3", bartform: "zoepfe",
     haut: "#d39a6a", haare: "#9a4a1e", frisur: "glatze", bart: "kurz", bartfarbe: "#a4501e",
     kleid: "#5a4a3a", akzent: "#3a2a20", hose: "#3a3a40", stiefel: "#2a1a14", schuerze: "#8a5a2e", armeHaut: true,
   },
-  npc_finn: {
+  npc_finn: { koerper: "m", kopfform: "m1", haarform: "wuschel",
     haut: "#f6d4b4", haare: "#c4472a", frisur: "kurz",
     kleid: "#7a5230", akzent: "#e8d8b0", hose: "#3a5a9a", stiefel: "#4a2a1a", extra: "buch",
   },
-  npc_lina: {
+  npc_lina: { koerper: "w", kopfform: "w2", haarform: "zopf_seite",
     haut: "#f6d6b8", haare: "#ecc858", frisur: "zopf", wangen: true,
     kleid: "#b8383a", akzent: "#e8d8b0", hose: "#5a3a2a", stiefel: "#4a2a1a", schuerze: "#7a5230", armeHaut: true,
   },
-  npc_orpheon: {
+  npc_orpheon: { koerper: "m", kopfform: "m4", umhang: "#3a7ab8",
     haut: "#e2b48c", haare: "#e8e4dc", frisur: "lang", bart: "lang", bartfarbe: "#ece8e0",
     kleid: "#f2ece0", akzent: "#3a7ab8", hose: "#f2ece0", stiefel: "#8a6a40", robe: true, extra: "wanderstab",
   },
-  npc_nerea: {
+  npc_nerea: { koerper: "w", kopfform: "w1", schnitt: "kleid",
     haut: "#c88a5a", haare: "#2a1a14", frisur: "lockig", wangen: true,
     kleid: "#2a6a9a", akzent: "#e8c060", hose: "#2a6a9a", stiefel: "#6a4a2a", robe: true, ohrringe: true,
   },
-  npc_daphne: {
+  npc_daphne: { koerper: "w", kopfform: "w3", schnitt: "kleid", haarform: "dutt_locker",
     haut: "#d9a274", haare: "#3a2214", frisur: "dutt", wangen: true,
     kleid: "#c8603a", akzent: "#f2e6c8", hose: "#c8603a", stiefel: "#7a5230", robe: true, schuerze: "#f2e6c8", ohrringe: true,
   },
-  npc_ilias: {
+  npc_ilias: { koerper: "m", kopfform: "m1",
     haut: "#c48456", haare: "#2a2422", frisur: "lockig", bart: "kurz", bartfarbe: "#2a2422",
     kleid: "#e8eef2", akzent: "#2a5a8a", hose: "#2a4a6a", stiefel: "#3a3a3a", schuerze: "#5a8aa0", armeHaut: true,
   },
-  npc_kleon: {
+  npc_kleon: { koerper: "m", kopfform: "m4",
     haut: "#d8a47a", haare: "#b8b0a4", frisur: "glatze", bart: "lang", bartfarbe: "#c8c0b4",
     kleid: "#8a6a4a", akzent: "#c87a4a", hose: "#5a4a3a", stiefel: "#5a3a24", schuerze: "#b8784a", armeHaut: true,
   },
-  npc_ione: {
+  npc_ione: { koerper: "w", kopfform: "w2",
     haut: "#ecc4a0", haare: "#1a1a2a", frisur: "zopf",
     kleid: "#e8e2d4", akzent: "#7a3a8a", hose: "#7a3a8a", stiefel: "#6a4a2a", robe: true, extra: "buch",
   },
-  npc_talos: {
+  npc_talos: { koerper: "m", kopfform: "m4", haarform: "zurueck", bartform: "voll",
     haut: "#c89470", haare: "#e4e0d8", frisur: "kurz", bart: "kurz", bartfarbe: "#e4e0d8",
     kleid: "#24406a", akzent: "#e0b040", hose: "#3a3a48", stiefel: "#2a2220", schal: "#c8503a",
   },
-  npc_kassia: {
+  npc_kassia: { koerper: "w", kopfform: "w3", haarform: "bob",
     haut: "#b87c52", haare: "#3a2a20", frisur: "kurz", wangen: false,
     kleid: "#5a6a7a", akzent: "#d8a838", hose: "#3a4048", stiefel: "#3a2a1a", schuerze: "#8a5a2e", armeHaut: true,
   },
-  npc_timon: {
+  npc_timon: { koerper: "m", kopfform: "m2",
     haut: "#f0c8a0", haare: "#c8a050", frisur: "lockig",
     kleid: "#2a5aa8", akzent: "#e8e0c8", hose: "#2a5aa8", stiefel: "#4a4a4a",
   },
-  npc_daria: {
+  npc_daria: { koerper: "w", kopfform: "w1",
     haut: "#e8b48a", haare: "#8a2a1a", frisur: "zopf",
     kleid: "#c84a2a", akzent: "#f0e0c0", hose: "#3a4a5a", stiefel: "#3a2a1a", schuerze: "#6a5040", armeHaut: true,
   },
-  npc_lirien: {
+  npc_lirien: { koerper: "w", kopfform: "w2", haarform: "lang_pony", merkmal: "spitzohren",
     haut: "#f0d8c0", haare: "#e8e4f4", frisur: "lang", langhaar: true,
     kleid: "#2a5a4a", akzent: "#d8c070", hose: "#1e3a32", stiefel: "#3a2a1a", robe: true, extra: "buch",
   },
-  npc_fennick: {
+  npc_fennick: { koerper: "m", kopfform: "m2",
     haut: "#e0b088", haare: "#7a4a2a", frisur: "kapuze", kapuze: "#5a6a3a",
     kleid: "#7a6a4a", akzent: "#c89a4a", hose: "#4a3a2a", stiefel: "#3a2a1a",
   },
-  npc_mara: {
+  npc_mara: { koerper: "w", kopfform: "w1",
     haut: "#a87050", haare: "#1a1a1a", frisur: "dutt", wangen: true,
     kleid: "#6a3a6a", akzent: "#e8d8b0", hose: "#4a2a4a", stiefel: "#3a2a1a", robe: true, extra: "buch",
   },
-  npc_vesna: {
+  npc_vesna: { koerper: "w", kopfform: "w2",
     haut: "#d8a880", haare: "#2a3a5a", frisur: "kapuze", kapuze: "#2a2a4a",
     kleid: "#3a3a5a", akzent: "#e8b840", hose: "#2a2a3a", stiefel: "#2a1a14", robe: true, extra: "wanderstab",
   },
-  npc_corvin: {
+  npc_corvin: { koerper: "m", kopfform: "m2",
     haut: "#e0b898", haare: "#9a9a9a", frisur: "glatze", bart: "lang", bartfarbe: "#b8b8b8",
     kleid: "#4a3a2a", akzent: "#c8a050", hose: "#3a2a1a", stiefel: "#2a1a10", robe: true, extra: "buch",
   },
-  npc_anselm: {
+  npc_anselm: { koerper: "m", kopfform: "m1", haarform: "scheitel",
     haut: "#e8c0a0", haare: "#6a5a4a", frisur: "kurz", bart: "kurz", bartfarbe: "#7a6a5a",
     kleid: "#2a3e6a", akzent: "#d8b860", hose: "#1e2a4a", stiefel: "#3a2a1a", robe: true, extra: "schriftrolle",
   },
-  npc_ilka: {
+  npc_ilka: { koerper: "w", kopfform: "w3",
     haut: "#f2d0b0", haare: "#d8a040", frisur: "zopf", wangen: true,
     kleid: "#4a7a5a", akzent: "#f0e0b0", hose: "#3a4a6a", stiefel: "#4a3a2a",
   },
-  npc_ambros: {
+  npc_ambros: { koerper: "m", kopfform: "m4",
     haut: "#ecc8a8", haare: "#e8e4dc", frisur: "lang", bart: "lang", bartfarbe: "#ece8e0",
     kleid: "#3a2448", akzent: "#c8a050", hose: "#2a1a34", stiefel: "#2a1a10", robe: true, extra: "buch",
   },
-  npc_runa: {
+  npc_runa: { koerper: "w", kopfform: "w4", pelz: "#c8b8a4",
     haut: "#ecc8a8", haare: "#f0ece6", frisur: "dutt", wangen: true,
     kleid: "#7a3a3a", akzent: "#e8dcc8", hose: "#5a2a2a", stiefel: "#3a2a1a", robe: true, schal: "#3a6a9a", extra: "wanderstab",
   },
-  npc_eik: {
+  npc_eik: { koerper: "m", kopfform: "m1",
     haut: "#f2d0b0", haare: "#d8b060", frisur: "kapuze", kapuze: "#8a6a4a",
     kleid: "#7a8a5a", akzent: "#e8dcc0", hose: "#5a4a3a", stiefel: "#4a3020", schal: "#c8503a", extra: "wanderstab",
   },
-  npc_brynja: {
+  npc_brynja: { koerper: "w", kopfform: "w3", haarform: "zopf_seite",
     haut: "#f0c8a4", haare: "#c86a2a", frisur: "zopf", wangen: true,
     kleid: "#3a6a9a", akzent: "#f0e0c0", hose: "#2a4a6a", stiefel: "#4a2a1a", schuerze: "#e8d8b0", schal: "#c83a4a",
   },
-  npc_torvald: {
+  npc_torvald: { koerper: "m", kopfform: "m3", pelz: "#8a7460",
     haut: "#e0aa80", haare: "#a86a2a", frisur: "glatze", bart: "lang", bartfarbe: "#b8742e",
     kleid: "#4a4a50", akzent: "#c8a050", hose: "#3a3a40", stiefel: "#2a1a14", schuerze: "#6a4a2a", armeHaut: true,
   },
-  npc_halvar: {
+  npc_halvar: { koerper: "m", kopfform: "m4", umhang: "#22304c",
     haut: "#e8c0a0", haare: "#dcdcdc", frisur: "lang", bart: "lang", bartfarbe: "#e8e8e8",
     kleid: "#2a3a5a", akzent: "#e0b040", hose: "#2a3a5a", stiefel: "#3a2a1a", robe: true, schal: "#8a6a4a", extra: "wanderstab",
   },
-  npc_sigrun: {
+  npc_sigrun: { koerper: "w", kopfform: "w1", schnitt: "kleid",
     haut: "#f4d4b8", haare: "#e8d070", frisur: "lang", langhaar: true,
     kleid: "#8a3a8a", akzent: "#e8c060", hose: "#5a2a5a", stiefel: "#3a1a2a", robe: true,
   },
-  npc_lyra: {
+  npc_lyra: { koerper: "w", kopfform: "w1",
     haut: "#f4d2b0", haare: "#cfc6ee", frisur: "spitzhut", langhaar: true, hut: "#6a3fa0", hutband: "#e6c45a",
     kleid: "#6a3fa0", akzent: "#e6c45a", hose: "#4a2a80", stiefel: "#2a1a2a", robe: true, extra: "buch",
   },

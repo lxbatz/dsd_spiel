@@ -48,6 +48,7 @@ export function aussehenFuer(klasse, w) {
   const basis = AUSSEHEN[klassenTextur(klasse)];
   if (!w || !Object.keys(w).length) return basis;
   const d = { ...basis };
+  if (w.form && w.form !== basis.koerper) { d.koerper = w.form; d.kopfform = `${w.form}1`; }
   if (w.haut) d.haut = w.haut;
   if (w.haare) d.haare = w.haare;
   const frisur = w.frisur ?? (w.form && FORM_FRISUR[klasse]?.[w.form]);
