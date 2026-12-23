@@ -2,6 +2,7 @@
 import { Spiel3D } from "./grafik3d/spiel.js";
 import { zustand } from "./zustand.js";
 import { titelZeigen } from "./start.js";
+import "./ui/pergamentrolle.js";
 import { weltwoerterBeobachten } from "./ui/weltwoerter.js";
 
 // Namen der Spielwelt kursiv, damit Lernende sie als Namen erkennen

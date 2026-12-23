@@ -149,6 +149,11 @@ export class Effekte {
     this.herzen = new Partikel(szene, 40, herzTex, false);
   }
 
+  /** Partikel einer freigegebenen Karte abmelden */
+  entsorgen() {
+    for (const p of [this.funken, this.rauch, this.herzen]) PUNKT_MATS.delete(p.punkte.material);
+  }
+
   update(dt) {
     this.funken.update(dt);
     this.rauch.update(dt);

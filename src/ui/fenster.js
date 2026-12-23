@@ -6,6 +6,8 @@ const overlay = document.getElementById("overlay");
 const fenster = document.getElementById("fenster");
 let offen = false;
 const schliessHoerer = new Set();
+const oeffnenHoerer = new Set();
+let geschlossenUm = -1e9;
 
 export function el(tag, attrs = {}, ...kinder) {
   const e = document.createElement(tag);
@@ -32,6 +34,11 @@ export function beimSchliessen(fn) {
   schliessHoerer.add(fn);
 }
 
+/** Meldet, wenn das Fenster neu aufgeht – nicht beim Weiterblättern und nicht, wenn direkt das nächste Fenster folgt. */
+export function beimOeffnen(fn) {
+  oeffnenHoerer.add(fn);
+}
+
 /** Zeigt Inhalt im Fenster (öffnet es, falls nötig). */
 export function zeigen(...knoten) {
   worterklaerungSchliessen();
@@ -40,9 +47,11 @@ export function zeigen(...knoten) {
   woerterSammeln(fenster);   // für die Rolle der schwierigen Wörter
   // Schwierige Wörter im Sprechtext unterstreichen (Klick zeigt eine Erklärung)
   fenster.querySelectorAll(".rede").forEach(erklaerwoerterMarkieren);
+  const neu = !offen && performance.now() - geschlossenUm > 200;
   overlay.hidden = false;
   offen = true;
   fenster.scrollTop = 0;
+  if (neu) oeffnenHoerer.forEach((fn) => fn());
 }
 
 export function schliessen() {
@@ -51,6 +60,7 @@ export function schliessen() {
   overlay.hidden = true;
   overlay.classList.remove("gespraech", "titelseite");
   offen = false;
+  geschlossenUm = performance.now();
   fenster.replaceChildren();
   document.activeElement?.blur?.();
   schliessHoerer.forEach((fn) => fn());

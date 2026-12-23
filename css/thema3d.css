@@ -42,6 +42,15 @@ body { background: #10121a; }
 }
 #fenster h2, #fenster h3, .titelbild h1 { font-family: var(--titelschrift); color: var(--gold-text); letter-spacing: .5px; }
 .sprecher { font-family: var(--titelschrift); color: var(--gold-text); font-size: 19px; }
+/* Der Rundstab, mit dem sich das Pergament beim Öffnen entrollt (src/ui/pergamentrolle.js) */
+#pergamentstab {
+  position: fixed; z-index: 11; height: 26px; border-radius: 13px; pointer-events: none;
+  background:
+    linear-gradient(90deg, #c9a24e 0 5px, #6a4718 5px 8px, #d8b45e 8px 14px, transparent 14px calc(100% - 14px), #d8b45e calc(100% - 14px) calc(100% - 8px), #6a4718 calc(100% - 8px) calc(100% - 5px), #c9a24e calc(100% - 5px)),
+    linear-gradient(#fbf0d0, #e6cf9c 34%, #b08b52 72%, #6a4a26);
+  box-shadow: 0 7px 14px rgba(0, 0, 0, .45);
+}
+#pergamentstab[hidden] { display: none; }
 .rede { font-size: 18px; }
 .untertitel, .fortschritt, .wortzahl, .spott, .titelbild p, .titel-steuerung, .pass-ansicht dt { color: var(--hell-2); }
 .titel-version { color: #9fd8ff; font-family: var(--titelschrift); }

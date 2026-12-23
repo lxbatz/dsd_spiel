@@ -2,6 +2,7 @@
 // Kartenwechsel, Kollision, Interaktion und Effekte.
 
 import * as THREE from "../../vendor/three.module.min.js";
+import { REICHE_BEHALTEN, karteFreigeben } from "./freigeben.js";
 import { EffectComposer } from "../../vendor/three-addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "../../vendor/three-addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "../../vendor/three-addons/postprocessing/UnrealBloomPass.js";
@@ -10,6 +11,7 @@ import { KARTEN } from "../welt/karten.js";
 import { zustand, ortSetzen } from "../zustand.js";
 import { ton } from "../ton.js";
 import { istOffen, schliessen, hinweis, toast, beimSchliessen, el, knopf } from "../ui/fenster.js";
+import { entrollenAn, entrollenSetzen } from "../ui/pergamentrolle.js";
 import { hudSperreSetzen, hudEinstellungen } from "../ui/hud.js";
 import { bildSetzen } from "../ui/bilder.js";
 import { musik, grollen } from "../musik.js";
@@ -204,6 +206,12 @@ export class Spiel3D {
             box.addEventListener("change", () => { bildrateSetzen(box.checked); this.bildrateFeld.hidden = !box.checked; });
             return box;
           })(), " Bildrate anzeigen (zeigt, wie flüssig das Spiel läuft)"),
+          el("label", { class: "bildrate-wahl" }, (() => {
+            const box = el("input", { type: "checkbox" });
+            box.checked = entrollenAn();
+            box.addEventListener("change", () => entrollenSetzen(box.checked));
+            return box;
+          })(), " Fenster entrollen (das Pergament öffnet sich mit einer kurzen Bewegung)"),
         ];
       },
     });
@@ -389,8 +397,10 @@ export class Spiel3D {
       this.blende.classList.add("an");
       await new Promise((r) => setTimeout(r, 450));
     }
+    this.reicheAufraeumen(id);
     const karte = this.karten[id] ??= this.karteBauen(id);
     this.karte = karte;
+    karte.besucht = performance.now();
     // Welten erfahren, ob sie gerade sichtbar sind (z. B. Frost-Rand am Bildschirm in Vocantia)
     for (const k of Object.values(this.karten)) k.bau.aktiv?.(k === karte);
     if (this.renderPass) this.renderPass.scene = karte.szene;
@@ -418,6 +428,16 @@ export class Spiel3D {
     if (!sofort) {
       await new Promise((r) => setTimeout(r, 120));
       this.blende.classList.remove("an");
+    }
+  }
+
+  /** Vor dem Wechsel in ein anderes Reich: am längsten nicht besuchte Reiche freigeben, damit der Speicher reicht. */
+  reicheAufraeumen(ziel) {
+    const andere = Object.values(this.karten).filter((k) => k.id !== ziel).sort((a, b) => (b.besucht ?? 0) - (a.besucht ?? 0));
+    for (const k of andere.slice(REICHE_BEHALTEN - 1)) {
+      delete this.karten[k.id];
+      karteFreigeben(k, [...Object.values(this.karten).map((x) => x.szene), this.held.gruppe]);
+      if (this.karte === k) this.karte = null;
     }
   }
 

@@ -694,6 +694,7 @@ export function vocantiaBauen(szene, raster, kontext) {
       sonne.target.position.set(pos.x, 0, pos.z);
     },
     aktiv: (an) => { sichtbar = an; if (!an) frost.style.opacity = "0"; },
+    entsorgen: () => frost.remove(),
     kamera: { hoehe: 3.2, abstand: 7, maxHoehe: 10 },
   };
 }
