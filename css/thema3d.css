@@ -1,5 +1,4 @@
-/* 3D-Thema: ruhige Fantasy-Fenster, leicht durchscheinend, goldener Rand.
-   Lese- und Antwortbereiche bleiben hell, damit Texte gut lesbar sind. */
+/* 3D-Thema: Kopfleiste dunkel mit Goldrand, Textfenster als Pergament im Holzrahmen. */
 
 :root {
   --glas: rgba(22, 20, 34, 0.88);
@@ -23,21 +22,31 @@ body { background: #10121a; }
 #hinweis { background: var(--glas); border: 1px solid var(--goldrand); border-radius: 999px; padding: 7px 16px; backdrop-filter: blur(4px); }
 
 #overlay { background: rgba(8, 8, 14, .35); }
+/* Textfenster: Pergament in einem Holzrahmen. Der Rahmen ist ein neunteiliges Randbild (bilder/fenster_rahmen.webp:
+   Eichenholz, Messingecken, ausgefranster Pergamentrand). Ränder scrollen nicht mit, das Bild kostet nach dem Laden nichts.
+   In den Fenstern gilt dunkle Tinte: Die hellen Farben des Themas werden hier umgestellt. */
 #fenster {
-  background: linear-gradient(var(--glas-2), var(--glas));
+  --hell: #2b2116;
+  --hell-2: #5a4326;
+  --gold-text: #7c2f12;
+  --rahmen: 32px;
+  color-scheme: light;
   color: var(--hell);
-  border: 1px solid var(--goldrand);
-  border-radius: 14px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .08), 0 20px 50px rgba(0, 0, 0, .6);
-  backdrop-filter: blur(6px);
+  background: #f1e3c0 url("../bilder/pergament.webp") 0 0 / 512px;
+  border: var(--rahmen) solid transparent;
+  border-image: url("../bilder/fenster_rahmen.webp") 96 / var(--rahmen) round;
+  border-radius: 3px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .6);
+  width: min(800px, 100%);
+  padding: 10px 14px 12px;
 }
 #fenster h2, #fenster h3, .titelbild h1 { font-family: var(--titelschrift); color: var(--gold-text); letter-spacing: .5px; }
 .sprecher { font-family: var(--titelschrift); color: var(--gold-text); font-size: 19px; }
 .rede { font-size: 18px; }
 .untertitel, .fortschritt, .wortzahl, .spott, .titelbild p, .titel-steuerung, .pass-ansicht dt { color: var(--hell-2); }
 .titel-version { color: #9fd8ff; font-family: var(--titelschrift); }
-.ziel-liste li { border-color: rgba(201, 162, 78, .25); }
-.ziel-liste li.erledigt { color: #8a8478; }
+.ziel-liste li { border-color: rgba(122, 90, 46, .35); }
+.ziel-liste li.erledigt { color: #75603f; }
 
 .portrait {
   width: 128px; height: 128px; image-rendering: pixelated;
@@ -48,21 +57,26 @@ body { background: #10121a; }
 .dialog { align-items: center; }
 
 .lesetext, .stichpunkte, .gegenstand, .feedback { color: #2b2116; }
-.lesetext { background: #f6f0dc; }
-.gegenstand { background: #f6f0dc; }
+.lesetext, .gegenstand, .option, .ordnen-ziel, .hoertext, .wortrolle { background: #fffaec; }
+.option, .gegenstand, .klasse, textarea.freitext, .zuordnen-tabelle select, .lesetext { border-color: #cdb27a; }
 .knopf { border-radius: 999px; }
-.knopf.zweitrangig { color: var(--hell-2); border-color: rgba(201, 162, 78, .7); }
-.knopf.zweitrangig:hover { color: #fff; }
-.rf-zeile, .zuordnen-tabelle td { border-color: rgba(201, 162, 78, .25); }
-.analyse li.ok { color: #8af09a; }
-.analyse li.fehlt { color: #ff9a9a; }
-.analyse li.halb { color: #ffd27a; }
+.knopf.zweitrangig { color: #4a3416; border-color: #8a6630; background: rgba(255, 250, 236, .45); }
+.knopf.zweitrangig:hover { color: #2b2116; background: #f3d894; }
+.titelseite .knopf.zweitrangig { color: #f0e2c0; border-color: rgba(201, 162, 78, .7); background: rgba(255, 255, 255, .06); }
+.titelseite .knopf.zweitrangig:hover:not(:disabled) { color: #fff; background: rgba(255, 255, 255, .14); }
+.rf-zeile button.gewaehlt, .rf-zeile button.gewaehlt:hover { background: var(--blau); color: #fff; border-color: #24508f; }
+.rf-zeile, .zuordnen-tabelle td, .zuordnen-liste li, .block-teil { border-color: rgba(122, 90, 46, .4); }
+.block-teil.richtig { border-left-color: var(--gruen); }
+.block-teil.falsch { border-left-color: var(--rot); }
+.analyse li.ok, .rf-zeile.richtig span { color: #226332; }
+.analyse li.fehlt, .rf-zeile.falsch span { color: #9c2424; }
+.analyse li.halb { color: #8a4f00; }
 .lp-balken { border-color: var(--goldrand); }
-.klasse { background: #f6f0dc; }
+.klasse { background: #fffaec; }
 .klasse img { width: 72px; height: 72px; border-radius: 8px; image-rendering: pixelated; }
 .titelbild img { border-radius: 12px; border: 3px solid var(--goldrand); }
 #overlay.gespraech { background: linear-gradient(transparent 50%, rgba(8, 8, 14, .55)); }
-#overlay.gespraech #fenster { width: min(820px, 100%); }
+#overlay.gespraech #fenster { width: min(860px, 100%); }
 @media (max-width: 760px) {
   .portrait { width: 88px; height: 88px; }
   .kampf-kopf .portrait { width: 88px; height: 88px; }
@@ -95,26 +109,39 @@ body:not(.im-spiel) .kompass { display: none; }
 body.kino #spiel::before, body.kino #spiel::after { height: 11vh; }
 #hud, .kompass, #joystick, #aktion-knopf, #sprung-knopf, #sprint-knopf { transition: opacity .6s; }
 body.kino #hud, body.kino .kompass, body.kino #joystick, body.kino #aktion-knopf, body.kino #sprung-knopf, body.kino #sprint-knopf, body.kino #hinweis { opacity: 0; pointer-events: none; }
-.ton-schalter { color: var(--hell); border-color: rgba(201, 162, 78, .7); background: rgba(255, 255, 255, .06); }
-.ton-schalter:hover { background: rgba(255, 255, 255, .14); }
+.ton-schalter { color: #4a3416; border-color: #8a6630; background: rgba(255, 250, 236, .6); }
+.ton-schalter:hover { background: #f3d894; }
 
-.hilfsmittel-menue { background: #1d1b2c; border-color: rgba(201, 162, 78, .7); color: #f0e8d8; }
-.hilfsmittel-eintrag { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .15); }
-.hilfsmittel-eintrag:hover:not(:disabled) { background: rgba(255, 255, 255, .14); }
+.hilfsmittel-menue { background: #fffaec; border-color: #8a6630; color: #2b2116; }
+.hilfsmittel-eintrag:hover:not(:disabled) { background: #f3d894; }
 
-.dsd-bezug { background: rgba(242, 207, 116, .12); color: var(--gold-text); border-color: rgba(201, 162, 78, .7); }
+.dsd-bezug { background: #f8e6b4; color: #5a3a08; border-color: #b08a3c; }
 
 .aussehen-portrait { border-color: var(--goldrand); }
-.aussehen .wahl { background: rgba(255, 255, 255, .06); color: var(--hell); border-color: rgba(201, 162, 78, .6); }
-.aussehen .wahl.gewaehlt { background: rgba(242, 207, 116, .2); border-color: var(--gold-text); color: var(--gold-text); }
-.aussehen .farbfeld { border-color: #fff5; }
-.aussehen .farbfeld.gewaehlt { outline-color: var(--gold-text); }
+.aussehen .wahl { border-color: #a8874a; }
+.auswertung td { border-color: rgba(122, 90, 46, .4); }
+.ehrentitel { color: #8a5a00; }
+/* Handys: schmaler Rahmen, damit kein Platz zum Lesen verloren geht */
+@media (max-width: 760px), (max-height: 500px) {
+  #fenster { --rahmen: 15px; padding: 5px 7px 7px; }
+  #overlay { padding: max(4px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left)); }
+}
+@media (max-width: 480px) {
+  .kampf-kopf { flex-wrap: wrap; gap: 8px 12px; }
+  .kampf-kopf > div { flex: 1 1 calc(100% - 110px) !important; min-width: 0; }
+  .kampf-kopf h2 { font-size: 1.15em; }
+  .kampf-kopf .ton-schalter { flex: 0 0 auto; margin-left: auto; }
+  .auswertung td:last-child { white-space: normal; }
+  .tr-name small { display: block; }
+}
+@media (max-height: 500px) { #overlay.gespraech #fenster { padding: 3px 7px 5px; max-height: 56vh; } }
 
 /* ---------- Titelbildschirm (3D): links Siegel und Schriftzug, rechts die Knöpfe, hinten der Drachenrichter ---------- */
 #overlay.titelseite { background: #1a0804; padding: 0; overflow: hidden; }
 #overlay.titelseite #fenster {
   width: 100%; max-height: none; height: 100%; padding: 0; overflow-y: auto;
-  background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none;
+  --hell: #f5efe2; --hell-2: #c8bfae; --gold-text: #f2cf74;
+  background: none; border: 0; border-image: none; border-radius: 0; box-shadow: none; color: var(--hell);
 }
 /* Das Bild deckt den Bildschirm wie „cover“ ab; der Rauch sitzt in Prozent auf den Nüstern */
 .titel-hg {
