@@ -48,7 +48,7 @@ async function lirien() {
       "Früher stand hier die größte Bibliothek von Eldoria. Die Bäume waren unsere Regale, und das Licht der Pilze war unsere Lampe. Jeder konnte hier lesen und lernen.",
       "Dann kam der Schwarze Nebel. Er frisst Wörter und versteckt das Wissen. Die große Bibliothek liegt jetzt tief unter der Erde – und ein Schatten bewacht ihren Eingang.",
       "Der Nebel hat Angst vor Menschen, die genau lesen. Jedes Mal, wenn du einen Text wirklich verstehst, weicht er ein Stück zurück.",
-      "Beginne im Westen beim Briefbaum. Bote Fennick hat ein Problem mit seinen Briefen.",
+      "Beginne im Westen beim Briefbaum. Bote Fennick hat ein Problem mit seinen Briefen. Bleib auf den Wegen: Durch das Dickicht kommt niemand hindurch.",
       "Ein Tipp für das ganze Reich: Lies zuerst die Aufgabe, dann den Text. Und achte auf Wörter wie „nur“, „alle“, „nicht“ und „noch“!",
     ], B);
     erledigen("scriptoria_intro");

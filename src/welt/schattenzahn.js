@@ -218,7 +218,7 @@ async function siegelUndBeben(welt) {
   musik("kampf_morgrath");
   await welt.szene?.("beben");
   await dialog("Die Kaverne der Stimmen", [
-    "Ein Donnern geht durch den Berg! Steine fallen von der Decke, die Lava brodelt.",
+    "Ein Donnern geht durch den Berg! Steine fallen von der Decke, und der Lavasee brodelt.",
     "Ohne Morgrath hält die Feste Schattenzahn nicht mehr. Sie stürzt ein!",
     "Lauf! Zurück nach oben, durch alle Ebenen – hinaus zu den Mentoren!",
   ]);

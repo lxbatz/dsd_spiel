@@ -461,7 +461,7 @@ async function anselm() {
     return;
   }
   if (antwort !== 0) {
-    await dialog(ANSELM, "Gut. Ich bleibe hier vor dem Rathaus. Jedes schwierige Wort aus deinen Gesprächen schreibe ich auf meine Rolle.", B);
+    await dialog(ANSELM, "Gut. Ich bleibe hier vor dem Rathaus. Jedes schwierige Wort, das dir in Eldoria begegnet, schreibe ich auf meine Rolle. Du musst nichts dafür tun.", B);
     return;
   }
   await wortrolleZeigen();

@@ -38,7 +38,7 @@ offiziellen Prüfungsdateien ins Repository. Nur Formate und Muster nachbauen, a
 - Inhalte: `src/inhalte/*.js`, Karten: `src/welt/*.js`, 3D: `src/grafik3d/*.js`. Die Aufgabentypen stehen in `src/ui/aufgaben.js`, die Anleitung in `docs/inhalte.md`.
 - Neue Quests in `src/inhalte/quests.js` eintragen (Lehrerzimmer, dazu der Prüfungsbezug in `DSD_BEZUG`), den Übungsbereich in `src/inhalte/bereiche.js` (Training), Ziele in `src/welt/ziele.js`, Sprungpunkte in `src/inhalte/sprungpunkte.js`.
 - Neue Namen der Spielwelt (Reiche, Orte, Figuren, magische Gegenstände) in `src/ui/weltwoerter.js` eintragen. Sie erscheinen dann überall kursiv, damit Lernende sie als Namen erkennen.
-- Schwierige Wörter aus der Geschichte (nicht aus Aufgaben) mit einfacher Erklärung in `src/inhalte/wortschatz.js` eintragen. In Gesprächen sind sie unterstrichen und per Klick erklärt.
+- Schwierige Wörter aus der Geschichte (nicht aus Aufgaben) mit einfacher Erklärung in `src/inhalte/wortschatz.js` eintragen. Dazu in `SPAETESTENS`, ab welchem Schritt das Wort sicher in Anselms Rolle steht. In Gesprächen sind sie unterstrichen und per Klick erklärt.
 - Sprungcodes stehen nur als SHA-256-Hash in `src/inhalte/codes.js`, die Klartext-Codes nie ins Repository.
   **Ausdrücklicher Wunsch der Lehrkraft:** Das gilt hier ohne Ausnahme, auch nicht versteckt, verschlüsselt oder als Datei
   in einem Unterordner. Anders als bei *Orthos* (dort liegt eine Klartext-Liste im Repository) darf das bei *Eldoria* nie passieren.

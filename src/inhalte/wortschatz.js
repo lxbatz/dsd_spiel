@@ -102,3 +102,20 @@ export const WORTSCHATZ = [
   { formen: ["zerfetztem", "zerfetzt"], wort: "zerfetzt", erklaerung: "in viele Stücke gerissen." },
   { formen: ["zornig"], wort: "zornig", erklaerung: "sehr wütend." },
 ];
+
+/**
+ * Damit die Rolle der schwierigen Wörter immer voll werden kann: Wer diesen Schritt geschafft hat, bekommt die Wörter
+ * aus diesem Teil der Geschichte auf jeden Fall. Manche stehen nur in Texten, die man leicht verpasst (übersprungenes
+ * Intro, Portal, Aufgeben im Endkampf), und ältere Spielstände haben viele Gespräche schon hinter sich.
+ * Jedes neue Wort bitte hier eintragen. „Tratsch“ gehört zu einem freiwilligen Kapitel des Dorffests.
+ */
+export const SPAETESTENS = {
+  dorf_heldenpass: ["die Chronik", "die Harmonie", "das Missverständnis", "das Volk", "der Verschleierer", "der Fluch", "die Prophezeiung", "die Verständigung", "zerschlagen", "meistern", "das Siegel"],
+  dorf_abschluss: ["das Artefakt", "die Schmiede", "der Schmied", "schüchtern"],
+  lythara_finale: ["der Abgrund", "der Bankettsaal", "die Gemächer (Plural)", "das Observatorium", "die Waffenkammer", "der Burgherr", "das Gesinde", "das Fernrohr", "das Pergament", "die Schriftrolle", "der Wächter", "die Klinge", "schimmern"],
+  aurelia_finale: ["das Hafenbecken", "die Helling", "die Landzunge", "der Leuchtturm", "das Pflaster", "die Werft", "die Glocke", "das Hörrohr", "das Messing", "das Grollen", "verblassen", "zornig"],
+  scriptoria_finale: ["das Dickicht", "die Brosche", "die Laterne", "der Nebel", "das Ungeheuer", "versperren", "knarrend", "der Lehrling"],
+  vocantia_finale: ["der Gipfel", "der Thron", "der Bernstein", "die Zange", "der Amboss", "der Hirte", "der Raureif", "die Weide", "knistern", "die Rüstung"],
+  schattenzahn_finale: ["das Fallgitter", "die Grotte", "die Katakomben (Plural)", "die Kaverne", "der Lavasee", "der Mentor / die Mentorin", "der Späher", "der Ascheregen", "der Streitkolben", "ächzen", "brodeln", "flackern", "beben", "rasseln", "taumeln", "sich verschanzen", "beunruhigend", "erbärmlich", "feuerspeiend", "schwefelig", "zerfetzt"],
+  dorffest_5_tratsch: ["der Tratsch"],
+};

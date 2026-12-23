@@ -77,7 +77,7 @@ export const GALERIE = [
     key: "boss_drachenrichter", typ: "drache", reihe: 3, name: "Der Drachenrichter",
     text: [
       "Nach den Konzeptzeichnungen in Grafik/Drachenrichter1.jpg und 2.jpg.",
-      "Kopf aus Grundkörpern, Unterkiefer wie eine Baggerschaufel, dreieckige Augen, große S-förmige Ohren auf einem runden „Pflaster“, Rauch aus der Nase, Fledermausflügel, Schweif mit spitzem Kegel.",
+      "Kopf aus Grundkörpern, Unterkiefer wie eine Baggerschaufel, dreieckige Augen, große S-förmige Ohren auf einer runden Scheibe, Rauch aus der Nase, Fledermausflügel, Schweif mit spitzem Kegel.",
       "Endgegner von Aurelia: Er wacht vor dem Glockenturm und kniet nieder, wenn man ihn besiegt hat.",
     ],
     posen: [["stehend", "Stehend, Flügel ausgebreitet"], ["gefaltet", "Flügel angelegt"], ["kniend", "Kniend (besiegt)"]],

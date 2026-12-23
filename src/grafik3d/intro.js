@@ -15,7 +15,7 @@ import { Effekte } from "./effekte.js";
 import { textur } from "./texturen.js";
 import { E } from "./welt.js";
 import { AUSSEHEN } from "../grafik16/figuren.js";
-import { zustand } from "../zustand.js";
+import { zustand, speichern, speichernPausieren } from "../zustand.js";
 import { SPRUNGPUNKTE, sprungZustand } from "../inhalte/sprungpunkte.js";
 import { hash } from "../grafik16/pinsel.js";
 
@@ -55,6 +55,7 @@ export class Intro {
   constructor(spiel) {
     this.spiel = spiel;
     this.alteErledigt = zustand.erledigt;
+    speichernPausieren(true);   // der vorgetäuschte Fortschritt darf nie im Spielstand landen
     // Die Reiche in ihrer befreiten Gestalt (Fortschritt bis kurz vor Schattenzahn)
     try {
       zustand.erledigt = { ...sprungZustand(SPRUNGPUNKTE.find((p) => p.id === "schattenzahn"), zustand).erledigt };
@@ -360,6 +361,8 @@ export class Intro {
   ende() {
     this.aufraeumen?.();
     zustand.erledigt = this.alteErledigt;
+    speichernPausieren(false);
+    speichern();
     const frei = (szene) => szene.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
     for (const k of Object.values(this.karten)) frei(k.szene);
     if (this.weiss) frei(this.weiss.szene);

@@ -156,7 +156,7 @@ export const MORGRATH = {
   bild: "boss_morgrath",
   lp: 240,
   schaden: 20,
-  einleitung: "„GENUG!“ Morgrath richtet sich zu voller Größe auf, die Krone aus Dornen glüht. „Du hast meine Schatten aus allen vier Reichen vertrieben. Aber hier, am Rand der Lava, endet deine Reise. Hören, Lesen, Schreiben, Sprechen – ich nehme dir alles. Komm!“",
+  einleitung: "„GENUG!“ Morgrath richtet sich zu voller Größe auf. Sein Umhang ist zerfetzt, die Krone aus Dornen glüht, und er hebt seinen Streitkolben. „Du hast meine Schatten aus allen vier Reichen vertrieben. Aber hier, am Rand der Lava, endet deine Reise. Hören, Lesen, Schreiben, Sprechen – ich nehme dir alles. Komm!“",
   spott: [
     "Deine Worte sind Asche!",
     "Niemand versteht dich!",

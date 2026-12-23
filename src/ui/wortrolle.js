@@ -1,6 +1,6 @@
 // Die Rolle der schwierigen Wörter: Gelehrter Anselm aus Scriptoria steht im Dorf vor dem Rathaus
-// und zeigt alle schwierigen Wörter, die in Gesprächen schon vorgekommen sind (src/inhalte/wortschatz.js).
-// Die Liste wächst mit dem Spiel: Jedes unterstrichene Wort in einem Gespräch wird eingetragen.
+// und zeigt alle schwierigen Wörter, die im Spiel schon vorgekommen sind (src/inhalte/wortschatz.js).
+// Die Liste wächst mit dem Spiel: Jedes schwierige Wort, das in einem Fenster steht, wird eingetragen – ohne Klick.
 // Links das Wort, rechts die Erklärung (dieselbe wie auf der Wortkarte im Gespräch).
 
 import { el, zeigen, knopf, fokus } from "./fenster.js";
@@ -35,8 +35,8 @@ export function wortrolleZeigen() {
       el("h2", {}, "📜 Die Rolle der schwierigen Wörter"),
       el("div", { class: "untertitel" },
         anzahl === gesamt ? `Alle ${gesamt} Wörter gefunden. Die Rolle ist vollständig – Anselm ist stolz auf dich!`
-          : anzahl ? `${anzahl} von ${gesamt} Wörtern gefunden. Neue Wörter findest du in den Gesprächen: Sie sind unterstrichen.`
-          : "Die Rolle ist noch leer. Schwierige Wörter in den Gesprächen sind unterstrichen. Jedes Wort, das du dort liest, schreibt Anselm hier auf."),
+          : anzahl ? `${anzahl} von ${gesamt} Wörtern gefunden. Neue Wörter kommen von selbst dazu, sobald du ihnen im Spiel begegnest.`
+          : "Die Rolle ist noch leer. Jedes schwierige Wort, dem du im Spiel begegnest, schreibt Anselm hier auf. In Gesprächen sind diese Wörter unterstrichen."),
       el("div", { class: "wortrolle-fortschritt", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": gesamt, "aria-valuenow": anzahl,
         "aria-label": "Gefundene Wörter" },
         el("div", { style: `width:${(anzahl / gesamt) * 100}%` })),

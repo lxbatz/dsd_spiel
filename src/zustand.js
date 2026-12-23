@@ -3,6 +3,7 @@
 
 import { GEGENSTAENDE } from "./inhalte/gegenstaende.js";
 import { STUFEN_GESCHENK } from "./inhalte/hilfsmittel.js";
+import { SPAETESTENS } from "./inhalte/wortschatz.js";
 import { STUFEN, stufeVon, spielstandLesen, dateiErzeugen } from "./spielstand.js";
 
 export { STUFEN, stufeVon, spielstandLesen };
@@ -42,7 +43,7 @@ function neu() {
     herzen: null,        // Lebensenergie in der Welt (null = voll)
     vorrat: {},          // Hilfsmittel: id aus HILFSMITTEL -> Anzahl
     besiegt: 0,          // besiegte kleine Gegner (für die Statistik)
-    woerter: { gefunden: [], gesehen: 0 }, // schwierige Wörter aus Gesprächen (Rolle des Gelehrten im Dorf)
+    woerter: { gefunden: [], gesehen: 0 }, // schwierige Wörter, die schon vorgekommen sind (Rolle des Gelehrten im Dorf)
   };
 }
 
@@ -64,6 +65,8 @@ function ergaenzen(daten) {
   z.statistik.training = { runden: [], xpTag: null, ...(z.statistik.training ?? {}) };
   z.vorrat = { ...(daten.vorrat ?? {}) };
   z.woerter = { gefunden: [], gesehen: 0, ...(daten.woerter ?? {}) };
+  z.woerter.gefunden = [...(z.woerter.gefunden ?? [])];
+  woerterNachtragen(z);
   if (!daten.spielerId) z.spielerId = neueId();
   return z;
 }
@@ -76,7 +79,12 @@ export function beobachten(fn) {
   return () => beobachter.delete(fn);
 }
 
+let pausiert = false;
+/** Während des Intros steht ein vorgetäuschter Fortschritt im Zustand (befreite Reiche). Er darf nicht gespeichert werden. */
+export function speichernPausieren(an) { pausiert = an; }
+
 export function speichern() {
+  if (pausiert) return;
   try {
     localStorage.setItem(SPEICHER_SCHLUESSEL, JSON.stringify(zustand));
   } catch {
@@ -154,17 +162,27 @@ export function istErledigt(id) {
   return Boolean(zustand.erledigt[id]);
 }
 
-/** Ein schwieriges Wort ist in einem Gespräch vorgekommen (für die Rolle der schwierigen Wörter). */
-export function wortGefunden(wort) {
-  zustand.woerter ??= { gefunden: [], gesehen: 0 };
-  if (zustand.woerter.gefunden.includes(wort)) return false;
-  zustand.woerter.gefunden.push(wort);
+/** Schwierige Wörter sind in einem Fenster vorgekommen (für die Rolle der schwierigen Wörter). Liefert die Zahl der neuen. */
+export function woerterGefunden(woerter) {
+  const liste = (zustand.woerter ??= { gefunden: [], gesehen: 0 }).gefunden;
+  const neue = [...new Set(woerter)].filter((w) => !liste.includes(w));
+  if (!neue.length) return 0;
+  liste.push(...neue);
   speichern();
-  return true;
+  return neue.length;
+}
+
+/** Wörter aus geschafften Teilen der Geschichte nachtragen (siehe SPAETESTENS in inhalte/wortschatz.js). */
+function woerterNachtragen(z) {
+  for (const [id, woerter] of Object.entries(SPAETESTENS)) {
+    if (z.erledigt?.[id]) for (const w of woerter) if (!z.woerter.gefunden.includes(w)) z.woerter.gefunden.push(w);
+  }
 }
 
 export function erledigen(id) {
   zustand.erledigt[id] = true;
+  zustand.woerter ??= { gefunden: [], gesehen: 0 };
+  woerterNachtragen(zustand);
   speichern();
 }
 

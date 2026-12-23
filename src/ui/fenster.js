@@ -1,6 +1,6 @@
 // Das Overlay-Fenster für Dialoge, Aufgaben, Inventar usw.
 
-import { erklaerwoerterMarkieren, worterklaerungSchliessen } from "./worterklaerung.js";
+import { erklaerwoerterMarkieren, woerterSammeln, worterklaerungSchliessen } from "./worterklaerung.js";
 
 const overlay = document.getElementById("overlay");
 const fenster = document.getElementById("fenster");
@@ -37,6 +37,7 @@ export function zeigen(...knoten) {
   worterklaerungSchliessen();
   overlay.classList.remove("gespraech", "titelseite");
   fenster.replaceChildren(...knoten.flat().filter((k) => k !== null && k !== undefined && k !== false));
+  woerterSammeln(fenster);   // für die Rolle der schwierigen Wörter
   // Schwierige Wörter im Sprechtext unterstreichen (Klick zeigt eine Erklärung)
   fenster.querySelectorAll(".rede").forEach(erklaerwoerterMarkieren);
   overlay.hidden = false;
@@ -150,6 +151,7 @@ export function textZeigen(titel, text, quelle) {
 export function toast(text, dauer = 3500) {
   const t = el("div", { class: "toast" }, text);
   document.getElementById("toasts").append(t);
+  woerterSammeln(t);
   setTimeout(() => t.remove(), dauer);
 }
 

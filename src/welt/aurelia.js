@@ -52,7 +52,7 @@ async function orpheon() {
       "Doch Morgrath hat die große Glocke oben auf dem Turm zum Schweigen gebracht. Seitdem hören die Menschen nicht mehr richtig zu. Sie verstehen Durchsagen, Nachrichten und Gespräche nicht mehr.",
       "Sieh nur zum Himmel: Er ist rot, und ein dunkler Mond verdeckt die halbe Sonne. Das Meer ist schwarz geworden. Und vor dem Glockenturm liegt der Drachenrichter und lässt niemanden hinauf.",
       "Jeder Teil der Stadt hat einen eigenen Ton: der Hafen, der Markt, der Leuchtturm, die Werft und der Turm. Bring die Töne zurück, dann klingt die Glocke wieder.",
-      "Beginne am Hafen im Süden. Hafenmeisterin Nerea braucht dringend jemanden, der gut zuhören kann!",
+      "Beginne am Hafen im Süden. Folge einfach dem hellen Pflaster. Hafenmeisterin Nerea braucht dringend jemanden, der gut zuhören kann!",
     ], B);
     erledigen("aurelia_intro");
     return;
@@ -420,7 +420,7 @@ const timon = werftStation({
   ja: "Interview anhören",
   titel: "Radio Muschelwelle: Interview", untertitel: "Interview · Richtig oder falsch?",
   aufgaben: INTERVIEW_AUFGABEN,
-  danach: "Und? Klinge ich im Radio gut? Mein Hocker wackelt übrigens immer noch ein bisschen …",
+  danach: "Und? Wie höre ich mich im Radio an? Mein Hocker wackelt übrigens immer noch ein bisschen …",
 });
 
 const daria = werftStation({

@@ -121,7 +121,7 @@ const TREPPENTURM = [
     "Auf dem Brustpanzer steht: „Das Wort ist stärker als das Schwert.“",
   ] }),
   stelle({ id: "st_waffenamboss", name: "Kleiner Amboss", x: 19, y: 44, texte:
-    "Hier hat der Waffenschmied der Ritter gearbeitet. Neben dem Amboss liegt ein Schwert – aus Holz. Wahrscheinlich war es für ein Kind." }),
+    "Hier hat der Waffenschmied der Ritter gearbeitet. Neben dem Amboss liegt ein Schwert, aber die Klinge ist aus Holz. Wahrscheinlich war es für ein Kind." }),
   // Bankettsaal
   stelle({ id: "st_tafel", name: "Lange Tafel", x: 8, y: 30, breite: 2, hoehe: 5, texte: [
     "Die lange Tafel ist für ein Fest gedeckt. Aber die Teller sind leer und die Kerzen sind aus. Die Gäste kommen wohl nie mehr.",
