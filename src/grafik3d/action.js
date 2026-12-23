@@ -5,6 +5,8 @@
 // Bei einem Treffer fliegen Comic-Wörter heraus (kurze deutsche Ausrufe zum Lesen, kein Blut).
 // Besiegte Gegner lassen manchmal ein Herz oder ein Hilfsmittel fallen. Wer alle Herzen verliert,
 // wacht im Dorf der Ankömmlinge wieder auf und verliert nichts.
+// Die Gegner greifen mit Ansage an: Sie bemerken dich (❗), kommen näher, holen aus und springen zu. Wer ausweicht, bleibt heil.
+// Ihre Modelle und Bewegungen stehen in tiere.js.
 // Gegner und Angriffe ruhen, solange ein Fenster offen ist oder eine Zwischensequenz läuft.
 
 import * as THREE from "../../vendor/three.module.min.js";
@@ -13,25 +15,26 @@ import { zustand, herzenJetzt, herzenMax, herzenSetzen, vorratAendern, speichern
 import { HILFSMITTEL, BEUTE } from "../inhalte/hilfsmittel.js";
 import { el, zeigen, knopf, fokus, istOffen, schliessen, toast } from "../ui/fenster.js";
 import { ton } from "../ton.js";
+import { tierBauen } from "./tiere.js";
 
 // ---------- Gegnerarten ----------
 
 const ALLE_ENDE = ["Ich gebe auf!", "Tschüss!", "Ich komme wieder!", "Das war zu viel!", "Gute Nacht!"];
 
 export const ARTEN = {
-  hase: { name: "Hase", lp: 2, tempo: 2.6, blick: 4.5, groesse: 1, huepfen: true,
+  hase: { name: "Hase", lp: 2, tempo: 2.6, blick: 4.5, groesse: 0.9, staub: "#9a8a5a",
     worte: ["Autsch!", "Hoppla!", "Au!", "Huch!", "Nicht so fest!"], ende: ["Ich hoppel nach Hause!"] },
-  ratte: { name: "Ratte", lp: 2, tempo: 3.0, blick: 6, groesse: 1,
+  ratte: { name: "Ratte", lp: 2, tempo: 3.0, blick: 6, groesse: 1.1, staub: "#8a8088",
     worte: ["Piiiep!", "Au!", "Meine Nase!", "Lass mich!", "Autsch!"], ende: ["Ich gehe zurück in den Keller."] },
-  vogel: { name: "Vogel", lp: 2, tempo: 3.4, blick: 7, groesse: 1, fliegt: true,
+  vogel: { name: "Vogel", lp: 2, tempo: 3.4, blick: 7, groesse: 1.05, fliegt: true, staub: null,
     worte: ["Kraah!", "Meine Federn!", "Au!", "Hilfe!"], ende: ["Ich fliege weg!"] },
-  schildkroete: { name: "Schildkröte", lp: 4, tempo: 1.7, blick: 5, groesse: 1,
+  schildkroete: { name: "Schildkröte", lp: 4, tempo: 1.7, blick: 5, groesse: 1.05, staub: "#d8c890",
     worte: ["Bonk!", "Mein Panzer!", "Langsam!", "Au!"], ende: ["Ich mache eine Pause."] },
-  spinne: { name: "Spinne", lp: 3, tempo: 3.2, blick: 6.5, groesse: 1,
+  spinne: { name: "Spinne", lp: 3, tempo: 3.2, blick: 6.5, groesse: 1.05, staub: "#6a7a50",
     worte: ["Zisch!", "Meine Beine!", "Au, au, au!", "Autsch!"], ende: ["Ich baue ein neues Netz."] },
-  eisfuchs: { name: "Schweigefuchs", lp: 3, tempo: 3.6, blick: 7, groesse: 1,
+  eisfuchs: { name: "Schweigefuchs", lp: 3, tempo: 3.6, blick: 7, groesse: 1.05, staub: "#ffffff",
     worte: ["Brrr!", "Pssst!", "Au!", "Sei still!"], ende: ["Mir ist zu warm!"] },
-  goblin: { name: "Goblin", lp: 3, tempo: 3.3, blick: 7.5, groesse: 1,
+  goblin: { name: "Goblin", lp: 3, tempo: 3.3, blick: 7.5, groesse: 1, staub: "#6a5a50",
     worte: ["Uff!", "Mein Kopf!", "Das tut weh!", "Na warte!"], ende: ["Ich sage es dem Chef!"] },
 };
 
@@ -50,6 +53,11 @@ const WIEDERKOMMEN = 35;      // Sekunden, bis ein besiegter Gegner neu erschein
 const ABSTAND_SPIELER = 9;    // so weit weg erscheinen neue Gegner
 const UNVERWUNDBAR = 1.5;     // Sekunden nach einem Treffer
 
+// Ablauf eines Angriffs in Sekunden: ausholen, springen, verschnaufen (etwas gemütlicher als in Orthos)
+const SPRUNG_AB = 2.3, AUSHOLEN = 0.5, SPRINGEN = 0.36, VERSCHNAUFEN = 0.85, SPRUNG_TEMPO = 6.8;
+const STERBEN = 0.95;         // so lange dauert der Abgang eines besiegten Gegners
+const SICHTWEITE = 34;        // weiter weg werden Gegner nicht mehr bewegt
+
 /** Angriffe der Klassen: Reichweite, Wartezeit, Art */
 const ANGRIFFE = {
   kriegerin: { art: "schwert", reichweite: 2.6, warten: 0.42, ton: "schwert" },
@@ -58,109 +66,13 @@ const ANGRIFFE = {
   barde: { art: "leier", reichweite: 3.8, warten: 0.85, ton: "leier" },
 };
 
-// ---------- Modelle ----------
+// ---------- Material der Geschosse ----------
 
 const mat = new Map();
 function M(farbe, { glanz = false, leucht = null } = {}) {
   const k = `${farbe}|${glanz}|${leucht}`;
   if (!mat.has(k)) mat.set(k, new THREE.MeshStandardMaterial({ color: farbe, roughness: glanz ? 0.35 : 0.8, flatShading: true, emissive: leucht ?? "#000000", emissiveIntensity: leucht ? 1.2 : 0 }));
   return mat.get(k);
-}
-const KUGEL = new THREE.SphereGeometry(1, 12, 8);
-const KEGEL = new THREE.ConeGeometry(1, 1, 8);
-const ZYL = new THREE.CylinderGeometry(1, 1, 1, 8);
-function teil(gruppe, geo, farbe, pos, skala, rot = [0, 0, 0], opt) {
-  const m = new THREE.Mesh(geo, M(farbe, opt));
-  m.position.set(...pos);
-  m.scale.set(...skala);
-  m.rotation.set(...rot);
-  m.castShadow = true;
-  gruppe.add(m);
-  return m;
-}
-function augen(g, y, z, abstand, groesse = 0.04, farbe = "#1a1018") {
-  for (const s of [-1, 1]) teil(g, KUGEL, farbe, [s * abstand, y, z], [groesse, groesse, groesse], [0, 0, 0], { glanz: true });
-}
-
-/** Baut das Modell einer Gegnerart. Liefert { gruppe, koerper, beine: [...] } */
-function modellBauen(art) {
-  const g = new THREE.Group();
-  const k = new THREE.Group();
-  g.add(k);
-  const beine = [];
-  switch (art) {
-    case "hase": {
-      teil(k, KUGEL, "#d8c8b0", [0, 0.28, 0], [0.24, 0.22, 0.3]);
-      teil(k, KUGEL, "#e4d6c0", [0, 0.48, 0.22], [0.15, 0.14, 0.15]);
-      for (const s of [-1, 1]) teil(k, KUGEL, "#d8c8b0", [s * 0.06, 0.72, 0.18], [0.04, 0.16, 0.03], [-0.2, 0, s * 0.15]);
-      teil(k, KUGEL, "#ffffff", [0, 0.34, -0.3], [0.08, 0.08, 0.08]);
-      teil(k, KUGEL, "#e88a9a", [0, 0.48, 0.37], [0.025, 0.02, 0.02]);
-      augen(k, 0.53, 0.33, 0.07, 0.03, "#c01020");   // rote Augen: ein frecher Hase
-      break;
-    }
-    case "ratte": {
-      teil(k, KUGEL, "#6a5a5a", [0, 0.17, 0], [0.16, 0.14, 0.3]);
-      teil(k, KEGEL, "#7a6a6a", [0, 0.2, 0.34], [0.1, 0.22, 0.1], [Math.PI / 2, 0, 0]);
-      teil(k, KUGEL, "#e88a9a", [0, 0.2, 0.46], [0.025, 0.025, 0.025]);
-      for (const s of [-1, 1]) teil(k, KUGEL, "#c89a9a", [s * 0.08, 0.3, 0.24], [0.06, 0.06, 0.02]);
-      teil(k, ZYL, "#c89a9a", [0, 0.12, -0.45], [0.015, 0.4, 0.015], [Math.PI / 2.3, 0, 0]);
-      augen(k, 0.25, 0.36, 0.05, 0.025, "#ff3030");
-      for (const s of [-1, 1]) for (const z of [-0.15, 0.15]) beine.push(teil(k, KUGEL, "#4a3a3a", [s * 0.1, 0.04, z], [0.04, 0.04, 0.06]));
-      break;
-    }
-    case "vogel": {
-      teil(k, KUGEL, "#3a3a48", [0, 0, 0], [0.18, 0.16, 0.26]);
-      teil(k, KUGEL, "#4a4a5a", [0, 0.12, 0.2], [0.12, 0.12, 0.12]);
-      teil(k, KEGEL, "#f0b030", [0, 0.1, 0.36], [0.04, 0.12, 0.04], [Math.PI / 2, 0, 0]);
-      augen(k, 0.16, 0.29, 0.05, 0.022, "#ffd040");
-      for (const s of [-1, 1]) beine.push(teil(k, KUGEL, "#2a2a38", [s * 0.26, 0.04, 0], [0.28, 0.03, 0.14]));   // Flügel
-      teil(k, KUGEL, "#2a2a38", [0, 0.02, -0.3], [0.1, 0.03, 0.14]);
-      break;
-    }
-    case "schildkroete": {
-      teil(k, KUGEL, "#5a7a3a", [0, 0.22, 0], [0.38, 0.22, 0.44]);
-      teil(k, KUGEL, "#7a9a4a", [0, 0.3, 0], [0.26, 0.16, 0.3]);
-      teil(k, KUGEL, "#a8c070", [0, 0.2, 0.5], [0.13, 0.12, 0.15]);
-      augen(k, 0.25, 0.6, 0.07, 0.03);
-      for (const s of [-1, 1]) for (const z of [-0.25, 0.25]) beine.push(teil(k, KUGEL, "#a8c070", [s * 0.3, 0.08, z], [0.09, 0.08, 0.1]));
-      break;
-    }
-    case "spinne": {
-      teil(k, KUGEL, "#2a1a2a", [0, 0.3, -0.12], [0.24, 0.2, 0.28]);
-      teil(k, KUGEL, "#3a2238", [0, 0.28, 0.2], [0.14, 0.12, 0.14]);
-      teil(k, KUGEL, "#9a2a4a", [0, 0.42, -0.14], [0.08, 0.04, 0.12]);
-      for (let i = 0; i < 4; i++) for (const s of [-1, 1]) teil(k, KUGEL, "#ff4060", [s * (0.03 + i * 0.012), 0.34 - i * 0.01, 0.32], [0.018, 0.018, 0.018], [0, 0, 0], { leucht: "#ff2040" });
-      for (let i = 0; i < 4; i++) for (const s of [-1, 1]) {
-        const bein = teil(k, ZYL, "#2a1a2a", [s * 0.32, 0.2, 0.18 - i * 0.14], [0.022, 0.44, 0.022], [0, 0, s * 1.0]);
-        beine.push(bein);
-      }
-      break;
-    }
-    case "eisfuchs": {
-      teil(k, KUGEL, "#eef4fa", [0, 0.34, 0], [0.18, 0.18, 0.34]);
-      teil(k, KUGEL, "#ffffff", [0, 0.5, 0.34], [0.15, 0.14, 0.15]);
-      teil(k, KEGEL, "#ffffff", [0, 0.47, 0.52], [0.07, 0.16, 0.07], [Math.PI / 2, 0, 0]);
-      teil(k, KUGEL, "#203040", [0, 0.47, 0.6], [0.025, 0.025, 0.025]);
-      for (const s of [-1, 1]) teil(k, KEGEL, "#eef4fa", [s * 0.08, 0.66, 0.3], [0.05, 0.14, 0.04]);
-      teil(k, KUGEL, "#dce8f4", [0, 0.4, -0.42], [0.1, 0.1, 0.24], [0.6, 0, 0]);
-      augen(k, 0.54, 0.46, 0.06, 0.025, "#40a0ff");
-      for (const s of [-1, 1]) for (const z of [-0.2, 0.2]) beine.push(teil(k, ZYL, "#dce8f4", [s * 0.1, 0.1, z], [0.04, 0.22, 0.04]));
-      break;
-    }
-    case "goblin": {
-      teil(k, KUGEL, "#6a8a3a", [0, 0.55, 0], [0.24, 0.26, 0.2]);
-      teil(k, KUGEL, "#7a9a4a", [0, 0.95, 0.02], [0.2, 0.19, 0.19]);
-      for (const s of [-1, 1]) teil(k, KEGEL, "#7a9a4a", [s * 0.24, 1.0, 0], [0.05, 0.2, 0.04], [0, 0, -s * 1.3]);
-      teil(k, KEGEL, "#5a7a2a", [0, 0.92, 0.22], [0.04, 0.12, 0.04], [Math.PI / 2.2, 0, 0]);
-      augen(k, 1.0, 0.17, 0.07, 0.03, "#ffd020");
-      teil(k, KUGEL, "#5a3a20", [0, 0.42, 0], [0.26, 0.12, 0.22]);                // Lendenschurz
-      teil(k, ZYL, "#7a5a30", [0.28, 0.5, 0.12], [0.04, 0.6, 0.04], [0.5, 0, 0]); // Keule
-      teil(k, KUGEL, "#7a5a30", [0.28, 0.75, 0.3], [0.08, 0.1, 0.08]);
-      for (const s of [-1, 1]) beine.push(teil(k, ZYL, "#5a7a2a", [s * 0.1, 0.16, 0], [0.06, 0.32, 0.06]));
-      break;
-    }
-  }
-  return { gruppe: g, koerper: k, beine };
 }
 
 // ---------- Schrift-Sprites (Comic-Wörter, Beute) ----------
@@ -284,14 +196,14 @@ export class Action {
     const d = this.karteDaten(karte);
     const platz = this.freierPlatz(karte);
     if (!platz) return;
-    const art = ARTEN[d.art];
-    const m = modellBauen(d.art);
+    const art = ARTEN[d.art], m = tierBauen(d.art);
     const y = karte.bau.boden?.(platz.x, platz.z) ?? 0;
     m.gruppe.position.set(platz.x, y, platz.z);
     m.gruppe.rotation.y = Math.random() * Math.PI * 2;
     m.gruppe.scale.setScalar(0.01);
     karte.szene.add(m.gruppe);
-    d.gegner.push({ art: d.art, def: art, ...m, lp: art.lp, ziel: null, ruhe: Math.random() * 2, betaeubt: 0, blitz: 0, erscheinen: 0, phase: Math.random() * 10, rueckstoss: new THREE.Vector3() });
+    d.gegner.push({ art: d.art, def: art, modell: m, gruppe: m.gruppe, lp: art.lp, ziel: null, ruhe: Math.random() * 2, betaeubt: 0, blitz: 0, erscheinen: 0, phase: Math.random() * 10,
+      rueckstoss: new THREE.Vector3(), modus: null, seit: 0, richtung: new THREE.Vector3(), tempo: 0, wut: 0, treffer: 0, bemerkt: 0 });
   }
 
   /** Gegner gibt es erst, wenn man einen Heldenpass hat (vorher erklärt Aldric das Spiel). */
@@ -330,24 +242,26 @@ export class Action {
 
     let nahe = false;
     for (const g of [...d.gegner]) {
-      // Erscheinen (wachsen) und Sterben (schrumpfen)
+      const gp = g.gruppe.position, m = g.modell;
+      const dx = p.x - gp.x, dz = p.z - gp.z, abstand = Math.hypot(dx, dz);
+      g.phase += dt;
+      g.blitz = Math.max(0, g.blitz - dt);
+      if (g.weiss !== g.blitz > 0) m.weiss(g.weiss = g.blitz > 0);
+      g.treffer = Math.max(0, g.treffer - dt / 0.5);
+      // Besiegt: Jede Art verschwindet auf ihre eigene Weise (weghoppeln, davonfliegen, auf den Po fallen …)
       if (g.stirbt != null) {
         g.stirbt -= dt;
-        const k = Math.max(0, g.stirbt / 0.4);
-        g.gruppe.scale.setScalar(k);
-        g.gruppe.rotation.y += dt * 14;
-        if (g.stirbt <= 0) { g.gruppe.removeFromParent(); d.gegner.splice(d.gegner.indexOf(g), 1); }
+        this.bewegen(g, karte, dt, abstand, { tot: Math.min(1, 1 - g.stirbt / STERBEN) });
+        if (g.stirbt <= 0) { m.freigeben(); d.gegner.splice(d.gegner.indexOf(g), 1); }
         continue;
       }
-      g.erscheinen = Math.min(1, g.erscheinen + dt * 1.5);
-      const groesse = g.erscheinen * (g.blitz > 0 ? 1.15 : 1);
-      g.gruppe.scale.setScalar(groesse);
-      g.blitz = Math.max(0, g.blitz - dt);
-      const gp = g.gruppe.position;
-      const dx = p.x - gp.x, dz = p.z - gp.z, abstand = Math.hypot(dx, dz);
+      if (g.erscheinen < 1) {
+        g.erscheinen = Math.min(1, g.erscheinen + dt * 1.6);
+        const e = g.erscheinen - 1;
+        g.gruppe.scale.setScalar(g.def.groesse * Math.max(0.01, 1 + 2.7 * e * e * e + 1.7 * e * e)); // schwingt kurz über
+      }
       if (abstand < 10) nahe = true;
-      g.phase += dt;
-      if (!aktiv) continue;
+      if (!aktiv) { g.tempo = 0; this.bewegen(g, karte, dt, abstand); continue; }
 
       // Rückstoß nach einem Treffer
       if (g.rueckstoss.lengthSq() > 0.001) {
@@ -356,51 +270,66 @@ export class Action {
         g.rueckstoss.multiplyScalar(Math.max(0, 1 - dt * 8));
       }
       g.betaeubt = Math.max(0, g.betaeubt - dt);
-      let tempo = 0, richtung = null;
-      if (g.betaeubt <= 0) {
-        if (abstand < g.def.blick && aktiv && !zustand.kampfTipp) { this.kampfErklaeren(g); return; }
-        if (abstand < g.def.blick && this.unverwundbar <= 0) {
-          richtung = new THREE.Vector3(dx, 0, dz).normalize();
-          tempo = g.def.tempo;
-        } else {
-          // Herumstreifen
-          g.ruhe -= dt;
-          if (!g.ziel || g.ruhe < 0) {
-            g.ruhe = 1.5 + Math.random() * 3;
-            g.ziel = Math.random() < 0.4 ? null : new THREE.Vector3(gp.x + (Math.random() - 0.5) * 8, 0, gp.z + (Math.random() - 0.5) * 8);
-          }
-          if (g.ziel) {
-            richtung = new THREE.Vector3(g.ziel.x - gp.x, 0, g.ziel.z - gp.z);
-            if (richtung.length() < 0.4) g.ziel = null;
-            else { richtung.normalize(); tempo = g.def.tempo * 0.4; }
-          }
+      g.bemerkt = Math.max(0, g.bemerkt - dt);
+      let tempo = 0, richtung = null, drehen = 8;
+      const jagt = abstand < g.def.blick && this.unverwundbar <= 0;
+      g.seit += dt;
+      if (g.betaeubt > 0) g.modus = null;
+      else if (g.modus === "ausholen") {
+        richtung = new THREE.Vector3(dx, 0, dz).normalize(); drehen = 6;
+        if (g.seit >= AUSHOLEN) { g.modus = "sprung"; g.seit = 0; g.richtung.copy(richtung); ton("sprung"); }
+      } else if (g.modus === "sprung") {
+        richtung = g.richtung; tempo = SPRUNG_TEMPO; drehen = 0;
+        if (g.seit >= SPRINGEN) { g.modus = "verschnaufen"; g.seit = 0; tempo = 0; }
+      } else if (g.modus === "verschnaufen") {
+        if (g.seit >= VERSCHNAUFEN) g.modus = null;
+      } else if (abstand < g.def.blick && !zustand.kampfTipp) { this.kampfErklaeren(g); return; }
+      else if (jagt) {
+        richtung = new THREE.Vector3(dx, 0, dz).normalize();
+        tempo = g.def.tempo;
+        if (g.bemerkt <= 0) this.wortZeigen("❗", new THREE.Vector3(gp.x, gp.y + 1.25, gp.z), { symbol: true });
+        g.bemerkt = 5;
+        if (abstand < SPRUNG_AB && g.erscheinen >= 1) { g.modus = "ausholen"; g.seit = 0; tempo = 0; }
+      } else {
+        // Herumstreifen
+        g.ruhe -= dt;
+        if (!g.ziel || g.ruhe < 0) {
+          g.ruhe = 1.5 + Math.random() * 3;
+          g.ziel = Math.random() < 0.4 ? null : new THREE.Vector3(gp.x + (Math.random() - 0.5) * 8, 0, gp.z + (Math.random() - 0.5) * 8);
+        }
+        if (g.ziel) {
+          richtung = new THREE.Vector3(g.ziel.x - gp.x, 0, g.ziel.z - gp.z);
+          if (richtung.length() < 0.4) { g.ziel = null; richtung = null; }
+          else { richtung.normalize(); tempo = g.def.tempo * 0.4; drehen = 4; }
         }
       }
-      if (richtung && tempo) {
+      g.wut += ((jagt || g.modus ? 1 : 0) - g.wut) * Math.min(1, dt * 5);
+      g.tempo = g.modus === "sprung" ? 0 : tempo;
+      if (richtung) {
+        // Abstand zu anderen Gegnern halten, damit sie nicht ineinander stecken
+        const weg = g.modus === "sprung" || !tempo ? null : this.ausweichen(d.gegner, g);
         const schritt = tempo * dt;
-        const nx = gp.x + richtung.x * schritt, nz = gp.z + richtung.z * schritt;
-        if (!this.spiel.blockiertFuerTier(nx, nz)) gp.set(nx, gp.y, nz);
-        else if (!this.spiel.blockiertFuerTier(nx, gp.z)) gp.x = nx;
-        else if (!this.spiel.blockiertFuerTier(gp.x, nz)) gp.z = nz;
-        else g.ziel = null;
+        const nx = gp.x + richtung.x * schritt + (weg ? weg.x * dt : 0), nz = gp.z + richtung.z * schritt + (weg ? weg.z * dt : 0);
+        if (tempo) {
+          if (!this.spiel.blockiertFuerTier(nx, nz)) gp.set(nx, gp.y, nz);
+          else if (!this.spiel.blockiertFuerTier(nx, gp.z)) gp.x = nx;
+          else if (!this.spiel.blockiertFuerTier(gp.x, nz)) gp.z = nz;
+          else g.ziel = null;
+        }
         const ziel = Math.atan2(richtung.x, richtung.z);
-        g.gruppe.rotation.y += (((ziel - g.gruppe.rotation.y + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * Math.min(1, dt * 8);
+        g.gruppe.rotation.y += (((ziel - g.gruppe.rotation.y + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * Math.min(1, dt * drehen);
       }
-      // Bodenhöhe, Hüpfen, Fliegen, Beine
+      // Bodenhöhe: Fliegende schweben, beim Angriff stoßen sie herab
       const boden = karte.bau.boden?.(gp.x, gp.z) ?? 0;
-      const laeuft = tempo > 0;
-      let y = boden;
-      if (g.def.fliegt) y += 1.1 + Math.sin(g.phase * 2.2) * 0.25;
-      else if (g.def.huepfen && laeuft) y += Math.abs(Math.sin(g.phase * 9)) * 0.25;
+      const y = boden + (g.def.fliegt ? 1.1 + Math.sin(g.phase * 2.2) * 0.15 - (g.modus === "sprung" ? 0.55 : 0) + (g.modus === "ausholen" ? 0.25 : 0) : 0);
       gp.y += (y - gp.y) * Math.min(1, dt * 12);
-      g.beine.forEach((b, i) => {
-        if (g.def.fliegt) b.rotation.z = Math.sin(g.phase * 18) * 0.7 * (i ? 1 : -1);
-        else if (laeuft) b.rotation.x = Math.sin(g.phase * 14 + i * 1.7) * 0.6;
+      this.bewegen(g, karte, dt, abstand, {
+        anlauf: g.modus === "ausholen" ? Math.min(1, g.seit / (AUSHOLEN * 0.8)) : 0,
+        sprung: g.modus === "sprung" ? Math.min(1, Math.max(0.01, g.seit / SPRINGEN)) : 0,
       });
-      g.koerper.position.y = laeuft && !g.def.fliegt && !g.def.huepfen ? Math.abs(Math.sin(g.phase * 14)) * 0.03 : 0;
 
       // Berührt der Gegner die Spielfigur? Dann verliert man ein Herz.
-      if (abstand < 0.75 && this.unverwundbar <= 0 && g.betaeubt <= 0 && Math.abs(gp.y - p.y) < 1.6) this.getroffen(g);
+      if (abstand < 0.75 && this.unverwundbar <= 0 && g.betaeubt <= 0 && Math.abs(gp.y - p.y) < 1.6) { g.modus = null; this.getroffen(g); }
     }
 
     // Würfe (Zauber, Pfeile)
@@ -474,6 +403,25 @@ export class Action {
     if (this.knopf.hidden === zeigen) this.knopf.hidden = !zeigen;
   }
 
+
+  /** Modell eines Gegners bewegen; Staub, wenn er nach dem Sprung aufsetzt */
+  bewegen(g, karte, dt, abstand, { anlauf = 0, sprung = 0, tot = 0 } = {}) {
+    if (abstand > SICHTWEITE && !tot) return;
+    const ereignis = g.modell.takt(dt, { zeit: g.phase, tempo: g.tempo / g.def.groesse, wut: g.wut, treffer: g.treffer, anlauf, sprung, tot });
+    if (ereignis && abstand < 16 && g.def.staub) karte.effekte.staub(g.gruppe.position, 0.35, 9, g.def.staub, 0.4);
+  }
+
+  /** Schiebt einen Gegner von Nachbarn weg, die näher als einen Meter stehen. */
+  ausweichen(alle, g) {
+    const weg = new THREE.Vector3(), p = g.gruppe.position;
+    for (const n of alle) {
+      if (n === g || n.stirbt != null) continue;
+      const x = p.x - n.gruppe.position.x, z = p.z - n.gruppe.position.z, a = Math.hypot(x, z);
+      if (a < 1.1 && a > 0.01) { weg.x += (x / a) * (1.1 - a) * 4; weg.z += (z / a) * (1.1 - a) * 4; }
+    }
+    return weg;
+  }
+
   /** Beim ersten Gegner: kurz erklären, wie man kämpft. */
   async kampfErklaeren(g) {
     zustand.kampfTipp = true;
@@ -486,6 +434,7 @@ export class Action {
         el("p", {}, `In den Reichen von Eldoria laufen freche Wesen herum. Kommt dir eines zu nahe, verlierst du ein Herz.`),
         el("ul", {},
           el("li", {}, touch ? "Angreifen: Tippe auf den roten Schwertknopf oder auf den Gegner." : "Angreifen: Taste F, rechte Maustaste oder Klick auf den Gegner."),
+          el("li", {}, "Vor einem Angriff holt der Gegner kurz aus. Geh dann schnell zur Seite!"),
           el("li", {}, "Bei jedem Treffer fliegen Wörter heraus – lies sie!"),
           el("li", {}, "Besiegte Gegner lassen manchmal ❤️ Herzen oder Hilfsmittel (🧪 🪶 🔍) fallen. Lauf darüber, um sie einzusammeln."),
           el("li", {}, "Hilfsmittel helfen dir bei Aufgaben. Heiltrank: Taste H oder im Inventar."),
@@ -599,7 +548,8 @@ export class Action {
     if (g.stirbt != null) return;
     const schaden = stufeVon(zustand.xp).stufe >= 10 ? 2 : 1;
     g.lp -= schaden;
-    g.blitz = 0.12;
+    g.blitz = 0.09;
+    g.treffer = 1;
     g.betaeubt = 0.5;
     g.rueckstoss.copy(richtung).setY(0).normalize().multiplyScalar(6);
     const p = g.gruppe.position;
@@ -611,9 +561,9 @@ export class Action {
       return;
     }
     // Besiegt
-    g.stirbt = 0.4;
+    g.stirbt = STERBEN;
     ton("besiegt");
-    karte.effekte.aufloesen(new THREE.Vector3(p.x, p.y, p.z), 0.8, "#fff0c0");
+    karte.effekte.explosion(new THREE.Vector3(p.x, p.y + 0.4, p.z), "#fff0c0", 30, 2.6);
     this.wortZeigen(zufall([...g.def.ende, ...ALLE_ENDE]), new THREE.Vector3(p.x, p.y + 1.3, p.z), { blase: true });
     zustand.besiegt = (zustand.besiegt ?? 0) + 1;
     this.beuteFallen(new THREE.Vector3(p.x, p.y, p.z));
@@ -731,8 +681,8 @@ export class Action {
     const d = this.spiel.karte?.action;
     if (!d?.gegner.length) return null;
     const lebende = d.gegner.filter((g) => g.stirbt == null);
-    const t = raycaster.intersectObjects(lebende.map((g) => g.gruppe), true)[0];
+    const t = raycaster.intersectObjects(lebende.map((g) => g.modell.treffer), false)[0];
     if (!t) return null;
-    return lebende.find((g) => { let o = t.object; while (o) { if (o === g.gruppe) return true; o = o.parent; } return false; }) ?? null;
+    return lebende.find((g) => g.modell.treffer === t.object) ?? null;
   }
 }
