@@ -142,13 +142,13 @@
   <main>
     <div class="einleitung">
       <p>Eldoria läuft komplett im Browser. Es gibt keinen eigenen Server und keine fertige Spiel-Engine wie Unity. Die Welt besteht aus Programmcode, der mit der Bibliothek Three.js 3D-Grafik erzeugt. Programmiert hat das Claude Code, ein KI-Agent. Gesteuert haben zwei Lehrkräfte mit Prompts und Rückmeldungen.</p>
-      <p>Orthos ist im Dezember 2026 aus Eldoria entstanden: dasselbe technische Grundgerüst, aber eine Raumstation statt Fantasy-Reichen, für den Deutschunterricht an Berufskollegs und Gymnasien. Dort kamen neue Techniken dazu, etwa Modelle aus Blender und Oberflächen mit Relief. Steht bei einem Begriff „In Orthos“, zeigt das Beispiel, wie er dort vorkommt. Der Bereich „Befehle und Code“ enthält kurze Beispiele zum Abtippen und Ausprobieren.</p>
+      <p>Orthos ist im Dezember 2026 aus Eldoria entstanden: dasselbe technische Grundgerüst, aber eine Raumstation statt Fantasy-Reichen, für den Deutschunterricht an Berufskollegs und Gymnasien. Dort kamen neue Techniken dazu, etwa Figuren aus Blender, Oberflächen mit Relief und ein Training, das sich nach den eigenen Fehlern richtet. Steht bei einem Begriff „In Orthos“, zeigt das Beispiel, wie er dort vorkommt. Der Bereich „Befehle und Code“ enthält kurze Beispiele zum Abtippen und Ausprobieren.</p>
       <p class="hinweis">Tipp: Oben suchen oder einen Bereich wählen. Unterstrichene Begriffe unter „Siehe auch“ führen zu verwandten Einträgen. Jeder Eintrag hat einen eigenen Link, den man zum Beispiel im Kurs teilen kann.</p>
     </div>
     <div id="liste"></div>
     <p class="leer" id="nichts" hidden>Kein Begriff gefunden. Versuche ein anderes Wort oder wähle „Alle“.</p>
     <footer class="ende">
-      <p>Dieses Glossar hat Claude Code auf Wunsch von Herrn Batzke geschrieben, für den KI-Kurs und für alle, die verstehen wollen, wie Eldoria gebaut ist. Die Beispiele beziehen sich auf den Stand von Ende November 2026, die Einträge zu Orthos auf Mitte Dezember 2026.</p>
+      <p>Dieses Glossar hat Claude Code auf Wunsch von Herrn Batzke geschrieben, für den KI-Kurs und für alle, die verstehen wollen, wie Eldoria gebaut ist. Die Beispiele beziehen sich auf den Stand von Ende November 2026, die Einträge zu Orthos auf den 22. Dezember 2026.</p>
       <p>Die Chroniken von Eldoria · Idee und fachliche Leitung: Johannes Richter · Game Direction und ausführender Produzent: Alexander Batzke · Programmierung, Grafik, Questdesign, Texte: Claude Code</p>
       <p>Orthos · Idee, Game Direction und fachliche Leitung: Alexander Batzke · Programmierung, Grafik und Texte: Claude Code</p>
       <p>Eldoria: <a href="../">spielen</a> · <a href="../making-of/">Making-of</a> · <a href="https://github.com/lxbatz/dsd_spiel">Quellcode</a><br>
@@ -184,7 +184,8 @@ const E = [
   { id: "css", begriff: "CSS", auch: "Cascading Style Sheets", bereich: "web",
     text: "Sprache für das Aussehen einer Webseite: Farben, Schriften, Abstände, Layout. Mit sogenannten Media Queries passt CSS die Darstellung an die Bildschirmgröße an.",
     eldoria: "Die Fenster, Knöpfe und die Kopfleiste im Stil des Spiels sind CSS. Auf dem Handy werden zum Beispiel die Figur im Editor und die Knöpfe kleiner.",
-    siehe: ["html", "responsive"] },
+    orthos: "Auch die Hologramm-Fenster sind reines CSS: Eine Lichtlinie spannt sich zum Fenster auf, dann erscheint der Text.",
+    siehe: ["html", "responsive", "css-animation"] },
   { id: "javascript", begriff: "JavaScript", auch: "JS", bereich: "web",
     text: "Die Programmiersprache des Browsers. Mit JavaScript reagiert eine Seite auf Klicks und Tasten, rechnet, speichert und verändert, was man sieht. Trotz des Namens hat JavaScript mit der Sprache Java fast nichts zu tun.",
     eldoria: "Das gesamte Spiel ist in JavaScript geschrieben: Steuerung, Aufgaben, Kämpfe, Spielstand und die 3D-Welt. Es sind rund 25 000 Zeilen.",
@@ -209,10 +210,11 @@ const E = [
   { id: "responsive", begriff: "Responsive Design", bereich: "web",
     text: "Eine Webseite passt sich an verschiedene Bildschirme an, vom Handy bis zum großen Monitor. Elemente werden umgebrochen, kleiner oder anders angeordnet.",
     eldoria: "Auf dem Handy erscheinen ein Joystick und runde Knöpfe zum Sprechen und Angreifen, am PC gelten Tastatur und Maus.",
-    siehe: ["css", "touch"] },
+    siehe: ["css", "touch", "viewport"] },
   { id: "touch", begriff: "Touch-Steuerung", bereich: "web",
     text: "Bedienung mit dem Finger auf Handy oder Tablet. Statt Tasten gibt es Wischgesten, Tippen und eingeblendete Knöpfe wie einen virtuellen Joystick.",
-    eldoria: "Laufen mit dem Joystick links, Kamera drehen durch Wischen, mit zwei Fingern zoomen. Seit dem 7. November ist das Spiel auf Handy und Tablet spielbar.",
+    eldoria: "Laufen mit dem Joystick links, Kamera drehen durch Wischen, mit zwei Fingern zoomen. Seit dem 7. November ist das Spiel auf Handy und Tablet spielbar. Seit dem 21. Dezember gibt es auch Knöpfe zum Springen und Sprinten.",
+    orthos: "Der Sprint-Knopf rastet ein und leuchtet, bis man ihn wieder antippt. Sonst bräuchte man zum Laufen, Sprinten und Springen drei Finger.",
     siehe: ["responsive"] },
   { id: "localstorage", begriff: "localStorage", auch: "Browserspeicher", bereich: "web",
     text: "Ein kleiner Speicher im Browser, in dem eine Webseite Daten ablegen kann. Die Daten bleiben nach dem Schließen erhalten, aber nur auf diesem Gerät und in diesem Browser.",
@@ -256,12 +258,13 @@ const E = [
   { id: "mesh", begriff: "Mesh, Geometrie, Material", bereich: "grafik",
     text: "Ein Mesh ist ein sichtbarer 3D-Körper. Er besteht aus einer Geometrie (der Form aus Dreiecken) und einem Material (Farbe, Glanz, Textur). Aus vielen Meshes setzt sich eine Figur oder ein Haus zusammen.",
     eldoria: "Die Figuren bestehen aus Grundkörpern wie Kugeln, Zylindern und gedrehten Profilen. Es gibt keine Modelle aus einem Modellierprogramm.",
-    orthos: "Körper und viele Objekte kommen aus Blender. Kopf, Gesicht und Frisur der Figuren baut weiterhin das Spiel.",
-    siehe: ["polygon", "lathe", "textur", "blender", "rigging"] },
+    orthos: "Figuren und viele Objekte kommen aus Blender. Seit dem 22. Dezember gilt das auch für Köpfe, Frisuren und Kleidung. Nur die beweglichen Augen baut das Spiel selbst.",
+    siehe: ["polygon", "lathe", "textur", "blender", "rigging", "mesh-ausduennen"] },
   { id: "polygon", begriff: "Polygon, Dreieck, Vertex", auch: "Vertices, Eckpunkt", bereich: "grafik",
     text: "3D-Formen bestehen aus vielen kleinen Flächen, meist Dreiecken (Polygonen). Ihre Eckpunkte heißen Vertices. Je mehr Dreiecke, desto runder sieht etwas aus und desto mehr muss die Grafikkarte rechnen.",
     eldoria: "Die Leistungsmessung zählt, wie viele Dreiecke in einem Reich höchstens gezeichnet werden, in Aurelia zum Beispiel rund 300 000.",
-    siehe: ["low-poly", "vertexfarben", "lod"] },
+    orthos: "Der Baukasten für alle Figuren, also Köpfe, Frisuren, Bärte und Kleidung, enthält zusammen rund 166 000 Dreiecke. Jede Figur nimmt sich daraus nur die Teile, die sie braucht.",
+    siehe: ["low-poly", "vertexfarben", "lod", "mesh-ausduennen"] },
   { id: "low-poly", begriff: "Low Poly", bereich: "grafik",
     text: "Ein Grafikstil mit wenigen, deutlich sichtbaren Flächen. Er sieht klar und freundlich aus und ist schnell zu berechnen. Viele Indie-Spiele nutzen ihn bewusst.",
     eldoria: "Die Berge, Felsen und Bäume sind kantig im Low-Poly-Stil. Die Figuren sind dagegen runder gebaut.",
@@ -312,7 +315,8 @@ const E = [
   { id: "draw-call", begriff: "Draw Call", auch: "Zeichenaufruf", bereich: "grafik",
     text: "Ein einzelner Auftrag an die Grafikkarte: „Zeichne dieses Objekt mit diesem Material.“ Viele hundert Aufrufe pro Bild können ein Spiel bremsen, auch wenn jedes Objekt klein ist.",
     eldoria: "Die Leistungsmessung im Lehrerzimmer zeigt die Zeichenaufrufe je Reich. So sieht man, wo zusammengefasst werden sollte.",
-    siehe: ["instancing", "performance"] },
+    orthos: "Eine Figur brauchte früher rund 37 Zeichenaufrufe. Seit ihre Teile zu drei Körpern verbunden sind (Hülle, Haare, Leuchtteile), sind es noch etwa 5.",
+    siehe: ["instancing", "performance", "batching"] },
   { id: "frustum-culling", begriff: "Frustum Culling", bereich: "grafik",
     text: "Das Sichtfeld der Kamera hat die Form eines abgeschnittenen Pyramidenstumpfs (Frustum). Alles, was ganz außerhalb liegt, etwa hinter der Kamera, wird gar nicht erst gezeichnet. Three.js macht das automatisch für jedes Objekt.",
     eldoria: "Die Frage, ob man das Spiel so schneller machen kann, führte zur Leistungsmessung. Frustum Culling ist schon eingebaut, es hilft aber nicht bei sehr großen zusammengefassten Objekten.",
@@ -358,8 +362,8 @@ const E = [
   { id: "performance", begriff: "Performance", auch: "Leistung, Optimierung", bereich: "grafik",
     text: "Wie schnell und flüssig ein Programm läuft. Optimieren heißt, die teuersten Stellen zu finden und zu verbessern. Dafür misst man zuerst, statt zu raten.",
     eldoria: "Seit Ende November misst das Spiel die Bildrate je Reich und Gerät. Erst danach soll gezielt optimiert werden.",
-    orthos: "Im Intro wurde das Spiel plötzlich sehr langsam. Die Höhenkarte von Organon wurde Linie für Linie weichgezeichnet. Seit nur noch einmal am Ende weichgezeichnet wird, dauert der Schritt im Testbrowser 7 statt 26 Sekunden.",
-    siehe: ["fps", "draw-call", "lod", "frustum-culling"] },
+    orthos: "Im Intro wurde das Spiel plötzlich sehr langsam. Die Höhenkarte von Organon wurde Linie für Linie weichgezeichnet. Seit nur noch einmal am Ende weichgezeichnet wird, dauert der Schritt im Testbrowser 7 statt 26 Sekunden. Bei den neuen Figuren half es, Teile zusammenzufassen: mehr Details, aber weniger Zeichenaufrufe.",
+    siehe: ["fps", "draw-call", "lod", "frustum-culling", "batching", "grafikspeicher"] },
   { id: "pixel-art", begriff: "Pixel Art", bereich: "grafik",
     text: "Grafik, bei der jeder einzelne Pixel bewusst gesetzt ist, wie in Spielen der 80er- und 90er-Jahre. Heute ist das ein beliebter Stil.",
     eldoria: "Die Porträts in den Gesprächen, die Credits-Avatare und das Teams-Icon sind Pixel Art. Das Spiel malt sie per Programm Pixel für Pixel.",
@@ -393,15 +397,17 @@ const E = [
   { id: "playtest", begriff: "Playtest", auch: "Durchspielen", bereich: "spiel",
     text: "Menschen spielen das Spiel und man beobachtet, wo sie hängen bleiben, was Spaß macht und was nicht. Kein automatischer Test kann das ersetzen.",
     eldoria: "Herr Batzke hat jede größere Stufe selbst durchgespielt. Viele Verbesserungen kamen aus seinen Notizen, zum Beispiel ein Loch in der obersten Treppenstufe.",
-    siehe: ["beta-test", "bug"] },
+    siehe: ["beta-test", "bug", "geraeteemulation"] },
   { id: "beta-test", begriff: "Beta-Test", bereich: "spiel",
     text: "Ein Test mit echten Spielerinnen und Spielern, bevor ein Spiel fertig ist. „Alpha“ ist die frühe, interne Phase, „Beta“ die Phase, in der schon Außenstehende spielen.",
     eldoria: "Am 27. November haben 20 Lernende an den Schul-PCs gespielt und einen Fragebogen ausgefüllt. Daraus entstanden Kämpfe, Figurengestaltung und mehr.",
-    siehe: ["playtest", "feedback"] },
+    orthos: "Am 18. und 21. Dezember haben zwei Klassen Orthos gespielt, auch auf iPhones und iPads. Die erste fand fünf Fehler, die kein automatischer Test gezeigt hatte. Die zweite wünschte sich, springen zu können.",
+    siehe: ["playtest", "feedback", "geraeteemulation"] },
   { id: "feedback", begriff: "Feedback", auch: "Rückmeldung", bereich: "spiel",
     text: "Im Spieldesign hat das Wort zwei Bedeutungen: die Rückmeldung von Testern an die Entwickler und die Rückmeldung des Spiels an die Spielenden, etwa ein Ton, eine Farbe oder eine Meldung nach einer Aktion.",
     eldoria: "Richtige Antworten klingen hell, falsche dumpf. Bei Treffern fliegen Comic-Wörter. Schreibaufgaben bekommen Rückmeldung nach den Kriterien der DSD-Handreichung.",
-    siehe: ["beta-test", "soundeffekte"] },
+    orthos: "Der Rahmen eines Fensters blitzt bei einer richtigen Antwort anders auf als bei einer falschen. Und aus Rückmeldungen zweier Klassen entstanden viele Änderungen, vom iPhone-Fenster bis zum Springen.",
+    siehe: ["beta-test", "soundeffekte", "game-feel"] },
   { id: "bug", begriff: "Bug und Fehlerbehebung", auch: "Fix, Debugging", bereich: "spiel",
     text: "Ein Bug ist ein Fehler im Programm. Debugging ist die Suche nach der Ursache, ein Fix die Korrektur. Schwer sind Fehler, die nur selten und unter bestimmten Umständen auftreten.",
     eldoria: "Ein Beispiel: Wer in der letzten Sekunde vor einem Game Over noch etwas ansprach, konnte danach nichts mehr tun. Das Spiel blieb „beschäftigt“. Die Ursache wurde mit einem nachgestellten Test gefunden.",
@@ -417,17 +423,17 @@ const E = [
   { id: "npc", begriff: "NPC", auch: "Non-Player Character, Nicht-Spieler-Figur", bereich: "spiel",
     text: "Figuren, die nicht von Spielenden gesteuert werden: Händler, Mentoren, Dorfbewohner. Sie geben Aufgaben, erzählen die Geschichte oder helfen.",
     eldoria: "Wilma, Borin, Nerea oder Lyra sind NPCs. Jeder hat ein Pixel-Porträt und eigene Gespräche.",
-    orthos: "KASI, die Roboterkatze, streift frei über die Station und weicht Hindernissen aus. Spricht man sie an, piepst sie Fachbegriffe aus der Grammatik.",
-    siehe: ["quest", "world-building"] },
+    orthos: "20 Figuren leben auf der Station und den Planeten. Jede hat ein eigenes Gesicht, eine eigene Haltung und Kleidung, die zum Beruf passt. KASI, die Roboterkatze, streift frei über die Station. Spricht man sie an, piepst sie Fachbegriffe aus der Grammatik.",
+    siehe: ["quest", "world-building", "charakterdesign"] },
   { id: "quest", begriff: "Quest", auch: "Haupt- und Nebenquest", bereich: "spiel",
     text: "Eine Aufgabe im Spiel mit Ziel und Belohnung. Hauptquests treiben die Geschichte voran, Nebenquests sind freiwillig und erweitern die Welt.",
     eldoria: "Jede Quest ist eine Übung nach dem Muster einer DSD-Prüfungsaufgabe. Über der Aufgabe steht, zu welchem Prüfungsteil sie gehört.",
-    siehe: ["npc", "boss", "xp"] },
+    siehe: ["npc", "boss", "xp", "offenes-spieldesign"] },
   { id: "boss", begriff: "Bosskampf", auch: "Endgegner", bereich: "spiel",
     text: "Ein besonders starker Gegner am Ende eines Abschnitts. Bosskämpfe sind Höhepunkte und prüfen, ob man gelernt hat, was der Abschnitt vermitteln wollte.",
     eldoria: "Jedes Reich endet mit einem Wächter, zum Beispiel dem Drachenrichter oder dem Eistroll. Man besiegt sie, indem man Fragen zum Reich richtig beantwortet. Im Beta-Test waren sie am beliebtesten.",
     orthos: "Falsch beantwortete Fragen wandern ans Ende und kommen im selben Kampf noch einmal.",
-    siehe: ["quest", "game-over"] },
+    siehe: ["quest", "game-over", "telegraphing"] },
   { id: "xp", begriff: "Erfahrungspunkte und Stufen", auch: "XP, Level, Leveling", bereich: "spiel",
     text: "Für erledigte Aufgaben gibt es Punkte. Ab einer bestimmten Zahl steigt man eine Stufe auf und wird stärker. Das zeigt Fortschritt und motiviert.",
     eldoria: "Wer im ersten Versuch richtig antwortet, bekommt volle XP, mit jedem Fehlversuch weniger. Bei jeder neuen Stufe gibt es ein Geschenk, manchmal ein Herz mehr.",
@@ -464,11 +470,12 @@ const E = [
   { id: "lehrerzimmer", begriff: "Dashboard", auch: "Lehrerzimmer", bereich: "spiel",
     text: "Eine Übersichtsseite mit Zahlen und Diagrammen, die Daten auf einen Blick zeigt.",
     eldoria: "Im Lehrerzimmer liest die Lehrkraft die Spielstände der Klasse ein und sieht Fortschritt, schwierige Aufgaben, eigene Texte und wie flüssig das Spiel läuft. Alles bleibt dabei im Browser.",
-    siehe: ["spielstand", "datenschutz"] },
+    siehe: ["spielstand", "datenschutz", "adaptives-ueben"] },
   { id: "stil", begriff: "Art Direction", auch: "Grafikstil", bereich: "spiel",
     text: "Die künstlerische Leitlinie eines Spiels: Welcher Stil, welche Farben, welche Stimmung? Ein einheitlicher Stil wirkt oft stärker als möglichst echte Grafik.",
     eldoria: "Die Mischung aus 3D-Welt mit runden Figuren und Pixel-Porträts in Gesprächen wurde am 7. November festgelegt.",
-    siehe: ["low-poly", "pixel-art"] },
+    orthos: "In Orthogon ist alles rechtwinklig. Als der Endgegner Obliquus ein detailreiches Gesicht mit runden Formen bekam, passte er nicht mehr in seine Welt. Er bekam seine alte Gestalt aus Würfeln zurück.",
+    siehe: ["low-poly", "pixel-art", "charakterdesign"] },
 
   // ---------- Ton ----------
   { id: "web-audio", begriff: "Web Audio API", bereich: "ton",
@@ -557,13 +564,13 @@ const E = [
     text: "Ein Werkzeug, das einen Browser per Programm steuert: Seiten öffnen, klicken, tippen, Bildschirmfotos machen. Der Browser läuft dabei oft unsichtbar („headless“). So lassen sich Abläufe automatisch und immer gleich testen.",
     eldoria: "Vor jedem Commit spielt ein Playwright-Skript die neuen Stellen durch: Sprungpunkt setzen, Figuren ansprechen, Aufgaben lösen, Fotos machen. Das steht so in den Arbeitsregeln.",
     orthos: "Die Tests spielen ganze Welten bis zum Endgegner durch. Ein eigenes Skript macht in jedem Bosskampf absichtlich Fehler und prüft, ob die Fragen wiederkommen.",
-    siehe: ["software-rendering", "bug", "node", "befehl-playwright"] },
+    siehe: ["software-rendering", "bug", "node", "befehl-playwright", "geraeteemulation"] },
 
   // ---------- KI ----------
   { id: "llm", begriff: "Großes Sprachmodell", auch: "LLM, Large Language Model", bereich: "ki",
     text: "Ein KI-Modell, das mit sehr vielen Texten trainiert wurde und daraus gelernt hat, Sprache und auch Programmcode zu verstehen und zu erzeugen. Es sagt Wort für Wort vorher, was als Nächstes passt. Claude ist ein solches Modell.",
     eldoria: "Alle Aufgaben, Geschichten und der Programmcode von Eldoria wurden von einem Sprachmodell geschrieben, gesteuert und geprüft von Lehrkräften.",
-    siehe: ["claude-code", "token", "halluzination"] },
+    siehe: ["claude-code", "token", "halluzination", "wissensstand"] },
   { id: "claude-code", begriff: "Claude Code", bereich: "ki",
     text: "Ein KI-Agent von Anthropic, der Software entwickelt. Er liest und schreibt Dateien, führt Befehle im Terminal aus, testet und speichert Änderungen mit Git. Man gibt ihm Aufträge in normaler Sprache.",
     eldoria: "Claude Code hat Programmierung, Grafik, Questdesign und Texte übernommen. Die Richtung kam von Herrn Richter und Herrn Batzke.",
@@ -580,7 +587,7 @@ const E = [
   { id: "claude-md", begriff: "CLAUDE.md", auch: "Arbeitsregeln, Systemanweisungen", bereich: "ki",
     text: "Eine Datei im Repository, die Claude Code bei jeder Sitzung liest. Dort stehen dauerhafte Regeln für das Projekt. So muss man Wichtiges nicht jedes Mal neu sagen.",
     eldoria: "Die Regeln lauten zum Beispiel: Vor neuen Aufgaben die Prüfungsformate lesen, keine Originaltexte aus Prüfungsunterlagen, vor jedem Commit testen, nur noch die 3D-Version weiterentwickeln.",
-    orthos: "Die Regeln von Orthos verlangen zum Beispiel: nur Begriffe aus der Science-Fiction, zu jeder Aufgabe eine Regel aus dem Fehlerkatalog und eine Erklärung mit Probe.",
+    orthos: "Die Regeln von Orthos verlangen zum Beispiel: nur Begriffe aus der Science-Fiction, zu jeder Aufgabe eine Regel aus dem Fehlerkatalog und eine Erklärung mit Probe, in Orthogon nur rechte Winkel. Die letzte Regel kam dazu, nachdem sie einmal gebrochen worden war.",
     siehe: ["prompt", "markdown", "kontextfenster"] },
   { id: "token", begriff: "Token", bereich: "ki",
     text: "Die kleinsten Einheiten, in denen ein Sprachmodell Text verarbeitet, meist Wortteile. „Spieleentwicklung“ sind mehrere Token. Rechenzeit, Kosten und Grenzen werden in Token gemessen.",
@@ -597,7 +604,8 @@ const E = [
   { id: "halluzination", begriff: "Halluzination", bereich: "ki",
     text: "Eine KI behauptet etwas überzeugend, das nicht stimmt, etwa eine erfundene Quelle oder eine falsche Tatsache. Deshalb muss man Ergebnisse prüfen, besonders bei Fakten.",
     eldoria: "Vermutungen werden ausdrücklich als Vermutung bezeichnet, etwa „Ich vermute, dass die Schul-PCs schwach sind, habe es aber nicht überprüft“. Daraus entstand die Leistungsmessung.",
-    siehe: ["llm", "playtest"] },
+    orthos: "Die Regelkarte zum Komma bei Infinitivgruppen war veraltet, klang aber überzeugend. Der Fehler fiel erst bei einer zweiten Durchsicht auf. Seitdem gilt: Regeln im amtlichen Regelwerk nachschlagen, nicht aus dem Gedächtnis schreiben.",
+    siehe: ["llm", "playtest", "wissensstand"] },
   { id: "artefakt", begriff: "Artefakt", bereich: "ki",
     text: "Bei Claude eine Webseite oder ein Programm, das die KI erstellt und direkt im Browser anzeigt und teilt, ohne dass man selbst etwas einrichten muss.",
     eldoria: "Während der Entwicklung liefen Spiel und Lehrerzimmer als private Artefakte bei Claude. Für die Klasse kam dann GitHub Pages dazu.",
@@ -671,23 +679,23 @@ const E = [
     siehe: ["uv", "normal-map", "blender"] },
   { id: "ao", begriff: "Umgebungsverschattung", auch: "Ambient Occlusion, Backen", bereich: "grafik",
     text: "In Ecken, Fugen und Spalten kommt weniger Licht an, darum wirken sie dunkler. Die Berechnung ist aufwendig. Oft rechnet man sie deshalb einmal vorher aus und speichert das Ergebnis im Modell. Das nennt man Backen (Baking).",
-    orthos: "Bei den Objekten aus Blender sind die Schatten in den Ecken in die Vertexfarben gebacken. Im Spiel reicht dann ein einfaches Material ohne Textur.",
+    orthos: "Bei Objekten und Figuren aus Blender sind die Schatten in Ecken und Falten in jeden Eckpunkt gebacken. Im Spiel reicht dann ein einfaches Material.",
     siehe: ["blender", "vertexfarben", "licht"] },
   { id: "rigging", begriff: "Skelett und Rigging", auch: "Knochen, Bones, Skinning, Gewichte", bereich: "grafik",
     text: "Damit sich eine Figur biegen kann, bekommt sie ein unsichtbares Skelett aus Knochen. Für jeden Eckpunkt der Körperhülle ist festgelegt, wie stark er welchem Knochen folgt (Gewichtung). Bewegt sich ein Knochen, biegt sich die Hülle mit. Das Einrichten nennt man Rigging.",
     eldoria: "Die Figuren bestehen aus einzelnen Teilen, die als Gruppen bewegt werden. Ein Skelett mit Hülle gibt es nicht.",
-    orthos: "Die 20 Figuren der Spielwelt haben seit dem 13. Dezember eine durchgehende Körperhülle aus Blender. Die Gewichte hat Blender automatisch berechnet. Die Roboterkatze KASI hat 24 Knochen.",
+    orthos: "Jede Figur besteht aus einer Hülle, die an den Gelenken weich mitgeht. Wie stark ein Eckpunkt welchem Knochen folgt, legt das Blender-Skript fest. War der Übergang an der Schulter zu schmal, stand die Jacke bei verschränkten Armen als spitze Ecke ab. Die Roboterkatze KASI hat 24 Knochen.",
     siehe: ["blender", "idle", "mesh"] },
   { id: "idle", begriff: "Ruheanimation", auch: "Idle-Animation", bereich: "grafik",
     text: "Kleine Bewegungen einer Figur, die gerade nichts tut: atmen, das Gewicht verlagern, sich umsehen. Ohne sie wirken Figuren wie Statuen.",
-    orthos: "Die Figuren atmen und machen ab und zu eine Geste, die zu ihrem Beruf passt, etwa auf die Uhr sehen, die Arme verschränken oder ins Funkgerät sprechen.",
+    orthos: "Die Figuren atmen, blinzeln und machen ab und zu eine Geste, die zu ihrem Beruf passt, etwa auf die Uhr sehen oder ins Funkgerät sprechen. Im Gespräch sehen sie die Spielfigur an, und ihr Mund bewegt sich.",
     siehe: ["rigging", "npc", "immersion"] },
   { id: "interpolation", begriff: "Interpolation und Easing", auch: "Lerp, Smoothstep, Kamerafahrt", bereich: "grafik",
     text: "Lerp (lineare Interpolation) berechnet einen Wert zwischen Start und Ziel: Bei 0 ist man am Start, bei 1 am Ziel, bei 0,5 genau in der Mitte. Easing macht Bewegungen weich, also langsam anfahren und langsam abbremsen. Eine typische Kurve dafür heißt Smoothstep.",
     orthos: "Alle Kamerafahrten in den Zwischensequenzen nutzen das. Im Spiel folgt die Kamera der Figur, indem sie in jedem Bild ein Stück näher rückt. Wie groß dieses Stück ist, hängt von der vergangenen Zeit ab. So bewegt sie sich auf schnellen und langsamen Geräten gleich.",
     befehl: `const glatt = (t) => t * t * (3 - 2 * t);           // Smoothstep: 0 … 1, weich
 kamera.position.lerp(ziel, 1 - Math.exp(-dt * 3.5));  // jedes Bild ein Stück näher`,
-    siehe: ["cutscene", "game-loop", "third-person"] },
+    siehe: ["cutscene", "game-loop", "third-person", "game-feel"] },
   { id: "himmel", begriff: "Skybox und Himmelskuppel", auch: "Skydome", bereich: "grafik",
     text: "Der Himmel in einem 3D-Spiel ist meist eine riesige Kugel oder ein Würfel um die ganze Welt. Auf die Innenseite ist der Himmel gemalt. Weil man von innen hinsieht, zeichnet man nur die Rückseiten der Flächen (in Three.js <code>BackSide</code>).",
     eldoria: "Der Himmel ist eine große Kugel mit einem Shader, der den Farbverlauf berechnet.",
@@ -702,9 +710,9 @@ kamera.position.lerp(ziel, 1 - Math.exp(-dt * 3.5));  // jedes Bild ein Stück n
   { id: "blender", begriff: "Blender", bereich: "werkzeug",
     text: "Ein freies 3D-Programm zum Modellieren, Animieren und Rendern, das auch für Filme und Spiele benutzt wird. Man kann es mit der Maus bedienen oder vollständig mit Python-Skripten steuern.",
     eldoria: "In Eldoria gibt es kein Blender. Alle Figuren und Gebäude sind direkt im Code aus Grundkörpern gebaut.",
-    orthos: "Claude Code bedient Blender ohne Bildschirm. Die Skripte liegen im Ordner <code>tools/blender/</code>. Sie bauen Körperhüllen, Kisten, Konsolen, das Shuttle und die Roboterkatze KASI und speichern das Ergebnis als JavaScript-Datei, die das Spiel direkt lädt. Die Idee kam aus Herrn Batzkes Projekt Flurfunk, samt Notizen, welche Fehler man vermeiden sollte.",
-    befehl: `python3 tools/blender/koerper.py -- export src/grafik3d/koerper_daten.js`,
-    siehe: ["python", "paketverwaltung", "rigging", "ao"] },
+    orthos: "Claude Code bedient Blender ohne Bildschirm. Die Skripte liegen im Ordner <code>tools/blender/</code>. Sie bauen alle Figuren mit Köpfen, Frisuren und Kleidung, dazu Kisten, Konsolen, das Shuttle und die Roboterkatze KASI. Das Ergebnis ist eine JavaScript-Datei, die das Spiel direkt lädt. Die Idee kam aus Herrn Batzkes Projekt Flurfunk, samt Notizen, welche Fehler man vermeiden sollte.",
+    befehl: `python3 tools/blender/figuren.py -- export src/grafik3d/figuren_daten.js`,
+    siehe: ["python", "paketverwaltung", "rigging", "ao", "abstandsfeld", "mesh-ausduennen"] },
   { id: "python", begriff: "Python", bereich: "werkzeug",
     text: "Eine Programmiersprache, die als besonders gut lesbar gilt. Sie wird viel für Datenauswertung, KI und Automatisierung benutzt und dient in Programmen wie Blender als Skriptsprache. Die Einrückung gehört bei Python zur Grammatik: Sie zeigt, welche Zeilen zusammengehören.",
     eldoria: "Für die Tests startet Python einen lokalen Server. Claude Code schreibt außerdem kleine Python-Skripte, etwa um eine Stelle in einer großen Datei sicher zu ersetzen.",
@@ -758,6 +766,114 @@ npm install playwright   # Playwright für Node.js`,
     orthos: "Ein Test der Sprungcodes schlug einmal fehl, weil die Testseite über unverschlüsseltes HTTP lief. Der Browser bot dort keine Hash-Funktion an. Mit HTTPS klappte es.",
     siehe: ["hash", "mikrofon", "playwright"] },
 
+  // ---------- Neu seit den Klassentests (18. bis 22. Dezember) ----------
+  { id: "viewport", begriff: "Viewport", auch: "sichtbarer Bereich, 100vh, Safe Area", bereich: "web",
+    text: "Der Teil einer Webseite, den man gerade sieht. Auf dem Handy ist er kleiner als der Bildschirm, weil Adressleiste, Kamerakerbe und Home-Leiste Platz brauchen. Die CSS-Einheit <code>100vh</code> zählt auf dem iPhone den Bereich unter der Adressleiste mit. Neuere Einheiten wie <code>100dvh</code> richten sich nach dem, was wirklich zu sehen ist. Mit <code>env(safe-area-inset-bottom)</code> hält man Abstand zur Home-Leiste.",
+    eldoria: "Der Heldenpass hatte denselben Fehler wie Orthos und wurde am selben Tag repariert.",
+    orthos: "Im ersten Klassentest konnte man auf dem iPhone keine Figur erstellen: Der Knopf „Crewausweis ausstellen“ lag unter der Adressleiste.",
+    siehe: ["responsive", "css", "geraeteemulation"] },
+  { id: "css-animation", begriff: "CSS-Animation", auch: "Keyframes, Transition", bereich: "web",
+    text: "Bewegung, die der Browser allein aus Stilregeln berechnet. Mit <code>@keyframes</code> legt man fest, wie ein Element am Anfang, in der Mitte und am Ende aussieht. Die Schritte dazwischen füllt der Browser.",
+    orthos: "So spannen sich die Funkfenster aus einer Lichtlinie auf. Die Wörter im Gespräch erscheinen nacheinander, ein Klick zeigt sofort den ganzen Text.",
+    befehl: `@keyframes aufspannen {
+  0%   { transform: scale(0.1, 0.01); }   /* ein Punkt aus Licht */
+  40%  { transform: scale(1, 0.01); }     /* wird zur Linie */
+  100% { transform: scale(1, 1); }        /* und zum Fenster */
+}
+.fenster { animation: aufspannen 0.4s ease-out; }`,
+    siehe: ["css", "interpolation", "barrierefreiheit"] },
+  { id: "barrierefreiheit", begriff: "Barrierefreiheit", auch: "Accessibility, a11y, Bewegung reduzieren", bereich: "web",
+    text: "Eine Seite so bauen, dass möglichst alle sie benutzen können: mit gut lesbarer Schrift, starken Kontrasten, Bedienung per Tastatur und ohne Zwang zu Bewegung. Manchen Menschen wird von Animationen schwindelig. Im Betriebssystem können sie „Bewegung reduzieren“ einschalten, und eine Webseite kann das abfragen.",
+    eldoria: "Die Schrift Atkinson Hyperlegible wurde für Menschen mit Sehbehinderung entworfen: Ähnliche Zeichen wie I, l und 1 sind gut zu unterscheiden.",
+    orthos: "Wer „Bewegung reduzieren“ eingestellt hat, sieht die Hologramm-Fenster ohne Animation. Im Menü lässt sie sich auch von Hand abschalten.",
+    befehl: `@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}`,
+    siehe: ["css-animation", "responsive"] },
+
+  { id: "abstandsfeld", begriff: "Abstandsfeld", auch: "Signed Distance Field, SDF, Modellieren mit Formeln", bereich: "grafik",
+    text: "Eine Formel, die für jeden Punkt im Raum sagt, wie weit er von einer Form entfernt ist: außen positiv, innen negativ, genau auf der Oberfläche null. Der Vorteil: Zwei Formen lassen sich mit einer kleinen Rechnung weich verschmelzen, als würde man Knete zusammendrücken. Am Ende sucht ein Programm alle Stellen mit dem Wert null und macht daraus ein Netz aus Dreiecken.",
+    orthos: "So sind die Köpfe, Frisuren und Jacken der Crew entstanden. Eine Nase ist eine Handvoll verschmolzener Kugeln und Kegel, eine Frisur ein Bündel dicker Strähnen. Weil alles Formeln sind, kann eine KI die Figuren als Text schreiben und ändern.",
+    befehl: `def kugel(p, mitte, radius):              # Abstand vom Punkt p zur Kugel
+    return np.linalg.norm(p - mitte, axis=1) - radius
+
+def weich(a, b, k):                       # zwei Formen weich verschmelzen
+    h = np.maximum(k - np.abs(a - b), 0) / k
+    return np.minimum(a, b) - h * h * k / 4
+
+gesicht = weich(kugel(p, kopf, 0.30), kugel(p, nase, 0.04), 0.05)`,
+    siehe: ["mesh-ausduennen", "blender", "python", "polygon"] },
+  { id: "mesh-ausduennen", begriff: "Netz ausdünnen", auch: "Decimate, Retopologie, Polygonreduktion", bereich: "grafik",
+    text: "Ein Modell mit sehr vielen Dreiecken wird vereinfacht, ohne dass man es sieht. An glatten Stellen reichen wenige große Dreiecke, an Kanten und Falten bleiben viele kleine. In Blender macht das der Modifier „Decimate“.",
+    orthos: "Aus den Formeln für die Figuren entsteht zuerst ein sehr feines Netz. Blender dünnt es stark aus. Damit die Wangen trotzdem rund wirken, kommt die Richtung des Lichts weiter aus der ursprünglichen Form.",
+    siehe: ["polygon", "abstandsfeld", "lod", "normal-map"] },
+  { id: "batching", begriff: "Batching", auch: "Geometrien zusammenfassen", bereich: "grafik",
+    text: "Viele kleine Teile werden zu einem großen Körper verbunden, damit die Grafikkarte nur einen Auftrag statt vieler bekommt. Anders als beim Instancing dürfen die Teile verschieden aussehen. Bedingung ist, dass sie dasselbe Material benutzen.",
+    eldoria: "Mauern, Zäune und Felsen mit demselben Material werden beim Aufbau eines Reiches zusammengefasst. Was sich bewegt oder verändert, bleibt einzeln.",
+    orthos: "Kopf, Körper, Jacke, Gürtel und Stiefel einer Figur sind im Spiel ein einziges Mesh. Deshalb sind die neuen Figuren detailreicher und belasten die Grafikkarte trotzdem mit weniger Aufträgen als die alten.",
+    siehe: ["draw-call", "instancing", "vertexfarben", "performance"] },
+  { id: "grafikspeicher", begriff: "Grafikspeicher und Speicherleck", auch: "VRAM, Memory Leak, dispose", bereich: "grafik",
+    text: "Texturen und Formen belegen Speicher auf der Grafikkarte. Bei Tablets und Handys teilt sich die Grafik den Speicher mit allen anderen Programmen. Ist er voll, schließt der Browser die Seite einfach. Ein Speicherleck entsteht, wenn ein Programm etwas nicht mehr braucht, aber auch nicht freigibt. In Three.js muss man das mit <code>dispose()</code> selbst tun.",
+    orthos: "Ein iPad der 9. Generation stürzte alle paar Minuten ab. Ein Leck fand sich nicht, aber alle besuchten Welten blieben geladen. Seit nur noch die aktuelle Welt und die Station im Speicher bleiben, liegen dort nach einem Rundflug 48 statt 270 Texturen.",
+    befehl: `szene.remove(figur);
+figur.geometry.dispose();              // Form freigeben
+figur.material.dispose();              // Material freigeben
+console.log(renderer.info.memory);     // zählt Formen und Texturen`,
+    siehe: ["gpu", "textur", "performance", "aufloesung"] },
+
+  { id: "offenes-spieldesign", begriff: "Lineares und offenes Spieldesign", auch: "Nichtlinearität, Hub-Welt", bereich: "spiel",
+    text: "In einem linearen Spiel gibt es genau eine Reihenfolge. Das ist leicht zu erzählen, lässt aber wenig Wahl. In einem offenen Spiel entscheiden die Spielenden selbst, wohin sie gehen. Oft gibt es dafür einen zentralen Ort (Hub), von dem aus alle Gebiete erreichbar sind. Schwieriger wird dabei die Geschichte: Kein Dialog darf voraussetzen, dass man anderswo schon war.",
+    orthos: "Bis zum 22. Dezember musste man die Welten der Reihe nach schaffen: erst Kommas, dann Rechtschreibung, dann Grammatik. Jetzt zeigt eine Sternenkarte alle drei, und man übt, was man gerade braucht. Nur das Finale auf Echo wartet, bis alle drei geschafft sind.",
+    siehe: ["quest", "world-building", "adaptives-ueben"] },
+  { id: "adaptives-ueben", begriff: "Adaptives Üben", auch: "verteiltes Wiederholen, Spaced Repetition", bereich: "spiel",
+    text: "Ein Lernprogramm passt die Aufgaben an die einzelne Person an. Was noch nicht sitzt, kommt öfter dran, was sicher ist, seltener. Beim verteilten Wiederholen kommt Gelerntes nach einer Pause noch einmal. So bleibt es besser im Gedächtnis als beim Pauken an einem Stück. Dafür braucht es keine KI, einfache Regeln genügen.",
+    eldoria: "Wer sich nach zwei Versuchen die Lösung zeigen lässt, bekommt dieselbe Aufgabe später noch einmal und löst sie dann selbst.",
+    orthos: "Das Training im Bordcomputer stellt jede Runde aus den eigenen „Baustellen“, frischen Fehlern und lange nicht geübten Regeln zusammen. Nach einem Fehler kommt eine andere Aufgabe zur selben Regel. Drei richtige in Folge beheben eine Baustelle.",
+    siehe: ["feedback", "gamification", "lehrerzimmer"] },
+  { id: "game-feel", begriff: "Game Feel", auch: "Spielgefühl, Juice", bereich: "spiel",
+    text: "Wie sich die Steuerung anfühlt. Dieselbe Bewegung kann träge oder lebendig wirken. Den Unterschied machen Kleinigkeiten: Reagiert die Figur sofort? Gibt es ein Geräusch, etwas Staub, ein kurzes Wackeln? Solche Zugaben nennt man auch „Juice“.",
+    eldoria: "Springen und Sprinten gibt es auch hier, seit dem 21. Dezember.",
+    orthos: "Eine ganze Klasse wünschte sich, springen zu können, obwohl man es für keine Aufgabe braucht. Die Figur zieht in der Luft die Knie an, bei der Landung staubt es, und die Kamera geht nur halb mit nach oben, damit das Bild ruhig bleibt.",
+    siehe: ["feedback", "immersion", "interpolation", "soundeffekte"] },
+  { id: "zustandsautomat", begriff: "Zustandsautomat", auch: "State Machine, Gegner-KI", bereich: "spiel",
+    text: "Ein einfaches Modell für Verhalten: Eine Figur ist immer in genau einem Zustand, und feste Regeln sagen, wann sie in den nächsten wechselt. Eine Ampel funktioniert genauso. Bei Spielen spricht man oft von „Gegner-KI“, mit einem Sprachmodell hat das aber nichts zu tun.",
+    orthos: "Die kleinen Gegner wechseln zwischen Umherstreifen, Annähern, Ausholen, Zuspringen und Verschnaufen.",
+    befehl: `if (modus === "suchen" && abstand < 2)        modus = "ausholen";
+else if (modus === "ausholen" && zeit > 0.6)  modus = "springen";
+else if (modus === "springen" && zeit > 0.4)  modus = "verschnaufen";
+else if (modus === "verschnaufen" && zeit > 1) modus = "suchen";`,
+    siehe: ["telegraphing", "npc", "game-loop"] },
+  { id: "telegraphing", begriff: "Angriff mit Ansage", auch: "Telegraphing", bereich: "spiel",
+    text: "Ein Gegner kündigt seinen Angriff sichtbar an: Er holt aus, leuchtet auf oder macht ein Geräusch. So kann man reagieren und hat das Gefühl, selbst schuld zu sein, wenn man getroffen wird. Ohne Ansage wirkt ein Kampf unfair.",
+    orthos: "Früher liefen die kleinen Gegner einfach in die Spielfigur hinein. Jetzt erscheint ein Ausrufezeichen, sie holen aus und springen erst dann. Wer zur Seite geht, behält sein Herz.",
+    siehe: ["zustandsautomat", "boss", "feedback"] },
+  { id: "charakterdesign", begriff: "Charakterdesign", auch: "Character Design, Silhouette", bereich: "spiel",
+    text: "Das Aussehen einer Figur soll sofort etwas über sie erzählen: Beruf, Alter, Laune. Eine gute Probe ist der Schattenriss (Silhouette): Erkennt man die Figur auch ganz in Schwarz? Bei Comicfiguren sind Kopf und Augen oft übergroß, weil man Gefühle dort am schnellsten abliest.",
+    eldoria: "Jede Heldenklasse hat eigene Kleidung und Ausrüstung, und die Figuren lassen sich im Editor verändern.",
+    orthos: "Forschende tragen offene Kittel, die Technik Westen mit Werkzeug, das Grabungsteam Halstuch und Umhängetasche. Okafor erkennt man am geflochtenen Bart, Moreno am Irokesenschnitt, Kade an den Fühlern.",
+    siehe: ["stil", "npc", "idle"] },
+
+  { id: "geraeteemulation", begriff: "Geräte-Emulation", auch: "Handy simulieren, Gerätetest", bereich: "werkzeug",
+    text: "Ein Browser am PC tut so, als wäre er ein Handy: Er nimmt dessen Bildschirmgröße an und wandelt Klicks in Berührungen um. In den Entwicklerwerkzeugen (F12) geht das mit einem Klick auf das Handysymbol. Das findet viele Layoutfehler, ersetzt aber kein echtes Gerät: Speicher, Adressleiste und Tempo sind anders.",
+    orthos: "Claude Code hat alle Aufgaben auf acht Bildschirmgrößen geprüft und fand dabei Gespräche, deren Anfang abgeschnitten war. Den Absturz auf dem iPad konnte keine Emulation zeigen, den fand erst die Klasse.",
+    siehe: ["playwright", "responsive", "viewport", "beta-test"] },
+  { id: "revert", begriff: "Änderung zurücknehmen", auch: "Revert, Rollback", bereich: "werkzeug",
+    text: "Weil Git jeden Stand speichert, lässt sich eine Änderung wieder rückgängig machen, auch Tage später. <code>git revert</code> legt dafür einen neuen Commit an, der das Gegenteil tut. So bleibt sichtbar, was ausprobiert wurde. Einzelne Dateien holt man mit <code>git restore</code> aus einem alten Stand zurück.",
+    orthos: "„Mache ihn rückgängig“, schrieb Herr Batzke über den neuen Obliquus. Die alte Gestalt lag noch in der Versionsgeschichte und war nach kurzer Zeit wieder im Spiel. Alles andere aus derselben Änderung blieb erhalten.",
+    befehl: `git log --oneline -- src/grafik3d/gegner.js   # Wann wurde die Datei geändert?
+git revert 76db9b6                            # ganzen Commit zurücknehmen
+git restore --source=76db9b6~1 datei.js       # nur eine Datei von davor holen`,
+    siehe: ["git", "commit", "iteration", "befehl-git"] },
+  { id: "kompression", begriff: "Kompression und Ladezeit", auch: "gzip, Dateigröße", bereich: "web",
+    text: "Webserver verkleinern Textdateien vor dem Senden, der Browser packt sie wieder aus. Ein verbreitetes Verfahren heißt gzip. Bei Programmcode spart das oft mehr als die Hälfte. Wie lange eine Seite lädt, hängt von der gepackten Größe und vom Netz ab. Danach merkt sich der Browser die Dateien eine Zeit lang (Cache).",
+    orthos: "Die Datei mit allen Figuren ist 2,8 MB groß, gepackt sind es 1,8 MB. Das ist der Preis für die neuen Modelle, fällt aber nur beim Laden an und nicht beim Spielen.",
+    siehe: ["browser", "github-pages", "performance"] },
+
+  { id: "wissensstand", begriff: "Wissensstand", auch: "Knowledge Cutoff, Trainingsdaten", bereich: "ki",
+    text: "Ein Sprachmodell lernt aus Texten bis zu einem bestimmten Datum. Was danach passiert, weiß es nur, wenn es nachschlagen kann. Auch bei Dingen vor diesem Datum kann es danebenliegen: Ändert sich eine Regel, stehen in den meisten Texten noch jahrelang die alten Angaben.",
+    orthos: "Seit 2024 verlangt das amtliche Regelwerk bei Infinitivgruppen grundsätzlich ein Komma. Claude Code hatte die Regelkarte trotzdem nach der alten Regel geschrieben. Am 21. Dezember fiel es auf, und die Regel wurde im Regelwerk nachgelesen. Auch gedruckte Arbeitsblätter können noch den alten Stand haben.",
+    siehe: ["llm", "halluzination", "playtest"] },
+
   // ---------- Befehle und Code ----------
   { id: "befehl-git", begriff: "Git-Befehle", auch: "clone, status, diff, add, commit, push, log", bereich: "code",
     text: "Die wichtigsten Befehle für die Versionsverwaltung. Mit <code>clone</code> holt man sich eine Kopie eines Repositorys, zum Beispiel den ganzen Code von Orthos. Danach geht es immer im gleichen Kreis: nachsehen, was sich geändert hat, Änderungen auswählen, als Commit speichern und hochladen.",
@@ -770,7 +886,7 @@ git add src/grafik3d/organon3d.js
 git commit -m "Organon: scharfe Adern an der Kuppel"
 git push origin main             # hochladen
 git log --oneline -5             # die letzten fünf Commits`,
-    siehe: ["git", "commit", "push", "repository"] },
+    siehe: ["git", "commit", "push", "repository", "revert"] },
   { id: "befehl-shell", begriff: "Befehle im Terminal", auch: "ls, cd, cat, grep", bereich: "code",
     text: "Mit wenigen Befehlen findet man sich in jedem Projekt zurecht: Ordner ansehen, wechseln, Dateien anzeigen und vor allem suchen. <code>grep</code> ist eines der meistbenutzten Werkzeuge von Claude Code. Es findet ein Wort in tausenden Zeilen und zeigt die Zeilennummer.",
     orthos: "Die Suche nach dem unscharfen Himmel begann mit einem <code>grep</code> nach „himmel“ und „background“ in der Datei von Organon.",
