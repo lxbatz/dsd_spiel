@@ -190,6 +190,7 @@
       <li><a href="#veroeffentlichung">Der Weg in die Klasse</a></li>
       <li><a href="#beta">Der Beta-Test</a></li>
       <li><a href="#unterricht">Im Unterricht weiterentwickelt</a></li>
+      <li><a href="#ferien">Behutsam erneuert: die Ferien</a></li>
       <li><a href="#grenzen">Grenzen und Abstriche</a></li>
       <li><a href="#fazit">Was wir mitnehmen</a></li>
     </ol>
@@ -599,6 +600,41 @@ Um noch etwas aus der 16-Bit Version mitzunehmen würde ich vorschlagen, dass wi
       <figure class="bild"><img src="bilder/titelbildschirm.jpg" alt="Titelbildschirm: links Sprachsiegel und Schriftzug, in der Mitte der rote Drachenrichter vor einem Turm, rechts die Knöpfe „Das Abenteuer beginnt“ und „Spiel laden“" loading="lazy"><figcaption>Der neue Titelbildschirm vom 15. Dezember</figcaption></figure>
     </section>
 
+    <!-- Ferien -->
+    <section id="ferien">
+      <h2><span class="zeit">23. Dezember</span>Behutsam erneuert: die Ferien</h2>
+      <p>In den Wochen davor war das Schwesterprojekt <a href="https://lxbatz.github.io/orthos/making-of/"><i>Orthos</i></a> gewachsen. Manches davon konnte <i>Eldoria</i> gut gebrauchen. Aber hier spielt bereits eine Klasse:</p>
+      <figure class="prompt">
+        <figcaption><span class="wer">Herr Batzke</span><time datetime="2026-12-23T07:58">23.12.2026, 07:58</time></figcaption>
+        <blockquote>Jetzt stellt sich die Frage, ob wir Eldoria auch nochmal überarbeiten. Dabei muss sehr behutsam vorgegangen werden, weil das Spiel ja bereits im Unterricht läuft. Da jetzt Ferien sind, wäre es aber möglich. Wichtig ist, dass bei grafischen Anpassungen immer die geringe Leistung der Schul-PCs mitbedacht wird. […]</blockquote>
+      </figure>
+      <p>Claude Code hat zuerst nur eine Liste geschrieben und noch nichts verändert. Geschichte, Aufgaben und Spielstände sollten bleiben, wie sie sind. Zuerst kamen Korrekturen und mehr Tempo, danach die Optik.</p>
+      <h3>Anselms Übungsbuch</h3>
+      <p>Der Gelehrte Anselm hat jetzt neben seiner Rolle auch ein Übungsbuch. Darin steht, was einer Person noch schwerfällt. Daraus entsteht eine kurze Übungsrunde. Nach drei richtigen Aufgaben in Folge lichtet sich der Nebel über einem Thema.</p>
+      <figure class="bild"><img src="bilder/uebungsbuch.jpg" alt="Anselms Übungsbuch: Vorschlag für die nächste Runde, darunter ein Thema, über dem noch Nebel liegt" loading="lazy"><figcaption>Anselms Übungsbuch mit einem Vorschlag für die nächste Runde</figcaption></figure>
+      <p>Auch in der Rolle der schwierigen Wörter steckte ein Problem, das Herrn Batzke beim Spielen auffiel:</p>
+      <figure class="prompt">
+        <figcaption><span class="wer">Herr Batzke</span><time datetime="2026-12-23T09:54">23.12.2026, 09:54</time></figcaption>
+        <blockquote>[…] Ich habe das Gefühl, dass in Anselms Rolle der schweren Wörter nur diejenigen Wörter auftauchen, die man auch mit der Lupe angeklickt hat. Kann das sein? Dann ändern auf alle Wörter, denen man begegnet. […]</blockquote>
+      </figure>
+      <p>Die Ursache lag etwas anders: Gezählt wurden nur Wörter aus Gesprächen, nicht aus anderen Fenstern. Wer das Intro übersprang, verpasste weitere. Jetzt zählt jedes Wort, das irgendwo erscheint, und die Rolle lässt sich immer vollständig füllen.</p>
+      <h3>Holz und Pergament</h3>
+      <p>Die Textfenster haben einen Holzrahmen und Pergament mit rissigen Rändern bekommen. Beim Öffnen entrollen sie sich kurz. Wen das stört, der kann es im Menü abschalten.</p>
+      <figure class="bild"><img src="bilder/pergament.jpg" alt="Ein Gespräch mit dem Gelehrten Anselm in einem Fenster aus Pergament mit Holzrahmen" loading="lazy"><figcaption>Ein Gespräch im neuen Fenster</figcaption></figure>
+      <h3>Neue Figuren und Gegner</h3>
+      <p>Der erste Versuch mit Blender war Anfang Dezember gescheitert. Mit der Technik aus <i>Orthos</i> klappte es diesmal: Köpfe, Frisuren, Kleider und Ausrüstung aller Figuren sind neu modelliert. Die Augen folgen dem Blick, und beim Sprechen bewegt sich der Mund.</p>
+      <figure class="bild"><img src="bilder/figuren_neu.jpg" alt="Vierzehn neue Figuren: oben Heldinnen und Helden in Harnisch, Robe und Tunika, unten Menschen aus dem Dorf und den Reichen" loading="lazy"><figcaption>Oben Spielfiguren, unten Menschen aus dem Dorf und den Reichen</figcaption></figure>
+      <p>Auch die kleinen Gegner sind neu, vom Hasen bis zum Goblin. Sie laufen nicht mehr einfach in die Spielfigur hinein. Sie bemerken sie, holen sichtbar aus und springen erst dann. Wer aufpasst, kann ausweichen.</p>
+      <figure class="bild"><img src="bilder/gegner_neu.jpg" alt="Hase, Spinne, Schweigefuchs und Goblin in mehreren Haltungen, vom Stehen bis zum Sprung" loading="lazy"><figcaption>Hase, Spinne, Schweigefuchs und Goblin: stehen, ausholen, springen</figcaption></figure>
+      <h3>Schöner und trotzdem leichter</h3>
+      <ul class="punkte">
+        <li><b>Weniger Arbeit für die Grafikkarte:</b> Jede Figur besteht nur noch aus zwei zusammenhängenden Formen statt aus vielen Einzelteilen und braucht rund ein Viertel weniger Dreiecke.</li>
+        <li><b>Relief nur auf „Hoch“:</b> Stein, Holz und Schnee wirken dort plastisch. Schul-PCs auf „Mittel“ bleiben verschont.</li>
+        <li><b>Weniger Speicher auf Tablets:</b> Es bleiben nur zwei Reiche gleichzeitig geladen, ältere werden freigegeben.</li>
+      </ul>
+      <p>Geprüft ist das alles bisher nur im automatischen Test. Wie es auf den Schul-PCs läuft, zeigt sich nach den Ferien.</p>
+    </section>
+
     <!-- 14 Grenzen -->
     <section id="grenzen">
       <h2><span class="zeit">Ehrlich bilanziert</span>Grenzen und Abstriche</h2>
@@ -609,7 +645,7 @@ Um noch etwas aus der 16-Bit Version mitzunehmen würde ich vorschlagen, dass wi
         <div class="grenze"><h3>Der Kristall versteht nichts</h3><p>Der Stimmkristall misst nur, ob und wie lange jemand spricht, nicht was. In der Claude-Ansicht ist das Mikrofon gesperrt.</p><p class="loesung">Selbstcheck, Partnercheck, eigene Aufnahme zum Anhören und das Sprechsiegel der Lehrkraft; mit Mikrofon über GitHub Pages.</p></div>
         <div class="grenze"><h3>Kein Live-Dashboard</h3><p>Herr Richter wünschte sich, live zu sehen, wer gerade woran arbeitet. Das ist technisch machbar, braucht aber eine Anmeldung mit dem Schulkonto und eine Freigabe der Schul-IT. Konzept und Anfrage an die IT liegen vor, gebaut ist es noch nicht.</p><p class="loesung">Spielstände als Datei in einen Abgabeordner, Auswertung im Lehrerzimmer.</p></div>
         <div class="grenze"><h3>Ein Spielstand pro Gerät</h3><p>Der Fortschritt liegt im Browser. Wer das Gerät wechselt oder an einem geteilten Schulrechner spielt, muss ihn mitnehmen.</p><p class="loesung">Speichern als Datei und Laden auf dem anderen Gerät.</p></div>
-        <div class="grenze"><h3>Stilisierte Grafik</h3><p>Alle Figuren sind aus Grundkörpern programmiert, ohne Modellierprogramm und ohne Animationsaufnahmen. Der Drache ist eine Deutung der Skizzen, keine exakte Umsetzung. Ein Versuch mit dem 3D-Programm Blender im Dezember überzeugte nicht. Bossanimationen sind teils von Meldungen verdeckt.</p><p class="loesung">Ein einheitlicher Stil, kleine Dateien, schnelles Laden auch auf Schulgeräten.</p></div>
+        <div class="grenze"><h3>Stilisierte Grafik</h3><p>Lange waren alle Figuren aus Grundkörpern programmiert. Seit dem 23. Dezember kommen Menschen und kleine Gegner aus dem 3D-Programm Blender, gesteuert durch Programmcode. Animationsaufnahmen gibt es weiterhin nicht. Der Drache ist eine Deutung der Skizzen, keine exakte Umsetzung. Bossanimationen sind teils von Meldungen verdeckt.</p><p class="loesung">Ein einheitlicher Stil, kleine Dateien, schnelles Laden auch auf Schulgeräten.</p></div>
         <div class="grenze"><h3>Leistung auf schwachen Geräten</h3><p>3D im Browser fordert ältere Rechner. Beim Intro werden die Reiche kurz gebaut, das kann einen Moment stocken.</p><p class="loesung">Drei Grafikstufen, die sich bei Bedarf selbst herunterschalten; Rechner mit eingebauter Intel-Grafik starten gleich auf „Mittel“. Dazu werfen nur noch sichtbare Dinge einen Schatten, und feststehende Teile mit gleichem Material werden beim Laden zu einem Teil verschmolzen. Zusammen spart das ein Viertel bis ein Drittel der Zeichenaufrufe.</p></div>
         <div class="grenze"><h3>Tests ohne Augen und Ohren</h3><p>Claude Code testet in einem Browser ohne Grafikkarte und ohne Lautsprecher. Ton, echte Geräte und das Spielgefühl kann nur ein Mensch prüfen.</p><p class="loesung">Jede größere Stufe wurde von Herrn Batzke durchgespielt; seine Notizen flossen direkt ein.</p></div>
         <div class="grenze"><h3>Unsichere Prüfungsdetails</h3><p>Die Unterlagen widersprechen sich teilweise, der Reader lag nur als Handyfotos vor, und offizielle Bestehensgrenzen standen nicht darin.</p><p class="loesung">Die Bestehensgrenze im Spiel liegt bei 50 %; die Lehrkraft sieht alle Punkte im Detail.</p></div>
@@ -636,7 +672,7 @@ Um noch etwas aus der 16-Bit Version mitzunehmen würde ich vorschlagen, dass wi
         <figcaption>Die Credits im Spiel</figcaption>
       </figure>
       <footer class="ende">
-        <p>Stand: 15. Dezember 2026. Dieses Making-of hat Claude Code auf Wunsch von Herrn Batzke geschrieben, auf Grundlage des Projektverlaufs: der Prompts, der Commits im Repository und der Projektdokumentation. Die zitierten Prompts sind wörtlich übernommen, Auslassungen sind mit […] markiert, Anführungszeichen typografisch gesetzt.</p>
+        <p>Stand: 23. Dezember 2026. Dieses Making-of hat Claude Code auf Wunsch von Herrn Batzke geschrieben, auf Grundlage des Projektverlaufs: der Prompts, der Commits im Repository und der Projektdokumentation. Die zitierten Prompts sind wörtlich übernommen, Auslassungen sind mit […] markiert, Anführungszeichen typografisch gesetzt.</p>
         <p>Die Chroniken von Eldoria · Idee und fachliche Leitung: Johannes Richter · Game Direction und ausführender Produzent: Alexander Batzke · Programmierung, Grafik, Questdesign, Texte: Claude Code · Musik: Beau Buckley (Fantasy Musica)</p>
       </footer>
     </section>

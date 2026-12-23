@@ -67,7 +67,8 @@
 
   @media (max-width: 640px) {
     .leiste-innen { gap: 8px; padding-block: 8px; }
-    .bereiche, .abc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding-inline: 4px; }
+    .leiste-innen > * { min-width: 0; max-width: 100%; }
+    .bereiche, .abc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
     .bereiche button { flex: none; }
     .abc a, .abc span { flex: none; }
     .suche input { font-size: 16px; padding: 9px 12px; }
@@ -148,7 +149,7 @@
     <div id="liste"></div>
     <p class="leer" id="nichts" hidden>Kein Begriff gefunden. Versuche ein anderes Wort oder wähle „Alle“.</p>
     <footer class="ende">
-      <p>Dieses Glossar hat Claude Code auf Wunsch von Herrn Batzke geschrieben, für den KI-Kurs und für alle, die verstehen wollen, wie Eldoria gebaut ist. Die Beispiele beziehen sich auf den Stand von Ende November 2026, die Einträge zu Orthos auf den 22. Dezember 2026.</p>
+      <p>Dieses Glossar hat Claude Code auf Wunsch von Herrn Batzke geschrieben, für den KI-Kurs und für alle, die verstehen wollen, wie Eldoria gebaut ist. Die Beispiele beziehen sich auf den Stand von Ende November 2026, neuere Beispiele aus beiden Spielen auf den 23. Dezember 2026.</p>
       <p>Die Chroniken von Eldoria · Idee und fachliche Leitung: Johannes Richter · Game Direction und ausführender Produzent: Alexander Batzke · Programmierung, Grafik, Questdesign, Texte: Claude Code</p>
       <p>Orthos · Idee, Game Direction und fachliche Leitung: Alexander Batzke · Programmierung, Grafik und Texte: Claude Code</p>
       <p>Eldoria: <a href="../">spielen</a> · <a href="../making-of/">Making-of</a> · <a href="https://github.com/lxbatz/dsd_spiel">Quellcode</a><br>
@@ -620,6 +621,7 @@ const E = [
   { id: "datenschutz", begriff: "Datenschutz", auch: "DSGVO", bereich: "daten",
     text: "Regeln zum Schutz persönlicher Daten. In der EU gilt die Datenschutz-Grundverordnung (DSGVO). Für Schulen ist besonders wichtig, wohin Daten von Lernenden übertragen werden.",
     eldoria: "Das Spiel hat keinen eigenen Server. Spielstände bleiben im Browser oder als Datei bei der Schule, Schriften und Bibliotheken liegen im Projekt selbst. Eine KI-Bewertung von Texten wurde deshalb bewusst nicht eingebaut.",
+    orthos: "Auch hier gibt es keine Anmeldung, und nichts wird hochgeladen. Selbst die Abschlussklausur prüft das Spiel nur im Browser.",
     siehe: ["localstorage", "lehrerzimmer"] },
   { id: "urheberrecht", begriff: "Urheberrecht", bereich: "daten",
     text: "Texte, Bilder, Musik und Prüfungsmaterial gehören ihren Urhebern. Man darf sie nicht einfach kopieren und veröffentlichen. Formate und Ideen sind dagegen meist frei.",
@@ -642,6 +644,7 @@ const E = [
   // ---------- 3D-Grafik: Oberflächen, Modelle, Bewegung (vor allem aus Orthos) ----------
   { id: "normal-map", begriff: "Normal Map", auch: "Bump Mapping, Relief", bereich: "grafik",
     text: "Eine Textur, die keine Farbe speichert, sondern die Neigung der Oberfläche an jeder Stelle. Rot, Grün und Blau stehen für die drei Raumrichtungen. Das Licht fällt dann so, als hätte die Fläche Fugen, Nieten oder Poren, obwohl sie in Wirklichkeit flach ist. Bump Mapping ist der ältere Name für dieselbe Idee.",
+    eldoria: "Seit dem 23. Dezember wirken Stein, Holz und Schnee plastisch, aber nur auf der Stufe „Hoch“, damit die Schul-PCs nicht langsamer werden.",
     orthos: "Seit dem 13. Dezember haben alle Welten Relief: Riffelblech auf der Station, Krater im Kolonios-Gürtel, Fugen in Orthogon, Zellen und Adern auf Organon, Leiterbahnen auf Echo. Die Normal Maps berechnet das Spiel beim Laden aus Höhenkarten, nur auf „Hoch“ und „Mittel“.",
     siehe: ["hoehenkarte", "pbr", "textur", "grafikstufen"] },
   { id: "hoehenkarte", begriff: "Höhenkarte", auch: "Height Map", bereich: "grafik",
@@ -709,7 +712,7 @@ kamera.position.lerp(ziel, 1 - Math.exp(-dt * 3.5));  // jedes Bild ein Stück n
   // ---------- Werkzeuge: Blender und Python ----------
   { id: "blender", begriff: "Blender", bereich: "werkzeug",
     text: "Ein freies 3D-Programm zum Modellieren, Animieren und Rendern, das auch für Filme und Spiele benutzt wird. Man kann es mit der Maus bedienen oder vollständig mit Python-Skripten steuern.",
-    eldoria: "In Eldoria gibt es kein Blender. Alle Figuren und Gebäude sind direkt im Code aus Grundkörpern gebaut.",
+    eldoria: "Ein erster Versuch mit dem Drachenrichter überzeugte Anfang Dezember nicht. Seit dem 23. Dezember kommen alle Menschen und die kleinen Gegner aus Blender. Gebäude und Drache sind weiter direkt im Code gebaut.",
     orthos: "Claude Code bedient Blender ohne Bildschirm. Die Skripte liegen im Ordner <code>tools/blender/</code>. Sie bauen alle Figuren mit Köpfen, Frisuren und Kleidung, dazu Kisten, Konsolen, das Shuttle und die Roboterkatze KASI. Das Ergebnis ist eine JavaScript-Datei, die das Spiel direkt lädt. Die Idee kam aus Herrn Batzkes Projekt Flurfunk, samt Notizen, welche Fehler man vermeiden sollte.",
     befehl: `python3 tools/blender/figuren.py -- export src/grafik3d/figuren_daten.js`,
     siehe: ["python", "paketverwaltung", "rigging", "ao", "abstandsfeld", "mesh-ausduennen"] },
@@ -774,6 +777,7 @@ npm install playwright   # Playwright für Node.js`,
     siehe: ["responsive", "css", "geraeteemulation"] },
   { id: "css-animation", begriff: "CSS-Animation", auch: "Keyframes, Transition", bereich: "web",
     text: "Bewegung, die der Browser allein aus Stilregeln berechnet. Mit <code>@keyframes</code> legt man fest, wie ein Element am Anfang, in der Mitte und am Ende aussieht. Die Schritte dazwischen füllt der Browser.",
+    eldoria: "Das Pergament der Textfenster entrollt sich beim Öffnen. Im Menü lässt sich das abschalten.",
     orthos: "So spannen sich die Funkfenster aus einer Lichtlinie auf. Die Wörter im Gespräch erscheinen nacheinander, ein Klick zeigt sofort den ganzen Text.",
     befehl: `@keyframes aufspannen {
   0%   { transform: scale(0.1, 0.01); }   /* ein Punkt aus Licht */
@@ -809,11 +813,12 @@ gesicht = weich(kugel(p, kopf, 0.30), kugel(p, nase, 0.04), 0.05)`,
     siehe: ["polygon", "abstandsfeld", "lod", "normal-map"] },
   { id: "batching", begriff: "Batching", auch: "Geometrien zusammenfassen", bereich: "grafik",
     text: "Viele kleine Teile werden zu einem großen Körper verbunden, damit die Grafikkarte nur einen Auftrag statt vieler bekommt. Anders als beim Instancing dürfen die Teile verschieden aussehen. Bedingung ist, dass sie dasselbe Material benutzen.",
-    eldoria: "Mauern, Zäune und Felsen mit demselben Material werden beim Aufbau eines Reiches zusammengefasst. Was sich bewegt oder verändert, bleibt einzeln.",
+    eldoria: "Mauern, Zäune und Felsen mit demselben Material werden beim Aufbau eines Reiches zusammengefasst. Auch jede Figur besteht seit Dezember nur noch aus zwei Körpern statt aus vielen Einzelteilen.",
     orthos: "Kopf, Körper, Jacke, Gürtel und Stiefel einer Figur sind im Spiel ein einziges Mesh. Deshalb sind die neuen Figuren detailreicher und belasten die Grafikkarte trotzdem mit weniger Aufträgen als die alten.",
     siehe: ["draw-call", "instancing", "vertexfarben", "performance"] },
   { id: "grafikspeicher", begriff: "Grafikspeicher und Speicherleck", auch: "VRAM, Memory Leak, dispose", bereich: "grafik",
     text: "Texturen und Formen belegen Speicher auf der Grafikkarte. Bei Tablets und Handys teilt sich die Grafik den Speicher mit allen anderen Programmen. Ist er voll, schließt der Browser die Seite einfach. Ein Speicherleck entsteht, wenn ein Programm etwas nicht mehr braucht, aber auch nicht freigibt. In Three.js muss man das mit <code>dispose()</code> selbst tun.",
+    eldoria: "Auf Tablets und Handys bleiben nur zwei Reiche geladen. Ältere gibt das Spiel frei und baut sie bei der Rückkehr neu auf.",
     orthos: "Ein iPad der 9. Generation stürzte alle paar Minuten ab. Ein Leck fand sich nicht, aber alle besuchten Welten blieben geladen. Seit nur noch die aktuelle Welt und die Station im Speicher bleiben, liegen dort nach einem Rundflug 48 statt 270 Texturen.",
     befehl: `szene.remove(figur);
 figur.geometry.dispose();              // Form freigeben
@@ -827,7 +832,7 @@ console.log(renderer.info.memory);     // zählt Formen und Texturen`,
     siehe: ["quest", "world-building", "adaptives-ueben"] },
   { id: "adaptives-ueben", begriff: "Adaptives Üben", auch: "verteiltes Wiederholen, Spaced Repetition", bereich: "spiel",
     text: "Ein Lernprogramm passt die Aufgaben an die einzelne Person an. Was noch nicht sitzt, kommt öfter dran, was sicher ist, seltener. Beim verteilten Wiederholen kommt Gelerntes nach einer Pause noch einmal. So bleibt es besser im Gedächtnis als beim Pauken an einem Stück. Dafür braucht es keine KI, einfache Regeln genügen.",
-    eldoria: "Wer sich nach zwei Versuchen die Lösung zeigen lässt, bekommt dieselbe Aufgabe später noch einmal und löst sie dann selbst.",
+    eldoria: "Anselms Übungsbuch merkt sich, was noch schwerfällt, und stellt daraus kurze Runden zusammen. Nach drei richtigen Aufgaben in Folge lichtet sich der Nebel über einem Thema.",
     orthos: "Das Training im Bordcomputer stellt jede Runde aus den eigenen „Baustellen“, frischen Fehlern und lange nicht geübten Regeln zusammen. Nach einem Fehler kommt eine andere Aufgabe zur selben Regel. Drei richtige in Folge beheben eine Baustelle.",
     siehe: ["feedback", "gamification", "lehrerzimmer"] },
   { id: "game-feel", begriff: "Game Feel", auch: "Spielgefühl, Juice", bereich: "spiel",
@@ -845,11 +850,12 @@ else if (modus === "verschnaufen" && zeit > 1) modus = "suchen";`,
     siehe: ["telegraphing", "npc", "game-loop"] },
   { id: "telegraphing", begriff: "Angriff mit Ansage", auch: "Telegraphing", bereich: "spiel",
     text: "Ein Gegner kündigt seinen Angriff sichtbar an: Er holt aus, leuchtet auf oder macht ein Geräusch. So kann man reagieren und hat das Gefühl, selbst schuld zu sein, wenn man getroffen wird. Ohne Ansage wirkt ein Kampf unfair.",
+    eldoria: "Hase, Spinne und Goblin bemerken die Spielfigur, ducken sich und springen erst dann. Ausweichen lohnt sich.",
     orthos: "Früher liefen die kleinen Gegner einfach in die Spielfigur hinein. Jetzt erscheint ein Ausrufezeichen, sie holen aus und springen erst dann. Wer zur Seite geht, behält sein Herz.",
     siehe: ["zustandsautomat", "boss", "feedback"] },
   { id: "charakterdesign", begriff: "Charakterdesign", auch: "Character Design, Silhouette", bereich: "spiel",
     text: "Das Aussehen einer Figur soll sofort etwas über sie erzählen: Beruf, Alter, Laune. Eine gute Probe ist der Schattenriss (Silhouette): Erkennt man die Figur auch ganz in Schwarz? Bei Comicfiguren sind Kopf und Augen oft übergroß, weil man Gefühle dort am schnellsten abliest.",
-    eldoria: "Jede Heldenklasse hat eigene Kleidung und Ausrüstung, und die Figuren lassen sich im Editor verändern.",
+    eldoria: "Jede Heldenklasse hat eigene Kleidung und Ausrüstung, etwa Harnisch, Robe oder Zauberhut, und die Figuren lassen sich im Editor verändern.",
     orthos: "Forschende tragen offene Kittel, die Technik Westen mit Werkzeug, das Grabungsteam Halstuch und Umhängetasche. Okafor erkennt man am geflochtenen Bart, Moreno am Irokesenschnitt, Kade an den Fühlern.",
     siehe: ["stil", "npc", "idle"] },
 
@@ -869,6 +875,17 @@ git restore --source=76db9b6~1 datei.js       # nur eine Datei von davor holen`,
     orthos: "Die Datei mit allen Figuren ist 2,8 MB groß, gepackt sind es 1,8 MB. Das ist der Preis für die neuen Modelle, fällt aber nur beim Laden an und nicht beim Spielen.",
     siehe: ["browser", "github-pages", "performance"] },
 
+  { id: "textvergleich", begriff: "Textvergleich", auch: "Diff, Levenshtein-Abstand", bereich: "daten",
+    text: "Ein Programm stellt zwei Texte nebeneinander und sucht den kürzesten Weg vom einen zum anderen: Welche Wörter fehlen, welche sind zu viel, welche sind anders? So zeigt Git, was sich in einer Datei geändert hat. Auch Rechtschreibprogramme suchen so das ähnlichste richtige Wort. Mit KI hat das nichts zu tun, es ist reine Rechenarbeit.",
+    orthos: "Diktate und Schreibaufgaben vergleicht das Spiel so mit den hinterlegten richtigen Fassungen. Gibt es mehrere, nimmt es die ähnlichste und zeigt nur, wo etwas nicht stimmt.",
+    befehl: `git diff                       # Was habe ich seit dem letzten Commit geändert?
+git diff --word-diff           # Wort für Wort statt Zeile für Zeile`,
+    siehe: ["git", "datenschutz", "musterloesung"] },
+  { id: "musterloesung", begriff: "Hinterlegte Lösung", auch: "Musterlösung, regelbasierte Prüfung", bereich: "spiel",
+    text: "Das Spiel kennt zu jeder Aufgabe alle richtigen Antworten und vergleicht nur. Das ist schnell, gerecht, läuft ohne Internet und irrt sich nicht, solange die Liste stimmt. Der Haken: Sprache lässt oft mehrere Lösungen zu. Fehlt eine davon, wird eine richtige Antwort als falsch gewertet. Freie Texte lassen sich so nicht bewerten.",
+    eldoria: "Freie Texte bewertet deshalb die Lehrkraft. Das Spiel hilft mit einer Checkliste und zählt die Wörter.",
+    orthos: "In der Abschlussklausur stecken 24 Fehler, zu vielen gibt es mehrere richtige Verbesserungen. Sie stehen direkt am Fehler im Text. Danach zählt das Spiel getrennt nach Rechtschreibung, Grammatik, Zeichensetzung und Satzbau.",
+    siehe: ["textvergleich", "feedback", "adaptives-ueben"] },
   { id: "wissensstand", begriff: "Wissensstand", auch: "Knowledge Cutoff, Trainingsdaten", bereich: "ki",
     text: "Ein Sprachmodell lernt aus Texten bis zu einem bestimmten Datum. Was danach passiert, weiß es nur, wenn es nachschlagen kann. Auch bei Dingen vor diesem Datum kann es danebenliegen: Ändert sich eine Regel, stehen in den meisten Texten noch jahrelang die alten Angaben.",
     orthos: "Seit 2024 verlangt das amtliche Regelwerk bei Infinitivgruppen grundsätzlich ein Komma. Claude Code hatte die Regelkarte trotzdem nach der alten Regel geschrieben. Am 21. Dezember fiel es auf, und die Regel wurde im Regelwerk nachgelesen. Auch gedruckte Arbeitsblätter können noch den alten Stand haben.",
