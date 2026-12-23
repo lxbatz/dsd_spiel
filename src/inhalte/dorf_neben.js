@@ -67,7 +67,7 @@ export const FINN_AUFGABEN = [
       ["der Lehrling", "jemand, der einen Beruf lernt"],
       ["das Praktikum", "eine kurze Zeit, in der man in einem Beruf mitarbeitet"],
       ["die Buchhandlung", "ein Geschäft, in dem man Bücher kauft"],
-      ["sich nicht trauen", "Angst haben, etwas zu tun"],
+      ["die Mitternacht", "zwölf Uhr in der Nacht"],
     ],
   },
   {

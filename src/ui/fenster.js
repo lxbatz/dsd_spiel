@@ -59,9 +59,12 @@ export function knopf(text, onclick, klasse = "knopf") {
   return el("button", { class: klasse, type: "button", onclick }, text);
 }
 
-/** Setzt den Fokus nach dem Rendern (damit Enter/Leertaste den Knopf auslösen). */
+/**
+ * Setzt den Fokus nach dem Rendern (damit Enter/Leertaste den Knopf auslösen).
+ * Ohne Rollen: Sonst springt ein langes Fenster zum Knopf, und der Anfang des Textes ist nicht zu sehen.
+ */
 export function fokus(element) {
-  requestAnimationFrame(() => element?.focus?.());
+  requestAnimationFrame(() => element?.focus?.({ preventScroll: true }));
 }
 
 function portrait(bildUrl) {

@@ -48,7 +48,8 @@ function ausblenden(audio, dauer = 600) {
   const start = audio.volume;
   const t0 = performance.now();
   const schritt = (t) => {
-    const anteil = Math.min(1, (t - t0) / dauer);
+    // t kann etwas vor t0 liegen: Ohne die Grenze 0 wäre die Lautstärke über 1, das gibt einen Fehler, und die Musik liefe weiter
+    const anteil = Math.max(0, Math.min(1, (t - t0) / dauer));
     audio.volume = start * (1 - anteil);
     if (anteil < 1) requestAnimationFrame(schritt);
     else { audio.pause(); audio.currentTime = 0; }

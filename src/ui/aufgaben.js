@@ -299,10 +299,13 @@ function ordnen(a) {
   };
 }
 
+const LANGE_ANTWORT = 31; // Zeichen, die sicher in ein Auswahlfeld passen
+
 function zuordnen(a) {
   const rechts = mischen([...a.paare.map((p) => p[1]), ...(a.ablenker ?? [])]);
-  // Mit Ablenkern wie im DSD: Aussagen als Liste A, B, C … – in den Feldern wählt man nur den Buchstaben
-  const mitListe = Boolean(a.ablenker?.length);
+  // Mit Ablenkern wie im DSD: Aussagen als Liste A, B, C … – in den Feldern wählt man nur den Buchstaben.
+  // Auch bei langen Antworten, denn die wären im Auswahlfeld abgeschnitten.
+  const mitListe = Boolean(a.ablenker?.length) || rechts.some((r) => r.length > LANGE_ANTWORT);
   const buchstabe = (r) => "ABCDEFGHIJKL"[rechts.indexOf(r)];
   const selects = a.paare.map(() =>
     el("select", {}, el("option", { value: "" }, mitListe ? "–" : "– wählen –"),

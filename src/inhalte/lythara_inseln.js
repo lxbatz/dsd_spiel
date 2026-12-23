@@ -1058,6 +1058,7 @@ const Q5 = {
         typ: "ordnen",
         frage: "„Setz meinem Text ein Ende!“",
         teile: ["Ich", "hoffe,", "euch", "hat", "mein Beitrag", "gefallen."],
+        loesungen: ["Ich hoffe, mein Beitrag hat euch gefallen."],
       },
     ],
   },

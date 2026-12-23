@@ -17,7 +17,7 @@ export const G_OBST = {
     { sprecher: "Kunde", stimme: MANN, text: "Hm, zwei Kilo sind zu viel. Ich nehme ein halbes Kilo Feigen und ein Kilo Tomaten." },
     { sprecher: "Daphne", stimme: FRAU, text: "Gern. Die Tomaten kosten zwei Euro fünfzig. Zusammen macht das vier Euro fünfzig." },
     { sprecher: "Kunde", stimme: MANN, text: "Hier sind fünf Euro. Ach, haben Sie auch Basilikum?" },
-    { sprecher: "Daphne", stimme: FRAU, text: "Nein, leider nicht mehr. Aber morgen früh bekomme ich frischen." },
+    { sprecher: "Daphne", stimme: FRAU, text: "Nein, leider nicht mehr. Aber morgen früh bekomme ich frisches." },
   ],
 };
 
@@ -75,7 +75,7 @@ export const GESPRAECHE = [
           ["Ein Kilo Feigen kostet vier Euro.", true],
           ["Heute gibt es ein Angebot für Feigen.", true],
           ["Daphne hat noch Basilikum.", false],
-          ["Morgen früh gibt es wieder frischen Basilikum.", true],
+          ["Morgen früh gibt es wieder frisches Basilikum.", true],
         ],
       },
     ],

@@ -61,7 +61,7 @@ export const MUSCHELN = [
       {
         typ: "auswahl", hoertext: D_FAEHRE,
         frage: "Warum hat die Fähre Verspätung?",
-        optionen: ["wegen starkem Wind", "wegen eines Motorschadens", "wegen vieler Passagiere"],
+        optionen: ["wegen des starken Windes", "wegen eines Motorschadens", "wegen vieler Passagiere"],
         richtig: 0,
       },
     ],

@@ -43,7 +43,7 @@ export const SZENEN = [
   ]),
   szene(5, [
     { sprecher: "Niko", stimme: NIKO, text: "Timon, hast du das Werkzeug schon aufgeräumt?" },
-    { sprecher: "Timon", stimme: TIMON, text: "Die Hammer und die Sägen ja. Die Pinsel noch nicht, die muss ich zuerst waschen." },
+    { sprecher: "Timon", stimme: TIMON, text: "Die Hämmer und die Sägen ja. Die Pinsel noch nicht, die muss ich zuerst waschen." },
     { sprecher: "Niko", stimme: NIKO, text: "Aber nicht mit kaltem Wasser, nimm das Mittel aus der grünen Flasche." },
   ]),
 ];
@@ -75,9 +75,9 @@ export const WERKBANK = [
   },
   {
     typ: "auswahl", hoertext: SZENEN[4], frage: "5  Timon hat … noch nicht aufgeräumt.",
-    optionen: ["die Hammer", "die Sägen", "die Pinsel"],
+    optionen: ["die Hämmer", "die Sägen", "die Pinsel"],
     richtig: 2, mischen: false,
-    erklaerung: "Achtung, Verneinung in der Aufgabe! Hammer und Sägen sind aufgeräumt, die Pinsel noch nicht.",
+    erklaerung: "Achtung, Verneinung in der Aufgabe! Hämmer und Sägen sind aufgeräumt, die Pinsel noch nicht.",
   },
 ];
 
