@@ -580,7 +580,7 @@ function dekoBauen(szene, raster, inseln, animationen, qualitaet) {
         const x = tx * E + (groesse * E) / 2, z = ty * E + (groesse * E) / 2;
         if (gross && !grossMitte) grossMitte = [x, z];
         const h = gross ? 4.8 : 3;
-        t.add(ZYL(0.7, 1, 8), "#5a3a26", [x, h / 2, z], [0, 0, 0], [0.22 * groesse, h, 0.22 * groesse]);
+        t.add(ZYL(0.7, 1, 8), "#805a40", [x, h / 2, z], [0, 0, 0], [0.22 * groesse, h, 0.22 * groesse], { art: "borke" });
         for (let k = 0; k < (gross ? 7 : 4); k++) {
           const a = (k / 7) * Math.PI * 2 + hash(tx, ty, k);
           const r = k === 0 ? 0 : (gross ? 1.5 : 0.8);

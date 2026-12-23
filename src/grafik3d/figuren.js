@@ -4,6 +4,7 @@
 // hier stehen Gelenke, Mimik und Bewegung. Außerdem: der Formen-Sammler „Teile“ für Welt-Objekte, Wächter und Bosse.
 
 import * as THREE from "../../vendor/three.module.min.js";
+import { borkenMaterial, borkenTextur, borkeAnlegen } from "./borke.js";
 import { PORTRAITS } from "../grafik16/portraits.js";
 import { aufbauen } from "./figurteile.js";
 
@@ -47,6 +48,11 @@ const V = (x, y) => new THREE.Vector2(x, y);
 const DREH = (punkte, seg = 22, key, phiStart = 0, phiLaenge = Math.PI * 2) =>
   geo(key ?? `dreh${punkte.map((p) => p.x.toFixed(3) + "," + p.y.toFixed(3)).join(";")}|${seg}`, () => new THREE.LatheGeometry(punkte, seg, phiStart, phiLaenge));
 
+// Schon hier anlegen, die Textur kommt beim ersten Baum dazu: Three.js zeichnet ältere Materialien zuerst.
+// So verdecken die dicken Stämme alles, was hinter ihnen liegt, und die Grafikkarte muss es nicht mehr malen.
+const BORKE = borkenMaterial({ vertexColors: true, textur: false });
+const borkeMat = () => { BORKE.map ??= borkenTextur(); return BORKE; };
+
 /** Sammelt Formen und fügt sie pro Material zu einem Mesh zusammen. */
 class Teile {
   constructor() { this.listen = {}; }
@@ -54,7 +60,7 @@ class Teile {
   /**
    * form:  Geometrie (Einheitsgröße), farbe: Hex-Farbe
    * p, r, s: Position, Drehung (Euler), Größe (Zahl oder [x,y,z])
-   * opt.art: matt | stoff | glanz | leucht, opt.verlauf: Abdunkeln nach unten (0..1)
+   * opt.art: matt | stoff | glanz | leucht | borke (Baumstämme), opt.verlauf: Abdunkeln nach unten (0..1)
    */
   add(form, farbe, p = [0, 0, 0], r = [0, 0, 0], s = 1, opt = {}) {
     const sk = typeof s === "number" ? [s, s, s] : s;
@@ -80,6 +86,7 @@ class Teile {
     }
     g.setAttribute("color", new THREE.BufferAttribute(farben, 3));
     const art = opt.art ?? "matt";
+    if (art === "borke") borkeAnlegen(g, Math.max(sk[0], sk[2]), sk[1]);
     (this.listen[art] ??= []).push(g);
     return this;
   }
@@ -88,10 +95,10 @@ class Teile {
   in(gruppe, { schatten = true } = {}) {
     for (const [art, liste] of Object.entries(this.listen)) {
       if (!liste.length) continue;
-      const m = new THREE.Mesh(zusammenfuegen(liste), FIGUR_MAT[art]);
+      const m = new THREE.Mesh(zusammenfuegen(liste, art === "borke"), art === "borke" ? borkeMat() : FIGUR_MAT[art]);
       m.castShadow = schatten && art !== "leucht";
       m.receiveShadow = art !== "leucht";
-      m.userData.figur = true;
+      if (art !== "borke") m.userData.figur = true;     // Borke bekommt auf „Hoch“ ein Relief
       gruppe.add(m);
     }
     this.listen = {};
@@ -99,10 +106,11 @@ class Teile {
   }
 }
 
-function zusammenfuegen(liste) {
+function zusammenfuegen(liste, mitUv = false) {
   let nv = 0, ni = 0;
   for (const g of liste) { nv += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; }
   const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), col = new Float32Array(nv * 3);
+  const uv = mitUv ? new Float32Array(nv * 2) : null;
   const idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
   let vo = 0, io = 0;
   for (const g of liste) {
@@ -110,6 +118,7 @@ function zusammenfuegen(liste) {
     pos.set(g.attributes.position.array, vo * 3);
     nor.set(g.attributes.normal.array, vo * 3);
     col.set(g.attributes.color.array, vo * 3);
+    uv?.set(g.attributes.uv.array, vo * 2);
     if (g.index) { const a = g.index.array; for (let i = 0; i < a.length; i++) idx[io + i] = a[i] + vo; io += a.length; }
     else { for (let i = 0; i < n; i++) idx[io + i] = vo + i; io += n; }
     vo += n;
@@ -119,6 +128,7 @@ function zusammenfuegen(liste) {
   out.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   out.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
   out.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  if (uv) out.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
   out.setIndex(new THREE.BufferAttribute(idx, 1));
   out.computeBoundingSphere();
   return out;

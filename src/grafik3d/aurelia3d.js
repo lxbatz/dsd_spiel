@@ -228,14 +228,14 @@ function umlandBauen(szene, B, T) {
 // ---------- Bausteine ----------
 
 function zypresse(t, x, z, s = 1) {
-  t.add(ZYL(1, 1, 6), "#5a3a26", [x, 0.4 * s, z], [0, 0, 0], [0.12 * s, 0.8 * s, 0.12 * s]);
+  t.add(ZYL(1, 1, 6), "#5a3a26", [x, 0.4 * s, z], [0, 0, 0], [0.12 * s, 0.8 * s, 0.12 * s], { art: "borke" });
   t.add(KUGEL_K(), "#2f5a32", [x, 2.6 * s, z], [0, 0, 0], [0.55 * s, 2.3 * s, 0.55 * s], { verlauf: 0.35 });
   t.add(KEGEL(8), "#335e36", [x, 4.9 * s, z], [0, 0, 0], [0.35 * s, 1.2 * s, 0.35 * s]);
 }
 
 function olive(t, x, z, s = 1) {
-  t.add(ZYL(0.7, 1, 7), "#6a5a46", [x, 0.6 * s, z], [0.15, 0, 0.1], [0.18 * s, 1.2 * s, 0.18 * s]);
-  t.add(ZYL(0.6, 1, 6), "#6a5a46", [x + 0.25 * s, 1.3 * s, z], [0, 0, -0.6], [0.1 * s, 0.7 * s, 0.1 * s]);
+  t.add(ZYL(0.7, 1, 7), "#6a5a46", [x, 0.6 * s, z], [0.15, 0, 0.1], [0.18 * s, 1.2 * s, 0.18 * s], { art: "borke" });
+  t.add(ZYL(0.6, 1, 6), "#6a5a46", [x + 0.25 * s, 1.3 * s, z], [0, 0, -0.6], [0.1 * s, 0.7 * s, 0.1 * s], { art: "borke" });
   for (let k = 0; k < 5; k++) {
     const a = (k / 5) * Math.PI * 2 + x;
     t.add(KUGEL_K(), k % 2 ? "#8a9a6a" : "#9aaa7a", [x + Math.cos(a) * 0.65 * s, 1.85 * s + (k % 2) * 0.25 * s, z + Math.sin(a) * 0.65 * s], [0, a, 0], [0.75 * s, 0.45 * s, 0.7 * s], { verlauf: 0.2 });

@@ -6,6 +6,7 @@ import * as THREE from "../../vendor/three.module.min.js";
 import { Teile, KUGEL, KUGEL_K, ZYL, KASTEN, KEGEL } from "./figuren.js";
 import { textur, lichtTextur } from "./texturen.js";
 import { mitRelief } from "./oberflaechen.js";
+import { borkenMaterial, borkeAnlegen, knorrigerStamm } from "./borke.js";
 import { hash } from "../grafik16/pinsel.js";
 import { E } from "./welt.js";
 import { lichtpunkteBauen, schmetterlingeBauen, voegelBauen } from "./effekte.js";
@@ -13,7 +14,9 @@ import { HINDERNIS, BLOCKIERT, bloecke, LICHTUNGEN } from "../welt/scriptoria_la
 import { zustand } from "../zustand.js";
 import { bibliothekarBauen } from "./werwolf.js";
 
-const RINDE = "#8e9690", RINDE_DUNKEL = "#5a625e", MOOS = "#1f3a26", LAUB = "#12261a";
+const RINDE = "#8e9690", RINDE_DUNKEL = "#5a625e", MOOS = "#35603c", LAUB = "#1e3c2a";
+// Helle Mondnacht: Auch im beleuchteten Klassenzimmer muss man Weg, Figuren und Bäume gut erkennen.
+const NACHT = { himmel: "#1a3048", nebel: "#2a4854", oben: "#a4c2ee", unten: "#3c5a48", umgebung: "#5a7088", mond: "#cfe0ff", hemi: 3.5, mondlicht: 3.4 };
 const PILZFARBEN = ["#5ff0ff", "#b98aff", "#7dff9a", "#ffd36a"];
 const PX = 16;
 
@@ -31,13 +34,13 @@ function bodenTextur(raster, tag = false) {
   raster.forEach((zeile, ty) => [...zeile].forEach((z, tx) => {
     const x = tx * PX, y = ty * PX;
     const wald = z === "#";
-    g.fillStyle = tag ? (wald ? "#285a22" : "#3f8a2e") : wald ? "#0d1a10" : "#1d3322";
+    g.fillStyle = tag ? (wald ? "#285a22" : "#3f8a2e") : wald ? "#1a3020" : "#335638";
     g.fillRect(x, y, PX, PX);
     for (let i = 0; i < 10; i++) {
       const v = hash(tx, ty, i);
       g.fillStyle = tag
         ? (wald ? (v > 0.5 ? "rgba(70,140,50,0.6)" : "rgba(20,60,20,0.5)") : (v > 0.6 ? "rgba(110,180,70,0.5)" : v > 0.3 ? "rgba(50,120,35,0.5)" : "rgba(170,150,80,0.35)"))
-        : wald ? (v > 0.5 ? "rgba(30,60,35,0.6)" : "rgba(5,10,6,0.6)") : (v > 0.6 ? "rgba(70,110,60,0.5)" : v > 0.3 ? "rgba(40,70,40,0.5)" : "rgba(90,80,50,0.35)");
+        : wald ? (v > 0.5 ? "rgba(48,86,54,0.6)" : "rgba(14,26,17,0.6)") : (v > 0.6 ? "rgba(98,144,84,0.5)" : v > 0.3 ? "rgba(58,98,60,0.5)" : "rgba(126,112,72,0.4)");
       g.fillRect(x + hash(tx, i, 1) * PX, y + hash(ty, i, 2) * PX, 3, 3);
     }
   }));
@@ -82,18 +85,21 @@ function texturen() {
 
 // ---------- Bausteine ----------
 
+let _stamm = null;
+const STAMM = () => (_stamm ??= knorrigerStamm());
+
 /** Riesenbaum: Stamm mit Wurzeln, optional mit Regalnische und Pilzen */
 function riesenbaum(t, x, z, r, { seed = 0 } = {}) {
-  t.add(ZYL(0.82, 1, 14), RINDE, [x, 13, z], [0, seed, 0], [r, 26, r], { verlauf: 0.5, zu: RINDE_DUNKEL });
+  t.add(STAMM(), "#6c746f", [x, 13, z], [0, seed, 0], [r, 26, r], { zu: "#5f6863", art: "borke" });
   // Wurzeln
   for (let k = 0; k < 6; k++) {
     const a = (k / 6) * Math.PI * 2 + seed;
-    t.add(KEGEL(8), RINDE_DUNKEL, [x + Math.cos(a) * r * 1.05, 0.9, z + Math.sin(a) * r * 1.05], [Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9], [r * 0.38, 2.4, r * 0.38]);
+    t.add(KEGEL(8), "#5f6863", [x + Math.cos(a) * r * 1.05, 0.9, z + Math.sin(a) * r * 1.05], [Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9], [r * 0.38, 2.4, r * 0.38], { art: "borke" });
   }
   // Moosflecken
   for (let k = 0; k < 4; k++) {
     const a = hash(seed * 10, k, 7) * Math.PI * 2, h = 1 + hash(seed * 10, k, 8) * 6;
-    t.add(KUGEL_K(), MOOS, [x + Math.cos(a) * r * 0.95, h, z + Math.sin(a) * r * 0.95], [0, 0, 0], [0.6, 0.9, 0.6]);
+    t.add(KUGEL_K(), MOOS, [x + Math.cos(a) * r * 0.96, h, z + Math.sin(a) * r * 0.96], [0, -a, 0], [0.16, 0.9, 0.55]);   // flach an der Rinde
   }
 }
 
@@ -107,10 +113,10 @@ function pilz(t, x, z, s, farbe) {
 function briefbaumBauen(animationen) {
   const g = new THREE.Group();
   const t = new Teile();
-  t.add(ZYL(0.7, 1, 10), RINDE_DUNKEL, [0, 1.4, 0], [0, 0, 0.05], [0.3, 2.8, 0.3]);
+  t.add(ZYL(0.7, 1, 10), RINDE_DUNKEL, [0, 1.4, 0], [0, 0, 0.05], [0.3, 2.8, 0.3], { art: "borke" });
   for (let k = 0; k < 5; k++) {
     const a = (k / 5) * Math.PI * 2;
-    t.add(ZYL(0.5, 1, 6), RINDE_DUNKEL, [Math.cos(a) * 0.55, 2.7, Math.sin(a) * 0.55], [Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9], [0.09, 1.4, 0.09]);
+    t.add(ZYL(0.5, 1, 6), RINDE_DUNKEL, [Math.cos(a) * 0.55, 2.7, Math.sin(a) * 0.55], [Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9], [0.09, 1.4, 0.09], { art: "borke" });
   }
   t.add(KUGEL_K(), "#2a4a2e", [0, 3.4, 0], [0, 0, 0], [1.3, 0.8, 1.3]);
   t.in(g);
@@ -313,14 +319,14 @@ export function scriptoriaBauen(szene, raster, kontext) {
   const { animationen, qualitaet } = kontext;
   const B = raster[0].length * E, T = raster.length * E;
   const tex = texturen();
-  szene.background = new THREE.Color("#04070a");
-  szene.fog = new THREE.Fog("#0c1a16", 18, 70);
+  szene.background = new THREE.Color(NACHT.himmel);
+  szene.fog = new THREE.Fog(NACHT.nebel, 20, 82);
 
   // Licht: kühles Mondlicht durch das Blätterdach, schwaches Grün von unten
-  const hemi = new THREE.HemisphereLight("#7a9ac8", "#1a3020", 1.7);
-  const umgebung = new THREE.AmbientLight("#2a3a4a", 0.6);
+  const hemi = new THREE.HemisphereLight(NACHT.oben, NACHT.unten, NACHT.hemi);
+  const umgebung = new THREE.AmbientLight(NACHT.umgebung, 1);
   szene.add(hemi, umgebung);
-  const mond = new THREE.DirectionalLight("#b8d0ff", 1.8);
+  const mond = new THREE.DirectionalLight(NACHT.mond, NACHT.mondlicht);
   mond.castShadow = qualitaet.schatten;
   mond.shadow.mapSize.set(qualitaet.schattenGroesse, qualitaet.schattenGroesse);
   Object.assign(mond.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 160 });
@@ -340,7 +346,7 @@ export function scriptoriaBauen(szene, raster, kontext) {
   tagBoden.receiveShadow = true;
   szene.add(tagBoden);
   // Dunkler Boden rund um die Karte
-  const aussenMat = new THREE.MeshStandardMaterial({ color: "#0a140c", roughness: 1 });
+  const aussenMat = new THREE.MeshStandardMaterial({ color: "#1a2e20", roughness: 1 });
   const aussen = new THREE.Mesh(new THREE.PlaneGeometry(B + 160, T + 160).rotateX(-Math.PI / 2), aussenMat);
   aussen.position.set(B / 2, -0.02, T / 2);
   szene.add(aussen);
@@ -354,21 +360,21 @@ export function scriptoriaBauen(szene, raster, kontext) {
     waldKacheln.push([tx, ty]);
   }
   const staemme = waldKacheln.filter(([x, y]) => hash(x, y, 31) < 0.3);
-  const stammGeo = new THREE.CylinderGeometry(0.75, 1, 1, 10);
-  const stammMesh = new THREE.InstancedMesh(stammGeo, new THREE.MeshStandardMaterial({ color: RINDE, roughness: 0.9 }), staemme.length);
+  const stammGeo = borkeAnlegen(new THREE.CylinderGeometry(0.75, 1, 1, 12, 1, true), 0.9, 26);
+  const stammMesh = new THREE.InstancedMesh(stammGeo, borkenMaterial({ farbe: RINDE }), staemme.length);
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sk = new THREE.Vector3(), p = new THREE.Vector3(), col = new THREE.Color();
   staemme.forEach(([x, y], i) => {
     const r = 0.5 + hash(x, y, 32) * 0.8, h = 26;
     p.set((x + 0.5 + (hash(x, y, 33) - 0.5) * 0.6) * E, h / 2, (y + 0.5 + (hash(x, y, 34) - 0.5) * 0.6) * E);
     m4.compose(p, q.setFromEuler(new THREE.Euler(0, hash(x, y, 35) * 6, 0)), sk.set(r, h, r));
     stammMesh.setMatrixAt(i, m4);
-    stammMesh.setColorAt(i, col.set(RINDE).multiplyScalar(0.55 + hash(x, y, 36) * 0.5));
+    stammMesh.setColorAt(i, col.set("#ffffff").multiplyScalar(0.32 + hash(x, y, 36) * 0.3));
   });
   stammMesh.castShadow = true; stammMesh.receiveShadow = true;
   szene.add(stammMesh);
 
   const buschGeo = new THREE.IcosahedronGeometry(1, 1);
-  const buschMesh = new THREE.InstancedMesh(buschGeo, new THREE.MeshStandardMaterial({ color: "#1a3220", roughness: 0.95, flatShading: true }), waldKacheln.length * 2);
+  const buschMesh = new THREE.InstancedMesh(buschGeo, new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.95, flatShading: true }), waldKacheln.length * 2);
   let n = 0;
   // Kein Unterholz direkt am Weg, sonst steht es der Kamera im Bild
   const amWeg = (x, y) => [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [-1, 1], [1, -1]].some(([dx, dy]) => raster[y + dy]?.[x + dx] === "_");
@@ -378,7 +384,7 @@ export function scriptoriaBauen(szene, raster, kontext) {
     p.set((x + 0.25 + hash(x, y, 42 + k) * 0.5) * E, s * 0.45, (y + 0.25 + hash(x, y, 44 + k) * 0.5) * E);
     m4.compose(p, q.setFromEuler(new THREE.Euler(0, hash(x, y, 46 + k) * 6, 0)), sk.set(s * 1.1, s * 0.8, s * 1.1));
     buschMesh.setMatrixAt(n, m4);
-    buschMesh.setColorAt(n, col.set(k ? "#16301c" : "#20402a").multiplyScalar(0.6 + hash(x, y, 48 + k) * 0.6));
+    buschMesh.setColorAt(n, col.set(k ? "#1f4229" : "#2c5638").multiplyScalar(0.6 + hash(x, y, 48 + k) * 0.6));
     n++;
   }
   buschMesh.count = n;
@@ -471,7 +477,7 @@ export function scriptoriaBauen(szene, raster, kontext) {
   // Langsam ziehende dunkle Nebelschwaden am Waldrand
   const schwaden = [];
   for (let i = 0; i < 26; i++) {
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex.nebel, color: "#0a0814", transparent: true, opacity: 0.45, depthWrite: false }));
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex.nebel, color: "#1a1c30", transparent: true, opacity: 0.4, depthWrite: false }));
     const [x, y] = waldKacheln[Math.floor(hash(i, 1, 80) * waldKacheln.length)];
     s.userData = { x: x * E, z: y * E, p: i };
     s.scale.setScalar(6 + hash(i, 2, 80) * 5);
@@ -484,7 +490,7 @@ export function scriptoriaBauen(szene, raster, kontext) {
     schwaden.forEach((s) => {
       const u = s.userData;
       s.position.set(u.x + Math.sin(zeit * 0.1 + u.p) * 3, 1.5 + Math.sin(zeit * 0.3 + u.p) * 0.5, u.z + Math.cos(zeit * 0.08 + u.p) * 3);
-      s.material.opacity = zustand.erledigt.scriptoria_finale ? 0 : 0.45 * (1 - geloest / 6);
+      s.material.opacity = zustand.erledigt.scriptoria_finale ? 0 : 0.4 * (1 - geloest / 6);
     });
   });
 
@@ -507,10 +513,10 @@ export function scriptoriaBauen(szene, raster, kontext) {
   }
   const F = (a) => new THREE.Color(a);
   const farben = {
-    bg: [F("#04070a"), F("#a8d8f0")], nebel: [F("#0c1a16"), F("#cfe8c8")],
-    hemiOben: [F("#7a9ac8"), F("#fff2d0")], hemiUnten: [F("#1a3020"), F("#5a9a3a")],
-    umgebung: [F("#2a3a4a"), F("#fff0d8")], sonne: [F("#b8d0ff"), F("#ffd890")],
-    laub: [F(LAUB), F("#ffffff")], busch: [F("#1a3220"), F("#ffffff")], aussen: [F("#0a140c"), F("#3a7a2a")],
+    bg: [F(NACHT.himmel), F("#a8d8f0")], nebel: [F(NACHT.nebel), F("#cfe8c8")],
+    hemiOben: [F(NACHT.oben), F("#fff2d0")], hemiUnten: [F(NACHT.unten), F("#5a9a3a")],
+    umgebung: [F(NACHT.umgebung), F("#fff0d8")], sonne: [F(NACHT.mond), F("#ffd890")],
+    laub: [F(LAUB), F("#ffffff")], busch: [F("#ffffff"), F("#ffffff")], aussen: [F("#1a2e20"), F("#3a7a2a")],
   };
   // Instanzfarben von Blätterdach und Büschen: nachts dunkel, am Tag sattgrün
   const instanzFarben = (mesh, tagFarbe, seed) => {
@@ -532,13 +538,13 @@ export function scriptoriaBauen(szene, raster, kontext) {
     zuletzt = morgen;
     mische(szene.background, farben.bg, morgen);
     mische(szene.fog.color, farben.nebel, morgen);
-    szene.fog.near = 18 + morgen * 20; szene.fog.far = 70 + morgen * 50;
+    szene.fog.near = 20 + morgen * 18; szene.fog.far = 82 + morgen * 38;
     mische(hemi.color, farben.hemiOben, morgen);
     mische(hemi.groundColor, farben.hemiUnten, morgen);
-    hemi.intensity = 1.7 + morgen * 0.3;
+    hemi.intensity = NACHT.hemi + morgen * (2 - NACHT.hemi);
     mische(umgebung.color, farben.umgebung, morgen);
     mische(mond.color, farben.sonne, morgen);
-    mond.intensity = 1.8 + morgen * 1.6;
+    mond.intensity = NACHT.mondlicht + morgen * (3.4 - NACHT.mondlicht);
     mische(dach.material.color, farben.laub, morgen);
     mische(buschMesh.material.color, farben.busch, morgen);
     dachFaerben(morgen); buschFaerben(morgen);

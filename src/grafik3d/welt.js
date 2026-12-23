@@ -2,6 +2,7 @@
 // 1 Kachel = 2 Welteinheiten. Kachel (tx, ty) hat ihre Mitte bei (tx*2+1, ty*2+1) in x/z.
 
 import * as THREE from "../../vendor/three.module.min.js";
+import { borkenMaterial, borkeAnlegen } from "./borke.js";
 import { mat, figurBauen } from "./figuren.js";
 import { AUSSEHEN } from "../grafik16/figuren.js";
 import { festSchmuck } from "../welt/dorffest_kapitel.js";
@@ -133,8 +134,9 @@ export function baeumeBauen(szene, raster, wind = []) {
   raster.forEach((zeile, ty) => [...zeile].forEach((z, tx) => { if (z === "T") positionen.push([tx, ty]); }));
   const stammGeo = new THREE.CylinderGeometry(0.22, 0.34, 1.8, 7);
   stammGeo.translate(0, 0.9, 0);
+  borkeAnlegen(stammGeo, 0.32, 1.8);
   const kroneGeo = new THREE.IcosahedronGeometry(1, 1);
-  const staemme = new THREE.InstancedMesh(stammGeo, mat("#6b4a2e"), positionen.length);
+  const staemme = new THREE.InstancedMesh(stammGeo, borkenMaterial({ farbe: "#7a5636" }), positionen.length);
   const kronenMat = new THREE.MeshStandardMaterial({ roughness: 0.9, flatShading: true });
   wind.push(windMaterial(kronenMat, 0.05, 1.0));
   const kronen = new THREE.InstancedMesh(kroneGeo, kronenMat, positionen.length * 3);

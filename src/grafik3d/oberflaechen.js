@@ -25,6 +25,7 @@ const AUS_BILD = {
   holz: { tiefe: 12, korn: 0.02 },
   fachwerk: { tiefe: 4, korn: 0.09, umgekehrt: true },
   platten: { tiefe: 5, korn: 0.05 },
+  borke: { tiefe: 7, korn: 0.1 },
 };
 const KACHEL_METER = 3;        // So groß ist eine Kachel der Bodenstruktur in der Welt
 

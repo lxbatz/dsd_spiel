@@ -92,6 +92,7 @@ Das Spiel läuft in **3D** (`index.html`): Man sieht der Heldin oder dem Helden 
 - **Hilfsmittel:** 🧪 Heiltrank (zwei Herzen, im Bosskampf eins; Taste H oder Inventar), 🪶 Feder der Klarheit (streicht eine falsche Antwort oder löst eine Lücke, Aussage oder Zuordnung), 🔍 Lupe der Buchstaben (Anfangsbuchstaben im Lückentext, erster Baustein beim Satzbauen). In Aufgaben und Bosskämpfen über „🎒 Hilfsmittel einsetzen“, höchstens eins pro Aufgabe; in der Probeprüfung nicht. Man bekommt sie von Gegnern, in den Nebenquests im Dorf und beim Stufenaufstieg (`src/inhalte/hilfsmittel.js`).
 - **Töne:** Klicks, richtig/falsch, Treffer, Portal, Katze und die Angriffe werden im Browser erzeugt (`src/ton.js`, keine Dateien) und schweigen, wenn der Ton aus ist.
 - **Grafikstufen:** Hoch, Mittel, Niedrig. Das Spiel wählt automatisch eine passende Stufe und schaltet selbst herunter, wenn es ruckelt. Im Menü kann man die Stufe auch selbst wählen.
+- **Baumrinde (alle Stufen):** Stämme haben eine gemalte Borke mit Furchen (`src/grafik3d/borke.js`, in Bauteilen mit `{ art: "borke" }`), auf „Hoch“ zusätzlich mit Relief.
 - **Relief (nur auf „Hoch“):** Fugen, Dachziegel, Balken, Baumrinde, Wege und Schnee fangen Licht und Schatten (Normal Maps). Das Relief wird beim Laden aus den gemalten Texturen berechnet (`src/grafik3d/oberflaechen.js`), nichts wird heruntergeladen. Auf „Mittel“ und „Niedrig“, also auf den Schul-PCs mit eingebauter Intel-Grafik, bleibt alles wie zuvor.
 - **Textfenster:** Pergament mit rissigem Rand in einem Holzrahmen mit Messingecken (`css/thema3d.css`). Die Bilder erzeugt `tools/fenster_rahmen.py`, zusammen 66 KB.
 - **Figuren sparsam gezeichnet:** Alle Teile einer Figur werden beim Bauen verschmolzen, die Gelenke bewegen sie weiter: Menschen zu zwei großen Teilen (`src/grafik3d/figurteile.js`), Katze, Wächter und Bosse zu höchstens drei (`figurVerschmelzen` in `src/grafik3d/figuren.js`). Das Aussehen bleibt gleich, aber die Grafikkarte bekommt viel weniger einzelne Aufträge. Neue Figuren sollten das auch nutzen.
@@ -176,6 +177,7 @@ src/grafik3d/          3D: Figuren, Dorf, Halle, Effekte, Katze, Kamera, Touch, 
 src/grafik16/          Pixel-Porträts (und die archivierte 16-Bit-Version)
 tools/lehrercodes.html Werkzeug zum Erzeugen von Lehrercodes
 tools/sperre.js        Passwortabfrage für Lehrerzimmer und Lehrercodes
+src/grafik3d/borke.js         Borke für alle Baumstämme
 src/grafik3d/oberflaechen.js  Relief der Oberflächen für die Stufe „Hoch“
 src/grafik3d/action.js Kleine Gegner, Angriffe der Klassen, Comic-Wörter, Beute, Game Over
 src/grafik3d/figurteile.js  setzt Menschen aus Blender-Teilen zusammen (figuren_daten.js ist erzeugt: tools/blender/figuren.py)

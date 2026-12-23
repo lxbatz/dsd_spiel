@@ -522,8 +522,8 @@ export function festeBauen(szene, raster, kontext) {
       const draussen = ebeneId(ty) === "vorhof";
       if (draussen) {
         // Toter Baum
-        deko.add(ZYL(0.6, 1, 6), "#2a2220", [x, h + 1.6, z], [0, 0, 0.08], [0.25, 3.2, 0.25]);
-        for (let k = 0; k < 4; k++) deko.add(ZYL(0.3, 1, 5), "#2a2220", [x + Math.cos(k * 1.7) * 0.6, h + 2.8 + k * 0.3, z + Math.sin(k * 1.7) * 0.6], [Math.sin(k * 1.7) * 0.9, 0, -Math.cos(k * 1.7) * 0.9], [0.08, 1.4, 0.08]);
+        deko.add(ZYL(0.6, 1, 6), "#2a2220", [x, h + 1.6, z], [0, 0, 0.08], [0.25, 3.2, 0.25], { art: "borke" });
+        for (let k = 0; k < 4; k++) deko.add(ZYL(0.3, 1, 5), "#2a2220", [x + Math.cos(k * 1.7) * 0.6, h + 2.8 + k * 0.3, z + Math.sin(k * 1.7) * 0.6], [Math.sin(k * 1.7) * 0.9, 0, -Math.cos(k * 1.7) * 0.9], [0.08, 1.4, 0.08], { art: "borke" });
       } else {
         deko.add(KEGEL(7), STEIN[ebeneId(ty)][0], [x, h + 1.4, z], [0, hash(tx, ty, 70), 0], [0.8, 2.8, 0.8]);
         deko.add(KEGEL(7), STEIN[ebeneId(ty)][1], [x + 0.6, h + 0.7, z + 0.3], [0, 0, 0], [0.4, 1.4, 0.4]);

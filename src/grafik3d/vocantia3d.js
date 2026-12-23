@@ -109,7 +109,7 @@ const sollWaerme = () => QUESTS.filter((q) => zustand.erledigt[q]).length / 5;
 // ---------- Bausteine ----------
 
 function tanne(t, schnee, x, z, s, seed) {
-  t.add(ZYL(0.6, 1, 6), HOLZ_DUNKEL, [x, s * 0.4, z], [0, 0, 0], [s * 0.18, s * 0.8, s * 0.18]);
+  t.add(ZYL(0.6, 1, 6), HOLZ_DUNKEL, [x, s * 0.4, z], [0, 0, 0], [s * 0.18, s * 0.8, s * 0.18], { art: "borke" });
   for (let k = 0; k < 4; k++) {
     const h = s * (0.9 + k * 0.75), r = s * (1.15 - k * 0.24);
     t.add(KEGEL(8), k % 2 ? "#1e4a34" : "#24563c", [x, h, z], [0, seed + k, 0], [r, s * 1.1, r]);
